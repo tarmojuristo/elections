@@ -1,486 +1,452 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Global Elections Observatory · Struve Research</title>
-  <meta name="description" content="Upcoming national and local elections in 96 countries, with electoral systems and a comparative assessment of how free and competitive each vote is. By Struve Research.">
-  <meta property="og:title" content="Global Elections Observatory · Struve Research">
-  <meta property="og:description" content="Upcoming elections in 96 countries, electoral systems and how competitive each vote is.">
-  <meta property="og:type" content="website"><meta property="og:url" content="https://tarmojuristo.github.io/elections/">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.56 -12.16 72.35 124.07'%3E%3Cpolygon points='24.82,32.91 64.39,39.37 10.26,57.42' fill='%23F2692A'/%3E%3Cg stroke='%238FA9C2' stroke-width='1.1' fill='none'%3E%3Cpath d='M23.45 31.19 66.58 39.12M23.45 31.19 8.41 58.61M66.58 39.12 8.41 58.61M66.58 39.12 51.33 72.94M8.41 58.61 51.33 72.94M8.41 58.61 16.15 104.36M51.33 72.94 16.15 104.36'/%3E%3C/g%3E%3Cg fill='%238FA9C2'%3E%3Ccircle cx='23.45' cy='31.19' r='3'/%3E%3Ccircle cx='66.58' cy='39.12' r='3'/%3E%3Ccircle cx='8.41' cy='58.61' r='3'/%3E%3Ccircle cx='51.33' cy='72.94' r='3'/%3E%3Ccircle cx='16.15' cy='104.36' r='3'/%3E%3C/g%3E%3C/svg%3E">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            paper: 'var(--bg-paper)',
-            surface: 'var(--bg-surface)',
-            elevated: 'var(--bg-elevated)',
-            ink: 'var(--ink-primary)',
-            muted: 'var(--ink-muted)',
-            rule: 'var(--rule-color)',
-            rulelight: 'var(--rule-light)',
-            vermilion: 'var(--accent-vermilion)',
-            ochre: '#F5A57D',
-            slatemid: '#7D96AD',
-            slatepale: '#C2CFDB',
-            geodetic: '#4F6F8C',
-          },
-          fontFamily: {
-            display: ['"Bricolage Grotesque"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            sans: ['"Bricolage Grotesque"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            mono: ['"Bricolage Grotesque"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    :root,
-    [data-theme="light"] {
-      /* Struve Research palette */
-      --bg-paper: #EDEDEA;
-      --bg-surface: #F5F5F3;
-      --bg-elevated: #E2E5E7;
-      --ink-primary: #1F2329;
-      --ink-muted: #4A5058;
-      --rule-color: #C2CFDB;
-      --rule-light: #D9DFE5;
-      --accent-vermilion: #D4561C;
-      --map-canvas-bg: #E8E9E6;
-      --map-sphere-bg: #E3E6E7;
-      --map-grid-line: rgba(31, 35, 41, 0.045);
-      --map-stroke: #1F2329;
-      --map-stroke-opacity: 0.34;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Global Elections Observatory · Struve Research</title>
+<meta name="description" content="Upcoming national and local elections in 96 countries, with electoral systems and a comparative assessment of how free and competitive each vote is. By Struve Research.">
+<meta property="og:title" content="Global Elections Observatory · Struve Research">
+<meta property="og:description" content="Upcoming elections in 96 countries, electoral systems and how competitive each vote is.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tarmojuristo.github.io/elections/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.56 -12.16 72.35 124.07'%3E%3Cpolygon points='24.82,32.91 64.39,39.37 10.26,57.42' fill='%23F2692A'/%3E%3Cg stroke='%238FA9C2' stroke-width='1.1' fill='none'%3E%3Cpath d='M23.45 31.19 66.58 39.12M23.45 31.19 8.41 58.61M66.58 39.12 8.41 58.61M66.58 39.12 51.33 72.94M8.41 58.61 51.33 72.94M8.41 58.61 16.15 104.36M51.33 72.94 16.15 104.36'/%3E%3C/g%3E%3Cg fill='%238FA9C2'%3E%3Ccircle cx='23.45' cy='31.19' r='3'/%3E%3Ccircle cx='66.58' cy='39.12' r='3'/%3E%3Ccircle cx='8.41' cy='58.61' r='3'/%3E%3Ccircle cx='51.33' cy='72.94' r='3'/%3E%3Ccircle cx='16.15' cy='104.36' r='3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('struve-theme-pref'); } catch (e) {}
+    saved = saved || 'auto';
+    var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', saved === 'auto' ? (dark ? 'dark' : 'light') : saved);
+  })();
+</script>
+<style>
+  :root {
+    --bg: #ECECE8; --surface: #F6F6F3; --sunk: #E3E4E0; --hover: #E8E9E5;
+    --ink: #1F2329; --ink-2: #4A5058; --ink-3: #6B7178;
+    --rule: #D3D6D8; --rule-2: #E1E2DF;
+    --accent: #F2692A; --accent-ink: #B4461A; --accent-wash: rgba(242,105,42,.09);
+    --sea: #E2E5E5; --grat: rgba(31,35,41,.07); --border: rgba(31,35,41,.32);
+    --h1: #E0561A; --h2: #F2A47C; --h3: #7D96AD; --h4: #B3C4D4; --h0: #DEDDD7; --out: #E8E8E4;
+    --t1: #3F617F; --t2: #A9BCCD; --t3: #F2A47C; --t4: #C2481A;
+    --mk-line: #9FB0C0;
+    --shadow: 0 1px 2px rgba(31,35,41,.05), 0 8px 24px -12px rgba(31,35,41,.12);
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #16191D; --surface: #1A1D22; --sunk: #121417; --hover: #20242A;
+    --ink: #EDEDEA; --ink-2: #A3A9B0; --ink-3: #7E858D;
+    --rule: #2C3138; --rule-2: #23272D;
+    --accent: #F2692A; --accent-ink: #F2692A; --accent-wash: rgba(242,105,42,.11);
+    --sea: #1D2126; --grat: rgba(237,237,234,.05); --border: rgba(22,25,29,.9);
+    --h1: #F2692A; --h2: #9A4F2E; --h3: #56789A; --h4: #33475A; --h0: #262A30; --out: #1E2126;
+    --t1: #7FA0BF; --t2: #3B5064; --t3: #8E4A2B; --t4: #F06A2B;
+    --mk-line: #8FA9C2;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.6);
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 15px/1.5 "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-optical-sizing: auto; -webkit-font-smoothing: antialiased;
+    transition: background-color .25s ease, color .25s ease;
+  }
+  ::selection { background: var(--accent-wash); }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; }
+  .num { font-variant-numeric: tabular-nums; }
+  .wrap { max-width: 1440px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  @media (min-width: 700px) { .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); } }
+  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    [data-theme="dark"] {
-      --bg-paper: #16191D;
-      --bg-surface: #1A1D22;
-      --bg-elevated: #1F2329;
-      --ink-primary: #EDEDEA;
-      --ink-muted: #A3A9B0;
-      --rule-color: #2C3138;
-      --rule-light: #23272D;
-      --accent-vermilion: #F2692A;
-      --map-canvas-bg: #14171A;
-      --map-sphere-bg: #1A1D22;
-      --map-grid-line: rgba(237, 237, 234, 0.045);
-      --map-stroke: #EDEDEA;
-      --map-stroke-opacity: 0.25;
-    }
+  /* ---------- Masthead ---------- */
+  .top { border-bottom: 1px solid var(--rule); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+  .brand svg { display: block; }
+  .brand .mk-line { stroke: var(--mk-line); }
+  .brand .mk-node { fill: var(--ink); }
+  .brand-word { font-size: 20px; font-weight: 650; letter-spacing: -.01em; line-height: 1; }
+  .brand-word span { display: block; font-size: 11px; font-weight: 400; letter-spacing: .08em; color: var(--ink-3); margin-top: 4px; }
+  .top-right { display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--ink-3); }
+  .icon-btn { width: 34px; height: 34px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 999px; display: grid; place-items: center; transition: background-color .15s, border-color .15s; }
+  .icon-btn:hover { border-color: var(--ink-3); }
+  .icon-btn svg { width: 16px; height: 16px; transition: transform .5s cubic-bezier(.3,.8,.25,1); }
+  @media (prefers-reduced-motion: reduce) { .icon-btn svg { transition: none; } }
 
-    body {
-      background-color: var(--bg-paper);
-      color: var(--ink-primary);
-      font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
+  /* ---------- Hero ---------- */
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 40px 28px; }
+  @media (min-width: 1000px) { .hero .wrap { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: end; gap: 56px; } }
+  .hero h1 { margin: 10px 0 0; font-size: clamp(36px, 5.4vw, 64px); line-height: .98; font-weight: 700; letter-spacing: -.035em; text-wrap: balance; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .dek { margin: 16px 0 0; max-width: 58ch; font-size: 16px; line-height: 1.55; color: var(--ink-2); text-wrap: pretty; }
+  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+  .kpi { padding: 14px 16px 2px 0; }
+  .kpi + .kpi { padding-left: 16px; border-left: 1px solid var(--rule); }
+  .kpi b { display: block; font-size: clamp(30px, 3.6vw, 44px); line-height: 1; font-weight: 650; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .kpi b small { font-size: .45em; font-weight: 500; letter-spacing: 0; color: var(--ink-2); margin-left: 4px; }
+  .kpi span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.35; color: var(--ink-2); }
+  .kpi span strong { color: var(--ink); font-weight: 600; }
+  @media (max-width: 560px) {
+    .kpis { grid-template-columns: 1fr 1fr; }
+    .kpi:first-child { grid-column: 1 / -1; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+    .kpi:nth-child(2) { padding-left: 0; border-left: 0; }
+  }
 
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
+  /* ---------- Controls ---------- */
+  .controls { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-block: 1px solid var(--rule); }
+  .controls .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding-block: 10px; }
+  @media (max-width: 760px) { .controls { position: static; } }
+  .ctl { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .ctl-label { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+  .seg { display: inline-flex; padding: 3px; gap: 2px; background: var(--sunk); border-radius: 999px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .seg::-webkit-scrollbar { display: none; }
+  .seg button { border: 0; background: transparent; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--ink-2); white-space: nowrap; transition: background-color .15s, color .15s; }
+  .seg button:hover { color: var(--ink); }
+  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .field { height: 34px; border: 1px solid var(--rule); background: var(--surface); border-radius: 999px; padding: 0 14px; font-size: 13px; color: var(--ink); }
+  .field:focus { outline: none; border-color: var(--accent); }
+  .search { position: relative; }
+  .search input { width: 220px; padding-left: 34px; }
+  .search svg { position: absolute; left: 12px; top: 50%; width: 14px; height: 14px; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; }
+  select.field { appearance: none; -webkit-appearance: none; padding-right: 32px; background-image: linear-gradient(45deg, transparent 50%, var(--ink-3) 50%), linear-gradient(135deg, var(--ink-3) 50%, transparent 50%); background-position: calc(100% - 17px) 15px, calc(100% - 12px) 15px; background-size: 5px 5px; background-repeat: no-repeat; }
+  .switch { display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; padding: 0; font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+  .switch i { width: 30px; height: 18px; border-radius: 999px; background: var(--sunk); border: 1px solid var(--rule); position: relative; transition: background-color .2s; }
+  .switch i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink-3); transition: transform .2s, background-color .2s; }
+  .switch[aria-pressed="true"] i { background: var(--accent); border-color: var(--accent); }
+  .switch[aria-pressed="true"] i::after { transform: translateX(12px); background: #fff; }
+  .ctl-push { margin-left: auto; }
+  @media (max-width: 1180px) { .ctl-push { margin-left: 0; } }
+  @media (max-width: 560px) {
+    .ctl { width: 100%; }
+    .search, .search input { width: 100%; }
+    .ctl-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+    .ctl-pair select { width: 100%; min-width: 0; }
+  }
 
-    .geodetic-canvas {
-      background-color: var(--map-canvas-bg);
-      background-image:
-        linear-gradient(to right, var(--map-grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--map-grid-line) 1px, transparent 1px);
-      background-size: 40px 40px;
-    }
+  /* ---------- Cards ---------- */
+  main { padding-block: 24px 8px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  main > *, .explore > * { min-width: 0; }
+  .card { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow); min-width: 0; }
+  .card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; padding: 16px 20px 0; }
+  .card-head h2 { margin: 0; font-size: 19px; font-weight: 650; letter-spacing: -.015em; line-height: 1.25; text-wrap: balance; }
+  .card-head p { margin: 2px 0 0; font-size: 13px; color: var(--ink-3); }
 
-    .country-path {
-      stroke: var(--map-stroke);
-      stroke-width: 0.5px;
-      stroke-opacity: var(--map-stroke-opacity);
-      transition: fill 0.2s ease, stroke 0.15s ease, stroke-width 0.15s ease;
-      cursor: pointer;
-    }
+  .explore { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  @media (min-width: 1100px) { .explore { grid-template-columns: minmax(0, 1fr) 400px; } }
 
-    .country-path:hover {
-      stroke: var(--ink-primary);
-      stroke-width: 1.4px;
-      stroke-opacity: 0.95;
-    }
+  /* Map */
+  .map-card { display: flex; flex-direction: column; overflow: hidden; }
+  .zoom { display: flex; align-items: center; gap: 4px; }
+  .zoom button { min-width: 30px; height: 30px; padding: 0 10px; border: 1px solid var(--rule); background: var(--surface); border-radius: 8px; font-size: 13px; color: var(--ink-2); }
+  .zoom button:hover { color: var(--ink); border-color: var(--ink-3); }
+  .map-wrap { position: relative; margin: 12px 0 0; }
+  #world-map { display: block; width: 100%; height: auto; touch-action: none; }
+  .sea { fill: var(--sea); stroke: var(--rule); stroke-width: 1px; vector-effect: non-scaling-stroke; transition: fill .25s; }
+  .graticule { fill: none; stroke: var(--grat); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  .country { stroke: var(--border); stroke-width: .6px; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill .25s ease; }
+  .country:hover { stroke: var(--ink); stroke-width: 1.4px; }
+  .country.is-window { stroke: var(--ink); stroke-width: 1.2px; stroke-dasharray: 3 2.5; }
+  .country.is-selected { stroke: var(--accent); stroke-width: 2.4px; stroke-dasharray: none; }
+  .map-hint { position: absolute; right: 12px; bottom: 10px; font-size: 11px; color: var(--ink-3); background: color-mix(in srgb, var(--surface) 85%, transparent); padding: 2px 8px; border-radius: 6px; pointer-events: none; }
+  @media (max-width: 640px) { .map-hint { display: none; } }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 4px; padding: 12px 16px 16px; border-top: 1px solid var(--rule-2); }
+  .lg { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 13px; color: var(--ink-2); line-height: 1.2; }
+  .lg .sw { width: 14px; height: 14px; border-radius: 4px; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+  .lg b { font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .lg small { display: block; font-size: 11px; color: var(--ink-3); }
+  .lg.dash .sw { background: transparent; border: 1.5px dashed var(--ink); box-shadow: none; }
+  .map-foot { margin-left: auto; align-self: center; font-size: 11px; color: var(--ink-3); padding: 0 10px; }
 
-    .country-selected {
-      stroke: var(--accent-vermilion) !important;
-      stroke-width: 2.2px !important;
-      stroke-opacity: 1 !important;
-    }
+  /* Profile */
+  .profile { position: relative; min-height: 420px; }
+  .profile-scroll { padding: 22px 22px 24px; }
+  @media (min-width: 1100px) { .profile-scroll { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: thin; } }
+  .p-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 12px; color: var(--ink-3); }
+  .tag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px 2px 7px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink); font-weight: 500; }
+  .tag i { width: 9px; height: 9px; border-radius: 50%; }
+  .p-name { margin: 8px 0 0; font-size: 34px; line-height: 1.05; font-weight: 700; letter-spacing: -.03em; text-wrap: balance; }
+  .p-sys { margin-top: 4px; font-size: 14px; color: var(--ink-2); }
+  .p-next { margin-top: 18px; padding: 14px 16px; border-radius: 10px; background: var(--sunk); display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; align-items: center; }
+  .p-next .big { grid-row: span 2; font-size: 44px; font-weight: 650; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--accent-ink); }
+  .p-next .big small { display: block; margin-top: 4px; font-size: 12px; letter-spacing: 0; font-weight: 500; color: var(--ink-3); }
+  .p-next .what { font-size: 15px; font-weight: 600; line-height: 1.25; }
+  .p-next .when { font-size: 13px; color: var(--ink-2); }
+  .p-summary { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
+  .p-h { margin: 26px 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); display: flex; justify-content: space-between; gap: 8px; }
+  .p-h span { letter-spacing: 0; text-transform: none; font-weight: 400; }
+  .cycles { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .cyc { display: grid; grid-template-columns: 4px 1fr auto; gap: 2px 12px; padding: 10px 12px 10px 0; border-radius: 8px; border: 1px solid var(--rule-2); }
+  .cyc .bar { grid-row: 1 / span 3; border-radius: 0 3px 3px 0; }
+  .cyc .lbl { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .cyc .lbl em { font-style: normal; font-weight: 500; font-size: 11px; color: var(--ink-3); border: 1px solid var(--rule); border-radius: 999px; padding: 0 7px; }
+  .cyc .in { font-size: 13px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cyc .date { font-size: 13px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .cyc .cert { font-size: 12px; color: var(--ink-3); text-align: right; white-space: nowrap; }
+  .cyc .note { grid-column: 2 / -1; font-size: 12px; color: var(--ink-3); line-height: 1.4; }
+  .cyc.on { border-color: var(--accent); background: var(--accent-wash); }
+  .cyc.na { opacity: .85; }
+  .cyc.na .bar { background: var(--rule); }
+  dl.facts { margin: 0; display: grid; gap: 12px; }
+  dl.facts dt { font-size: 12px; color: var(--ink-3); }
+  dl.facts dd { margin: 2px 0 0; font-size: 14px; line-height: 1.45; }
+  .score { margin-bottom: 12px; }
+  .score-top { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--ink-2); margin-bottom: 5px; }
+  .score-top b { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .score-track { position: relative; height: 8px; border-radius: 4px; background: var(--sunk); overflow: hidden; }
+  .score-track::before, .score-track::after { content: ""; position: absolute; top: 0; bottom: 0; width: 2px; background: var(--surface); z-index: 2; }
+  .score-track::before { left: 50%; } .score-track::after { left: 75%; }
+  .score-fill { height: 100%; border-radius: 4px; transition: width .4s ease; }
+  .inds { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); border-radius: 8px; overflow: hidden; margin-top: 14px; }
+  .inds div { background: var(--surface); padding: 9px 11px; }
+  .inds dt { font-size: 11px; color: var(--ink-3); }
+  .inds dd { margin: 1px 0 0; font-size: 13px; line-height: 1.35; }
 
-    .graticule {
-      fill: none;
-      stroke: var(--ink-primary);
-      stroke-width: 0.35px;
-      stroke-opacity: 0.14;
-      stroke-dasharray: 2 3;
-    }
+  /* Timeline */
+  .tl-scroll { overflow-x: auto; padding: 4px 0 8px; scrollbar-width: thin; }
+  #timeline { display: block; }
+  #timeline .lane-bg { fill: var(--sunk); opacity: .55; }
+  #timeline .lane-label { font-size: 13px; font-weight: 600; fill: var(--ink); }
+  #timeline .lane-count { font-size: 11px; fill: var(--ink-3); }
+  #timeline .tick line { stroke: var(--rule); }
+  #timeline .tick text { font-size: 11px; fill: var(--ink-3); font-variant-numeric: tabular-nums; }
+  #timeline .tick.year line { stroke: var(--ink-3); stroke-opacity: .5; }
+  #timeline .tick.year text { font-size: 12px; font-weight: 600; fill: var(--ink-2); }
+  #timeline .today line { stroke: var(--accent); stroke-width: 1.5; }
+  #timeline .today text { font-size: 11px; font-weight: 600; fill: var(--accent-ink); }
+  #timeline .band { fill: var(--accent); opacity: .06; }
+  .dot { stroke: var(--surface); stroke-width: 1.5px; cursor: pointer; transition: opacity .15s; }
+  .dot.window { fill: var(--surface) !important; stroke-width: 2px; }
+  .dot.dim { opacity: .14; }
+  .dot-ring { fill: none; stroke: var(--accent); stroke-width: 2px; pointer-events: none; }
+  .dot-label { font-size: 11px; font-weight: 650; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; pointer-events: none; }
+  .tl-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 4px 20px 16px; font-size: 12px; color: var(--ink-2); }
+  .tl-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .tl-legend i { width: 10px; height: 10px; border-radius: 50%; }
+  .tl-legend i.ring { border: 2px solid var(--ink-2); }
 
-    .sphere-outline {
-      fill: var(--map-sphere-bg);
-      stroke: var(--ink-primary);
-      stroke-width: 0.75px;
-      stroke-opacity: 0.28;
-    }
+  /* Table */
+  .tbl-head-right { font-size: 13px; color: var(--ink-3); }
+  .tbl-scroll { overflow-x: auto; margin-top: 14px; border-top: 1px solid var(--rule); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead th { position: sticky; top: 0; background: var(--surface); text-align: left; font-weight: 500; font-size: 12px; color: var(--ink-3); padding: 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  thead th button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 10px 14px; width: 100%; box-sizing: border-box; }
+  thead th button:hover { color: var(--ink); }
+  thead th button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  thead th[aria-sort] button { color: var(--ink); font-weight: 600; }
+  thead th .arr { font-size: 10px; opacity: .0; }
+  thead th[aria-sort] .arr { opacity: 1; }
+  tbody td { padding: 10px 14px; border-bottom: 1px solid var(--rule-2); vertical-align: middle; }
+  tbody tr { cursor: pointer; transition: background-color .12s; }
+  tbody tr:hover { background: var(--hover); }
+  tbody tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  tbody tr.sel { background: var(--accent-wash); box-shadow: inset 3px 0 0 var(--accent); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.c-name { font-weight: 600; white-space: nowrap; }
+  td.c-name small { font-weight: 400; font-size: 11px; color: var(--ink-3); margin-left: 6px; letter-spacing: .04em; }
+  td.c-date { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.c-in { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .chip { display: inline-flex; align-items: center; gap: 7px; }
+  .chip i { width: 10px; height: 10px; border-radius: 3px; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+  .win { display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); border: 1px dashed var(--ink-3); border-radius: 4px; padding: 0 5px; vertical-align: 1px; }
+  td.c-sys, td.c-type { color: var(--ink-2); font-size: 13px; white-space: nowrap; }
+  td.c-formula { color: var(--ink-2); font-size: 13px; max-width: 340px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  td.c-tier { white-space: nowrap; font-size: 13px; }
+  td.empty { text-align: center; padding: 40px 14px; color: var(--ink-3); cursor: default; }
+  @media (max-width: 1280px) { .col-formula { display: none; } }
+  @media (max-width: 900px) { .col-sys { display: none; } }
+  @media (max-width: 560px) {
+    .col-type { display: none; }
+    table { font-size: 13px; }
+    tbody td, thead th button { padding-left: 10px; padding-right: 10px; }
+    td.c-name small { display: none; }
+  }
 
-    .brand-mark .mk-line { stroke: var(--rule-color); }
-    [data-theme="dark"] .brand-mark .mk-line { stroke: #8FA9C2; }
-    .brand-mark .mk-node { fill: var(--ink-primary); }
-    #theme-toggle svg { transition: transform .45s cubic-bezier(.3,.8,.25,1); }
-    @media (prefers-reduced-motion: reduce) { #theme-toggle svg { transition: none; } }
+  /* Tooltip */
+  #tip { position: fixed; z-index: 60; pointer-events: none; min-width: 210px; max-width: 280px; padding: 11px 13px; border-radius: 10px; background: var(--surface); border: 1px solid var(--rule); box-shadow: 0 10px 30px -10px rgba(0,0,0,.35); font-size: 13px; opacity: 0; transform: translateY(4px); transition: opacity .12s, transform .12s; }
+  #tip.on { opacity: 1; transform: none; }
+  #tip .t-name { font-size: 15px; font-weight: 650; letter-spacing: -.01em; }
+  #tip .t-name small { font-size: 11px; font-weight: 400; color: var(--ink-3); margin-left: 6px; }
+  #tip .t-row { display: flex; justify-content: space-between; gap: 14px; margin-top: 4px; color: var(--ink-2); }
+  #tip .t-row b { color: var(--ink); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  #tip hr { border: 0; border-top: 1px solid var(--rule-2); margin: 8px 0 4px; }
 
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: var(--bg-paper);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: var(--rule-color);
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--ink-muted);
-    }
-  </style>
-  <script>
-    (function() {
-      const saved = (()=>{try{return localStorage.getItem('struve-theme-pref')}catch(e){return null}})() || 'auto';
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const effective = saved === 'auto' ? (prefersDark ? 'dark' : 'light') : saved;
-      document.documentElement.setAttribute('data-theme', effective);
-    })();
-  </script>
+  /* Footer */
+  footer { margin-top: 40px; border-top: 1px solid var(--rule); }
+  .foot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px 40px; padding-block: 28px 20px; }
+  .foot-grid h3 { margin: 0 0 6px; font-size: 13px; font-weight: 650; }
+  .foot-grid p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--ink-2); max-width: 62ch; }
+  .foot-grid a { text-decoration-color: var(--rule); text-underline-offset: 2px; }
+  .foot-grid a:hover { color: var(--accent-ink); }
+  .foot-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding-block: 16px 32px; border-top: 1px solid var(--rule-2); font-size: 12px; color: var(--ink-3); }
+  .foot-line strong { color: var(--ink); font-weight: 600; }
+</style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-vermilion/20 selection:text-ink">
+<body>
 
-  <!-- Top Struve Research Institutional Masthead -->
-  <header class="border-b border-rule bg-surface">
-    <div class="max-w-[1620px] mx-auto px-4 sm:px-8 py-3.5 sm:py-4">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        
-        <!-- Left: Struve Research wordmark + observatory title -->
-        <div class="flex items-center gap-4 sm:gap-5">
-          <a href="https://tarmojuristo.github.io/elections/" class="flex items-center gap-2.5 shrink-0 text-ink" aria-label="Struve Research">
-            <svg class="brand-mark" width="24" height="41" viewBox="1.56 -12.16 72.35 124.07" aria-hidden="true">
-              <polygon points="24.82,32.91 64.39,39.37 10.26,57.42" fill="#F2692A"/>
-              <path class="mk-line" d="M23.45 31.19 66.58 39.12M23.45 31.19 8.41 58.61M66.58 39.12 8.41 58.61M66.58 39.12 51.33 72.94M8.41 58.61 51.33 72.94M8.41 58.61 16.15 104.36M51.33 72.94 16.15 104.36" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-              <path d="M66.58 39.12 56.38 1.42M23.45 31.19 56.38 1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="0 3.6" fill="none"/>
-              <circle cx="56.38" cy="1.42" r="2.6" fill="var(--bg-surface)" stroke="currentColor" stroke-width="1.4"/>
-              <g class="mk-node"><circle cx="23.45" cy="31.19" r="3.2"/><circle cx="66.58" cy="39.12" r="3.2"/><circle cx="8.41" cy="58.61" r="3.2"/><circle cx="51.33" cy="72.94" r="3.2"/><circle cx="16.15" cy="104.36" r="3.2"/></g>
-            </svg>
-            <span class="text-[21px] font-semibold leading-none tracking-tight">Struve<span class="block text-[11px] font-normal tracking-[0.08em] text-muted mt-1">Research</span></span>
-          </a>
-          <span class="w-px self-stretch bg-rule" aria-hidden="true"></span>
-          <div>
-            <span class="text-[10px] uppercase tracking-[0.14em] text-muted">Elections observatory · December 2026</span>
-            <h1 class="font-sans text-xl sm:text-2xl font-bold text-ink tracking-tight leading-tight mt-0.5">
-              Global Elections Observatory
-            </h1>
-          </div>
-        </div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://tarmojuristo.github.io/elections/" aria-label="Struve Research — Global Elections Observatory">
+      <svg width="22" height="38" viewBox="1.56 -12.16 72.35 124.07" aria-hidden="true">
+        <polygon points="24.82,32.91 64.39,39.37 10.26,57.42" fill="#F2692A"/>
+        <path class="mk-line" d="M23.45 31.19 66.58 39.12M23.45 31.19 8.41 58.61M66.58 39.12 8.41 58.61M66.58 39.12 51.33 72.94M8.41 58.61 51.33 72.94M8.41 58.61 16.15 104.36M51.33 72.94 16.15 104.36" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        <path d="M66.58 39.12 56.38 1.42M23.45 31.19 56.38 1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="0 3.6" fill="none"/>
+        <circle cx="56.38" cy="1.42" r="2.6" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"/>
+        <g class="mk-node"><circle cx="23.45" cy="31.19" r="3.2"/><circle cx="66.58" cy="39.12" r="3.2"/><circle cx="8.41" cy="58.61" r="3.2"/><circle cx="51.33" cy="72.94" r="3.2"/><circle cx="16.15" cy="104.36" r="3.2"/></g>
+      </svg>
+      <span class="brand-word">Struve<span>Research</span></span>
+    </a>
+    <div class="top-right">
+      <span class="num" id="asof">As of 8 Dec 2026</span>
+      <button type="button" id="theme-toggle" class="icon-btn" onclick="cycleTheme()"></button>
+    </div>
+  </div>
+</header>
 
-        <!-- Right: Theme Switcher + Primary Mode & Horizon Controls -->
-        <div class="flex flex-col sm:items-end gap-2">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <!-- Colour mode: one button that cycles auto → light → dark -->
-            <button type="button" id="theme-toggle" onclick="cycleTheme()"
-              class="w-8 h-8 border border-rule bg-paper text-ink hover:bg-elevated flex items-center justify-center transition-colors"></button>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Global Elections Observatory</div>
+      <h1>Who votes <em>next</em>, and how free is the vote?</h1>
+      <p class="dek" id="dek">Upcoming presidential, parliamentary and local elections in 96 countries, with how each one is run and our assessment of how competitive it is.</p>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</section>
 
-            <!-- Choropleth Coloring Mode Switcher -->
-            <div class="inline-flex border border-rule bg-paper p-0.5" role="group" aria-label="Choropleth Colouring Mode">
-              <button id="btn-mode-time" onclick="setColourMode('time')"
-                class="px-3 py-1 text-xs font-semibold transition-colors flex items-center gap-2 bg-ink text-surface">
-                <span class="w-2 h-2 rounded-full bg-vermilion inline-block"></span>
-                Time to Next Election
-              </button>
-              <button id="btn-mode-integrity" onclick="setColourMode('integrity')"
-                class="px-3 py-1 text-xs font-medium transition-colors flex items-center gap-2 text-ink hover:bg-elevated">
-                <span class="w-2 h-2 rounded-full bg-geodetic inline-block"></span>
-                Freedom &amp; Competitiveness
-              </button>
-            </div>
-          </div>
-
-          <!-- Election Type Filter -->
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="font-mono text-[10px] uppercase tracking-wider text-muted hidden sm:inline">Cycle:</span>
-            <div id="type-filter-group" class="inline-flex border border-rule bg-paper p-0.5" role="group" aria-label="Election Type Filter">
-              <button data-type="all" onclick="setElectionType('all')"
-                class="type-btn px-2.5 py-1 text-xs font-semibold bg-vermilion text-white transition-colors">
-                All Upcoming
-              </button>
-              <button data-type="presidential" onclick="setElectionType('presidential')"
-                class="type-btn px-2.5 py-1 text-xs font-medium text-ink hover:bg-elevated transition-colors">
-                Presidential
-              </button>
-              <button data-type="parliamentary" onclick="setElectionType('parliamentary')"
-                class="type-btn px-2.5 py-1 text-xs font-medium text-ink hover:bg-elevated transition-colors">
-                Parliamentary
-              </button>
-              <button data-type="local" onclick="setElectionType('local')"
-                class="type-btn px-2.5 py-1 text-xs font-medium text-ink hover:bg-elevated transition-colors">
-                Local / Subnational
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Secondary Sub-bar: Search, Region, Uncertainty Horizon Toggle & Live Wave Counters -->
-      <div class="mt-3.5 pt-3 border-t border-rulelight flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <div class="relative w-56 sm:w-64">
-            <input id="country-search" type="text" placeholder="Filter polity, formula, system..."
-              oninput="handleSearch(this.value)"
-              class="w-full pl-8 pr-3 py-1.5 text-xs bg-paper border border-rule text-ink placeholder:text-muted focus:outline-none focus:border-vermilion transition-colors" />
-            <svg class="w-3.5 h-3.5 text-muted absolute left-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="7" stroke-width="1.8"></circle>
-              <path d="M20 20l-3.5-3.5" stroke-width="1.8" stroke-linecap="round"></path>
-            </svg>
-          </div>
-
-          <select id="region-filter" onchange="setRegionFilter(this.value)"
-            class="px-2.5 py-1.5 text-xs bg-paper border border-rule text-ink focus:outline-none focus:border-vermilion">
-            <option value="All">All regions (96 countries)</option>
-            <option value="Europe">Europe</option>
-            <option value="Americas">Americas</option>
-            <option value="Asia-Pacific">Asia-Pacific</option>
-            <option value="Middle East & North Africa">Middle East &amp; North Africa</option>
-            <option value="Sub-Saharan Africa">Sub-Saharan Africa</option>
-          </select>
-
-          <button id="btn-certainty-toggle" onclick="toggleCertaintyOverlay()"
-            class="px-2.5 py-1.5 text-xs font-mono border border-rule bg-paper text-ink hover:border-vermilion flex items-center gap-1.5 transition-colors"
-            title="Highlight distinction between fixed statutory dates and constitutional windows">
-            <span id="certainty-dot" class="w-2 h-2 border border-ink bg-transparent inline-block"></span>
-            <span>Window Uncertainty: <strong id="certainty-state">Off</strong></span>
-          </button>
-        </div>
-
-        <!-- Tabular Wave Telemetry Summary -->
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] font-mono text-muted tabular-nums">
-          <div class="flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 bg-vermilion inline-block border border-ink/20"></span>
-            <span>&le;6 MO (ACTIVE WAVE): <strong id="stat-imminent" class="text-ink">0</strong></span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 bg-ochre inline-block border border-ink/20"></span>
-            <span>6–18 MO: <strong id="stat-near" class="text-ink">0</strong></span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 bg-slatemid inline-block border border-ink/20"></span>
-            <span>18–36 MO: <strong id="stat-mid" class="text-ink">0</strong></span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 inline-block border border-ink/20" id="legend-chip-far" style="background:#C2CFDB"></span>
-            <span>&gt;36 MO: <strong id="stat-far" class="text-ink">0</strong></span>
-          </div>
-        </div>
+<div class="controls" role="region" aria-label="Filters">
+  <div class="wrap">
+    <div class="ctl">
+      <span class="ctl-label">Colour by</span>
+      <div class="seg" role="group" aria-label="Colour the map by">
+        <button type="button" id="btn-mode-time" aria-pressed="true" onclick="setColourMode('time')">Time to vote</button>
+        <button type="button" id="btn-mode-integrity" aria-pressed="false" onclick="setColourMode('integrity')">Freedom</button>
       </div>
     </div>
-  </header>
-
-  <!-- Main Workspace: Cartographic Observatory + Country Institutional Dossier -->
-  <main class="max-w-[1620px] w-full mx-auto px-4 sm:px-8 py-5 flex-1 flex flex-col gap-6">
-    
-    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
-      
-      <!-- Left 8 Columns: Interactive Geodetic World Map -->
-      <section class="xl:col-span-8 border border-rule bg-surface flex flex-col relative overflow-hidden min-h-[470px] sm:min-h-[590px]">
-        <div class="px-4 py-2.5 border-b border-rule flex flex-wrap items-center justify-between gap-2 bg-surface z-10">
-          <div class="flex items-center gap-2.5">
-            <span class="font-mono text-[10px] uppercase tracking-[0.12em] px-1.5 py-0.5 bg-paper border border-rule text-muted">
-              FIG. 01
-            </span>
-            <span id="map-layer-title" class="text-xs font-semibold text-ink">
-              Time to Next Election — All Upcoming Cycles
-            </span>
-          </div>
-
-          <div class="flex items-center gap-1.5">
-            <span id="map-source-badge" class="font-mono text-[10px] text-muted hidden sm:inline mr-1">Natural Earth · 1:110m</span>
-            <button onclick="zoomMap(1.35)" title="Zoom In"
-              class="w-7 h-7 border border-rule bg-paper hover:bg-ink hover:text-surface text-xs font-mono flex items-center justify-center transition-colors">+</button>
-            <button onclick="zoomMap(0.75)" title="Zoom Out"
-              class="w-7 h-7 border border-rule bg-paper hover:bg-ink hover:text-surface text-xs font-mono flex items-center justify-center transition-colors">−</button>
-            <button onclick="resetZoom()" title="Reset Projection"
-              class="px-2.5 h-7 border border-rule bg-paper hover:bg-ink hover:text-surface text-[11px] font-mono transition-colors">Reset</button>
-          </div>
-        </div>
-
-        <div id="map-container" class="relative flex-1 w-full geodetic-canvas flex items-center justify-center overflow-hidden">
-          <div class="pointer-events-none absolute top-2.5 left-2.5 font-mono text-[9px] text-muted/60 select-none">+ 90°N / 180°W</div>
-          <div class="pointer-events-none absolute top-2.5 right-2.5 font-mono text-[9px] text-muted/60 select-none">90°N / 180°E +</div>
-
-          <svg id="world-map" class="w-full h-full"></svg>
-
-          <!-- Floating Precision Tooltip -->
-          <div id="map-tooltip" class="pointer-events-none fixed z-50 hidden bg-surface border border-ink px-3.5 py-2.5 max-w-[290px] shadow-sm">
-            <div class="flex items-baseline justify-between gap-4 border-b border-rule pb-1.5 mb-1.5">
-              <div>
-                <span id="tt-name" class="font-sans font-bold text-base text-ink leading-none">Country</span>
-                <span id="tt-iso" class="font-mono text-[10px] text-muted ml-1.5">ISO</span>
-              </div>
-              <span id="tt-region" class="font-mono text-[10px] uppercase text-muted">Region</span>
-            </div>
-            <div class="space-y-1 text-xs">
-              <div class="flex justify-between gap-4">
-                <span class="text-muted">Next Ballot:</span>
-                <span id="tt-next" class="font-mono font-medium text-ink tabular-nums text-right">—</span>
-              </div>
-              <div class="flex justify-between gap-4">
-                <span class="text-muted">Horizon:</span>
-                <span id="tt-countdown" class="font-mono font-semibold text-vermilion tabular-nums">—</span>
-              </div>
-              <div class="flex justify-between gap-4 pt-1 border-t border-rulelight">
-                <span class="text-muted">Regime Tier:</span>
-                <span id="tt-tier" class="font-medium text-ink text-right">—</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Bottom-Left Legend Box -->
-          <div id="map-legend" class="absolute bottom-3 left-3 z-10 bg-surface/95 backdrop-blur-xs border border-rule px-3.5 py-2.5 max-w-[335px]">
-            <div id="legend-title" class="font-mono text-[10px] uppercase tracking-wider text-muted mb-2">
-              Horizon to Next Scheduled Vote
-            </div>
-            <div id="legend-items" class="grid grid-cols-1 gap-1.5 text-[11px]"></div>
-          </div>
-
-          <!-- Bottom-Right Synthesis Note -->
-          <div class="absolute bottom-3 right-3 z-10 hidden sm:block bg-surface/95 border border-rule px-2.5 py-1 text-[10px] font-mono text-muted">
-            Click any polity to inspect institutional dossier
-          </div>
-        </div>
-      </section>
-
-      <!-- Right 4 Columns: Country Electoral System Dossier -->
-      <aside class="xl:col-span-4 border border-rule bg-surface flex flex-col">
-        <div class="px-4 py-2.5 border-b border-rule flex items-center justify-between bg-surface">
-          <div class="flex items-center gap-2">
-            <span class="font-mono text-[10px] uppercase tracking-[0.12em] px-1.5 py-0.5 bg-paper border border-rule text-muted">
-              FIG. 02
-            </span>
-            <span class="text-xs font-semibold text-ink">Institutional &amp; Electoral Dossier</span>
-          </div>
-          <span id="dossier-iso-badge" class="font-mono text-[11px] text-vermilion font-semibold">EST · #233</span>
-        </div>
-
-        <div id="profile-content" class="p-5 flex-1 flex flex-col gap-5 overflow-y-auto max-h-[780px]"></div>
-      </aside>
+    <div class="ctl">
+      <span class="ctl-label">Election</span>
+      <div class="seg" id="type-filter-group" role="group" aria-label="Election type">
+        <button type="button" data-type="all" aria-pressed="true" onclick="setElectionType('all')">Any</button>
+        <button type="button" data-type="presidential" aria-pressed="false" onclick="setElectionType('presidential')">Presidential</button>
+        <button type="button" data-type="parliamentary" aria-pressed="false" onclick="setElectionType('parliamentary')">Parliamentary</button>
+        <button type="button" data-type="local" aria-pressed="false" onclick="setElectionType('local')">Local</button>
+      </div>
     </div>
+    <div class="ctl ctl-push search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="country-search" class="field" type="search" placeholder="Country, system, formula…" aria-label="Search countries" oninput="handleSearch(this.value)">
+    </div>
+    <div class="ctl ctl-pair">
+      <select id="region-filter" class="field" aria-label="Region" onchange="setRegionFilter(this.value)">
+        <option value="All">All regions (96 countries)</option>
+        <option value="Europe">Europe</option>
+        <option value="Americas">Americas</option>
+        <option value="Asia-Pacific">Asia-Pacific</option>
+        <option value="Middle East & North Africa">Middle East &amp; North Africa</option>
+        <option value="Sub-Saharan Africa">Sub-Saharan Africa</option>
+      </select>
+      <select id="tier-filter" class="field" aria-label="Freedom rating" onchange="setTierFilter(this.value)">
+        <option value="All">Any rating</option>
+        <option value="Free & Highly Competitive">Free &amp; competitive</option>
+        <option value="Competitive with Flaws">Competitive with flaws</option>
+        <option value="Electoral Autocracy">Electoral autocracy</option>
+        <option value="Closed / Non-Competitive">Closed / non-competitive</option>
+      </select>
+    </div>
+  </div>
+</div>
 
-    <!-- Bottom Section: Chronological Election Arc Matrix -->
-    <section class="border border-rule bg-surface">
-      <div class="px-5 py-4 border-b border-rule flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+<main class="wrap">
+  <div class="explore">
+    <section class="card map-card" aria-labelledby="map-layer-title">
+      <div class="card-head">
         <div>
-          <div class="flex items-center gap-2.5">
-            <span class="font-mono text-[10px] uppercase tracking-[0.12em] px-1.5 py-0.5 bg-paper border border-rule text-muted">
-              TABLE 03
-            </span>
-            <h2 class="font-sans text-lg sm:text-xl font-bold text-ink tracking-tight leading-none">
-              Chronological Election Schedule &amp; Institutional Matrix
-            </h2>
-          </div>
-          <p class="text-xs text-muted mt-1.5">
-            Ordered chronologically by upcoming vote horizon from December 2026. Select any row to inspect its electoral system.
-          </p>
+          <h2 id="map-layer-title">Time to the next election</h2>
+          <p id="map-layer-sub">Any election type · counted from 8 December 2026</p>
         </div>
-
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="font-mono text-[10px] uppercase tracking-wider text-muted mr-1">Contestation Tier:</span>
-          <button onclick="setTierFilter('All')" data-tier="All"
-            class="tier-chip px-2.5 py-1 text-[11px] font-mono border border-ink bg-ink text-surface transition-colors">
-            All
+        <div class="zoom">
+          <button type="button" class="switch" id="btn-certainty-toggle" aria-pressed="false" onclick="toggleCertaintyOverlay()" title="Outline countries whose next date is a constitutional deadline rather than a fixed day" style="border:0;min-width:0;padding:0 10px 0 0">
+            <i></i>Flexible dates
           </button>
-          <button onclick="setTierFilter('Free & Highly Competitive')" data-tier="Free & Highly Competitive"
-            class="tier-chip px-2.5 py-1 text-[11px] font-mono border border-rule bg-paper text-ink hover:border-ink transition-colors">
-            Free &amp; Competitive
-          </button>
-          <button onclick="setTierFilter('Competitive with Flaws')" data-tier="Competitive with Flaws"
-            class="tier-chip px-2.5 py-1 text-[11px] font-mono border border-rule bg-paper text-ink hover:border-ink transition-colors">
-            Flawed / Asymmetric
-          </button>
-          <button onclick="setTierFilter('Electoral Autocracy')" data-tier="Electoral Autocracy"
-            class="tier-chip px-2.5 py-1 text-[11px] font-mono border border-rule bg-paper text-ink hover:border-ink transition-colors">
-            Electoral Autocracy
-          </button>
-          <button onclick="setTierFilter('Closed / Non-Competitive')" data-tier="Closed / Non-Competitive"
-            class="tier-chip px-2.5 py-1 text-[11px] font-mono border border-rule bg-paper text-ink hover:border-ink transition-colors">
-            Closed / Non-Competitive
-          </button>
+          <button type="button" onclick="zoomMap(1.5)" aria-label="Zoom in">+</button>
+          <button type="button" onclick="zoomMap(1/1.5)" aria-label="Zoom out">−</button>
+          <button type="button" onclick="resetZoom()">Reset</button>
         </div>
       </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-          <thead>
-            <tr class="border-b border-rule bg-paper font-mono text-[10px] uppercase tracking-wider text-muted">
-              <th class="py-2.5 px-4 font-medium">Polity</th>
-              <th class="py-2.5 px-4 font-medium">System Architecture</th>
-              <th class="py-2.5 px-4 font-medium">Next Scheduled Vote</th>
-              <th class="py-2.5 px-4 font-medium">Cycle Type</th>
-              <th class="py-2.5 px-4 font-medium">Horizon</th>
-              <th class="py-2.5 px-4 font-medium">Voting Formula</th>
-              <th class="py-2.5 px-4 font-medium">Freedom &amp; Competition</th>
-            </tr>
-          </thead>
-          <tbody id="schedule-table-body" class="divide-y divide-rulelight text-xs"></tbody>
-        </table>
+      <div class="map-wrap" id="map-container">
+        <svg id="world-map" role="img" aria-label="World map of upcoming elections"></svg>
+        <div class="map-hint">Click a country for its profile · scroll or pinch to zoom</div>
       </div>
+      <div class="legend" id="legend-items"></div>
     </section>
 
-    <!-- Struve Research Methodological Note Footer -->
-    <footer class="border border-rule bg-surface px-5 py-4 text-xs text-muted">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div>
-          <div class="font-mono text-[10px] uppercase tracking-wider text-ink font-semibold mb-1">
-            01 / Temporal Baseline &amp; Wave Windows
-          </div>
-          <p class="leading-relaxed text-[11px]">
-            Countdowns are anchored to <strong class="text-ink font-semibold">December 8, 2026</strong>. Where parliamentary systems permit early dissolution or constitutional election windows (marked <span class="font-mono text-ink">WINDOW</span>), the latest statutory deadline or official electoral commission target date is plotted.
-          </p>
-        </div>
-        <div>
-          <div class="font-mono text-[10px] uppercase tracking-wider text-ink font-semibold mb-1">
-            02 / Contestation &amp; Integrity Taxonomy
-          </div>
-          <p class="leading-relaxed text-[11px]">
-            Regime tiers and the 0–100 scores are Struve Research&rsquo;s own editorial assessment of multi-party contestation, election administration, and media and institutional checks. They are informed by V-Dem, Freedom House and IFES ElectionGuide, but are not taken from those indices and should be read as indicative.
-          </p>
-        </div>
-        <div>
-          <div class="font-mono text-[10px] uppercase tracking-wider text-ink font-semibold mb-1">
-            03 / Geodetic Triangulation Model
-          </div>
-          <p class="leading-relaxed text-[11px]">
-            Like stations along the 19th-century Struve Geodetic Arc, individual national elections act as triangulation nodes revealing broader regional shifts in democratic resilience, coalition fragmentation, and institutional design.
-          </p>
-        </div>
-      </div>
-      <div class="mt-4 pt-3 border-t border-rulelight flex flex-wrap justify-between gap-x-6 gap-y-1 text-[11px]">
-        <span><strong class="text-ink font-semibold">Struve Research</strong> · Tallinn, Estonia</span>
-        <span>Dates verified for flagged countries in December 2026 · corrections: <span class="text-ink select-all">hello@struve.ee</span></span>
-      </div>
-    </footer>
+    <aside class="card profile" aria-label="Country profile">
+      <div class="profile-scroll" id="profile-content"></div>
+    </aside>
+  </div>
 
-  </main>
+  <section class="card" aria-labelledby="tl-title">
+    <div class="card-head">
+      <div>
+        <h2 id="tl-title">Every scheduled vote, 2027–2032</h2>
+        <p id="tl-sub">Each dot is one election. Hover for details, click to open the country.</p>
+      </div>
+    </div>
+    <div class="tl-scroll" id="tl-scroll"><svg id="timeline" aria-label="Timeline of upcoming elections"></svg></div>
+    <div class="tl-legend" id="tl-legend"></div>
+  </section>
 
-  <script>
-    // Reference Epoch: December 8, 2026
+  <section class="card" aria-labelledby="tbl-title">
+    <div class="card-head">
+      <div>
+        <h2 id="tbl-title">All countries, soonest vote first</h2>
+        <p>Select a row to open the country profile. Click a column heading to sort.</p>
+      </div>
+      <div class="tbl-head-right num" id="tbl-count"></div>
+    </div>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr id="tbl-headrow"></tr></thead>
+        <tbody id="schedule-table-body"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <h3>Dates</h3>
+      <p>Countdowns are counted from <strong>8 December 2026</strong>. Where a parliament can be dissolved early, or the constitution sets a deadline rather than a day (marked <span class="win" style="margin:0">Window</span>), we show the latest legal date or the election commission&rsquo;s target date.</p>
+    </div>
+    <div>
+      <h3>Ratings</h3>
+      <p>Regime tiers and the 0–100 scores are Struve Research&rsquo;s own editorial assessment of multi-party contestation, election administration, and media and institutional checks. They are informed by V-Dem, Freedom House and IFES ElectionGuide, but are not taken from those indices and should be read as indicative.</p>
+    </div>
+    <div>
+      <h3>Coverage</h3>
+      <p>The observatory covers <span id="foot-count">96</span> countries. Countries shown in grey on the map are not covered yet; for those, see <a href="https://www.electionguide.org/" target="_blank" rel="noopener">IFES ElectionGuide</a>. Borders: Natural Earth 1:110m.</p>
+    </div>
+  </div>
+  <div class="wrap foot-line">
+    <span><strong>Struve Research</strong> · Tallinn, Estonia</span>
+    <span>Dates verified for flagged countries in December 2026 · corrections: <span style="color:var(--ink);user-select:all">hello@struve.ee</span></span>
+  </div>
+</footer>
+
+<div id="tip" role="tooltip"></div>
+
+<script>
+    // Reference date: 8 December 2026 (all countdowns are measured from here)
     const REF_DATE = new Date('2026-12-08T00:00:00Z');
 
-    // 96-Country Electoral & Institutional Dataset
     const COUNTRIES_DATA = [
       {
         id: "233", iso3: "EST", name: "Estonia", region: "Europe",
@@ -2116,7 +2082,6 @@
       }
     ];
 
-    // Offline-Safe Built-In Stylized World GeoJSON Polygons (Guarantees map renders even if CDNs fail)
     const OFFLINE_WORLD_GEOJSON = {
       type: "FeatureCollection",
       features: [
@@ -2218,9 +2183,32 @@
       ]
     };
 
-    // Global State
-    let state = {
-      themePreference: (()=>{try{return localStorage.getItem('struve-theme-pref')}catch(e){return null}})() || 'auto',
+    // ------------------------------------------------------------------
+    // Constants
+    // ------------------------------------------------------------------
+    const TYPES = ['presidential', 'parliamentary', 'local'];
+    const TYPE_LABEL = { presidential: 'Presidential', parliamentary: 'Parliamentary', local: 'Local' };
+    const TYPE_LONG = { presidential: 'Presidential / head of state', parliamentary: 'Parliamentary / legislature', local: 'Local / subnational' };
+    const TIERS = ['Free & Highly Competitive', 'Competitive with Flaws', 'Electoral Autocracy', 'Closed / Non-Competitive'];
+    const TIER_VAR = { 'Free & Highly Competitive': '--t1', 'Competitive with Flaws': '--t2', 'Electoral Autocracy': '--t3', 'Closed / Non-Competitive': '--t4' };
+    const TIER_SHORT = { 'Free & Highly Competitive': 'Free & competitive', 'Competitive with Flaws': 'Competitive with flaws', 'Electoral Autocracy': 'Electoral autocracy', 'Closed / Non-Competitive': 'Closed / non-competitive' };
+    const TIER_NOTE = { 'Free & Highly Competitive': 'Open multi-party contest', 'Competitive with Flaws': 'Real contest, uneven field', 'Electoral Autocracy': 'Opposition restricted', 'Closed / Non-Competitive': 'No meaningful multi-party vote' };
+    const HORIZONS = [
+      { k: 'h1', label: 'Within 6 months', sub: 'to early Jun 2027' },
+      { k: 'h2', label: '6–18 months', sub: 'Jun 2027 – Jun 2028' },
+      { k: 'h3', label: '18–36 months', sub: 'Jun 2028 – Dec 2029' },
+      { k: 'h4', label: 'Over 3 years', sub: '2030 and later' }
+    ];
+    const DAY = 86400000;
+
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    const tierVar = tier => TIER_VAR[tier] ? `var(${TIER_VAR[tier]})` : 'var(--h0)';
+
+    // ------------------------------------------------------------------
+    // State
+    // ------------------------------------------------------------------
+    const state = {
+      themePreference: (() => { try { return localStorage.getItem('struve-theme-pref'); } catch (e) { return null; } })() || 'auto',
       effectiveTheme: document.documentElement.getAttribute('data-theme') || 'light',
       colourMode: 'time',
       electionType: 'all',
@@ -2228,19 +2216,16 @@
       tierFilter: 'All',
       searchQuery: '',
       showCertainty: false,
-      selectedCountryId: '233'
+      selectedCountryId: '233',
+      sort: { key: 'days', dir: 1 }
     };
 
-    // Map & Index References (Support normalized 3-digit string, raw string, integer, and lowercase name)
-    let svg, g, countryLayer, projection, pathGenerator, zoomBehavior;
+    let svg, g, countryLayer, projection, pathGenerator, zoomBehavior, mapFeatures = [];
     const countryById = new Map();
     const countryByName = new Map();
-
     COUNTRIES_DATA.forEach(c => {
-      const padded = String(c.id).padStart(3, '0');
-      const numStr = String(parseInt(c.id, 10));
-      countryById.set(padded, c);
-      countryById.set(numStr, c);
+      countryById.set(String(c.id).padStart(3, '0'), c);
+      countryById.set(String(parseInt(c.id, 10)), c);
       countryByName.set(c.name.toLowerCase(), c);
     });
 
@@ -2259,17 +2244,15 @@
       return null;
     }
 
-    // Theme Resolution & Sync
+    // ------------------------------------------------------------------
+    // Theme: one button cycling auto → light → dark
+    // ------------------------------------------------------------------
     function resolveEffectiveTheme(pref) {
-      if (pref === 'auto') {
-        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        return prefersDark ? 'dark' : 'light';
-      }
+      if (pref === 'auto') return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
       return pref;
     }
-
     const THEME_ICONS = {
-      auto: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/>',
+      auto: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17A8.5 8.5 0 0 0 12 3.5Z" fill="currentColor"/>',
       light: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
       dark: '<path d="M20.6 14.4A9 9 0 0 1 9.6 3.4 9 9 0 1 0 20.6 14.4Z"/>'
     };
@@ -2278,140 +2261,515 @@
 
     function updateThemeSwitchUI() {
       const btn = document.getElementById('theme-toggle');
-      if (!btn) return;
       const mode = state.themePreference;
       const next = THEME_ORDER[(THEME_ORDER.indexOf(mode) + 1) % 3];
-      btn.innerHTML = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${THEME_ICONS[mode]}</svg>`;
+      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${THEME_ICONS[mode]}</svg>`;
       btn.title = `Colour mode: ${THEME_NAMES[mode]} (click for ${THEME_NAMES[next]})`;
       btn.setAttribute('aria-label', btn.title);
     }
-
     function cycleTheme() {
       const next = THEME_ORDER[(THEME_ORDER.indexOf(state.themePreference) + 1) % 3];
-      const btn = document.getElementById('theme-toggle');
       setThemePreference(next);
-      btn.classList.remove('spin'); void btn.offsetWidth; btn.classList.add('spin');
-      btn.querySelector('svg').style.transform = 'rotate(-180deg)';
-      requestAnimationFrame(() => requestAnimationFrame(() => { btn.querySelector('svg').style.transform = ''; }));
+      const icon = document.querySelector('#theme-toggle svg');
+      icon.style.transition = 'none';
+      icon.style.transform = 'rotate(-180deg)';
+      requestAnimationFrame(() => requestAnimationFrame(() => { icon.style.transition = ''; icon.style.transform = ''; }));
     }
-
-    function setThemePreference(pref, skipRefresh = false) {
-      state.themePreference = pref;
-      try { localStorage.setItem('struve-theme-pref', pref); } catch (e) { /* preference still applies for this visit */ }
-      state.effectiveTheme = resolveEffectiveTheme(pref);
+    function setThemePreference(pref) {
+      state.themePreference = THEME_ORDER.includes(pref) ? pref : 'auto';
+      try { localStorage.setItem('struve-theme-pref', state.themePreference); } catch (e) { /* preference still applies for this visit */ }
+      state.effectiveTheme = resolveEffectiveTheme(state.themePreference);
       document.documentElement.setAttribute('data-theme', state.effectiveTheme);
       updateThemeSwitchUI();
-
-      const farChip = document.getElementById('legend-chip-far');
-      if (farChip) {
-        farChip.style.background = state.effectiveTheme === 'dark' ? '#2C3A48' : '#C2CFDB';
-      }
-
-      if (!skipRefresh) {
-        refreshMapColors();
-      }
     }
-
     if (window.matchMedia) {
       window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-        if (state.themePreference === 'auto') {
-          setThemePreference('auto');
-        }
+        if (state.themePreference === 'auto') setThemePreference('auto');
       });
     }
 
-    // Helper: Resolve Next Election for a Country given Type Filter
-    function getNextElectionForCountry(country, typeFilter = 'all') {
-      const types = typeFilter === 'all' ? ['presidential', 'parliamentary', 'local'] : [typeFilter];
-      let best = null;
+    // ------------------------------------------------------------------
+    // Date helpers
+    // ------------------------------------------------------------------
+    function daysUntil(iso) { return Math.round((new Date(iso + 'T00:00:00Z') - REF_DATE) / DAY); }
 
+    function getNextElectionForCountry(country, typeFilter = 'all') {
+      const types = typeFilter === 'all' ? TYPES : [typeFilter];
+      let best = null;
       for (const t of types) {
         const entry = country.elections[t];
         if (!entry || !entry.date) continue;
-        const d = new Date(entry.date + 'T00:00:00Z');
-        const diffDays = Math.round((d - REF_DATE) / (1000 * 60 * 60 * 24));
-        if (diffDays >= -15) {
-          if (!best || diffDays < best.days) {
-            best = {
-              type: t,
-              date: entry.date,
-              direct: entry.direct,
-              certainty: entry.certainty || 'fixed',
-              note: entry.note,
-              days: Math.max(0, diffDays),
-              months: Math.max(0, diffDays / 30.4375)
-            };
-          }
+        const diffDays = daysUntil(entry.date);
+        if (diffDays >= -15 && (!best || diffDays < best.days)) {
+          best = { type: t, date: entry.date, direct: entry.direct, certainty: entry.certainty || 'fixed', note: entry.note, days: Math.max(0, diffDays), months: Math.max(0, diffDays / 30.4375) };
         }
       }
       return best;
     }
 
-    function formatDateEditorial(isoDate) {
-      if (!isoDate) return 'None scheduled';
-      const d = new Date(isoDate + 'T00:00:00Z');
-      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    function formatDate(iso, weekday = false) {
+      if (!iso) return 'None scheduled';
+      const opts = { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' };
+      if (weekday) opts.weekday = 'short';
+      return new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', opts).replace(',', '');
     }
-
-    function formatHorizonLabel(next) {
-      if (!next) return 'None scheduled';
-      if (next.days === 0) return 'Imminent';
-      if (next.days < 60) return `${next.days} days`;
-      const mos = Math.round(next.months);
-      return `${mos} mo (${next.days}d)`;
+    function formatHorizon(days) {
+      if (days == null) return '—';
+      if (days === 0) return 'Today';
+      if (days < 60) return `${days} day${days === 1 ? '' : 's'}`;
+      const m = days / 30.4375;
+      if (m < 24) return `${Math.round(m)} months`;
+      return `${(days / 365.25).toFixed(1)} years`;
     }
-
-    function typeLabel(t) {
-      if (t === 'presidential') return 'Presidential';
-      if (t === 'parliamentary') return 'Parliamentary';
-      if (t === 'local') return 'Local / Subnational';
-      return 'Upcoming';
+    function horizonKey(next) {
+      if (!next) return 'h0';
+      if (next.months <= 6) return 'h1';
+      if (next.months <= 18) return 'h2';
+      if (next.months <= 36) return 'h3';
+      return 'h4';
     }
+    const typeLabel = t => TYPE_LABEL[t] || 'Upcoming';
 
-    // Struve Color Scales (Theme-Aware for Light & Dark Modes)
-    function getTimeHorizonColor(next) {
-      const isDark = state.effectiveTheme === 'dark';
-      if (!next) return isDark ? '#22262B' : '#DCDDDA';
-      const m = next.months;
-      if (m <= 6)  return '#F2692A';
-      if (m <= 18) return isDark ? '#A85530' : '#F5A57D';
-      if (m <= 36) return isDark ? '#4F6F8C' : '#7D96AD';
-      return isDark ? '#2C3A48' : '#C2CFDB';
-    }
-
-    function getIntegrityColor(tier) {
-      const isDark = state.effectiveTheme === 'dark';
-      switch (tier) {
-        case 'Free & Highly Competitive': return isDark ? '#5E83A6' : '#24303C';
-        case 'Competitive with Flaws':    return isDark ? '#3E5468' : '#6F8AA3';
-        case 'Electoral Autocracy':       return isDark ? '#D4561C' : '#E0601F';
-        case 'Closed / Non-Competitive':  return isDark ? '#8A4A2C' : '#7A3E22';
-        default:                          return isDark ? '#22262B' : '#DCDDDA';
+    // ------------------------------------------------------------------
+    // Filters (one definition shared by map, counts, timeline and table)
+    // ------------------------------------------------------------------
+    function matches(c) {
+      if (state.regionFilter !== 'All' && c.region !== state.regionFilter) return false;
+      if (state.tierFilter !== 'All' && c.tier !== state.tierFilter) return false;
+      const q = state.searchQuery;
+      if (q) {
+        const hay = [c.name, c.iso3, c.region, c.systemType, c.formula, c.tier].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
       }
+      return true;
     }
+    const anyFilter = () => state.regionFilter !== 'All' || state.tierFilter !== 'All' || !!state.searchQuery;
 
     function getCountryFill(feature) {
-      const isDark = state.effectiveTheme === 'dark';
       const c = lookupCountry(feature);
-      if (!c) return isDark ? '#1F2328' : '#E1E2DF';
+      if (!c) return 'var(--h0)';
+      if (!matches(c)) return 'var(--out)';
+      if (state.colourMode === 'time') return `var(--${horizonKey(getNextElectionForCountry(c, state.electionType))})`;
+      return tierVar(c.tier);
+    }
 
-      const matchesRegion = state.regionFilter === 'All' || c.region === state.regionFilter;
-      const matchesSearch = !state.searchQuery ||
-        c.name.toLowerCase().includes(state.searchQuery) ||
-        c.systemType.toLowerCase().includes(state.searchQuery) ||
-        c.formula.toLowerCase().includes(state.searchQuery) ||
-        c.tier.toLowerCase().includes(state.searchQuery);
+    // ------------------------------------------------------------------
+    // Headline figures (whole dataset, not filtered)
+    // ------------------------------------------------------------------
+    function renderKpis() {
+      const all = [];
+      COUNTRIES_DATA.forEach(c => TYPES.forEach(t => {
+        const e = c.elections[t];
+        if (e && e.date && daysUntil(e.date) >= 0) all.push({ c, t, e, days: daysUntil(e.date) });
+      }));
+      all.sort((a, b) => a.days - b.days);
+      const first = all[0];
+      const soonCountries = new Set(all.filter(x => x.days / 30.4375 <= 6).map(x => x.c.id)).size;
+      const in2027 = all.filter(x => x.e.date.startsWith('2027')).length;
+      document.getElementById('kpis').innerHTML = `
+        <div class="kpi"><b class="num">${first.days}<small>days</small></b><span>to the next vote: <strong>${esc(first.c.name)}</strong>, ${typeLabel(first.t).toLowerCase()}, ${formatDate(first.e.date)}</span></div>
+        <div class="kpi"><b class="num">${soonCountries}</b><span>countries vote in the next six months</span></div>
+        <div class="kpi"><b class="num">${in2027}</b><span>elections scheduled for 2027 across ${COUNTRIES_DATA.length} countries</span></div>`;
+    }
 
-      if (!matchesRegion || !matchesSearch) {
-        return isDark ? '#1B1E22' : '#E6E7E4';
-      }
-
+    // ------------------------------------------------------------------
+    // Map legend + counts
+    // ------------------------------------------------------------------
+    function updateTelemetryAndLegend() {
+      const pool = COUNTRIES_DATA.filter(matches);
+      const legend = document.getElementById('legend-items');
+      const typeText = state.electionType === 'all' ? 'Any election type' : `${typeLabel(state.electionType)} elections`;
       if (state.colourMode === 'time') {
-        const next = getNextElectionForCountry(c, state.electionType);
-        return getTimeHorizonColor(next);
+        const counts = { h0: 0, h1: 0, h2: 0, h3: 0, h4: 0 };
+        pool.forEach(c => counts[horizonKey(getNextElectionForCountry(c, state.electionType))]++);
+        document.getElementById('map-layer-title').textContent = 'Time to the next election';
+        document.getElementById('map-layer-sub').textContent = `${typeText} · counted from 8 December 2026`;
+        legend.innerHTML = HORIZONS.map(h => `
+          <div class="lg" data-k="${h.k}"><span class="sw" style="background:var(--${h.k})"></span><span><b id="stat-${h.k}">${counts[h.k]}</b> · ${h.label}<small>${h.sub}</small></span></div>`).join('') +
+          `<div class="lg"><span class="sw" style="background:var(--h0)"></span><span>${counts.h0 ? `<b>${counts.h0}</b> · ` : ''}None scheduled<small>or not covered</small></span></div>` +
+          (state.showCertainty ? `<div class="lg dash"><span class="sw"></span><span>Flexible date<small>deadline or window</small></span></div>` : '');
       } else {
-        return getIntegrityColor(c.tier);
+        const counts = {};
+        pool.forEach(c => { counts[c.tier] = (counts[c.tier] || 0) + 1; });
+        document.getElementById('map-layer-title').textContent = 'How free and competitive the vote is';
+        document.getElementById('map-layer-sub').textContent = 'Struve Research assessment of each country’s national elections';
+        legend.innerHTML = TIERS.map(t => `
+          <div class="lg"><span class="sw" style="background:${tierVar(t)}"></span><span><b>${counts[t] || 0}</b> · ${TIER_SHORT[t]}<small>${TIER_NOTE[t]}</small></span></div>`).join('') +
+          `<div class="lg"><span class="sw" style="background:var(--h0)"></span><span>Not covered<small>see IFES ElectionGuide</small></span></div>`;
       }
+      legend.insertAdjacentHTML('beforeend', `<span class="map-foot num">${pool.length} of ${COUNTRIES_DATA.length} countries shown</span>`);
+    }
+
+    // ------------------------------------------------------------------
+    // Country profile
+    // ------------------------------------------------------------------
+    function renderCountryProfile(countryId, fallbackObj = null) {
+      const idStr = String(countryId).padStart(3, '0');
+      const el = document.getElementById('profile-content');
+      if (fallbackObj && fallbackObj.isFallback && !countryById.get(idStr)) {
+        state.selectedCountryId = fallbackObj.id;
+        el.innerHTML = `
+          <div class="p-meta"><span class="tag"><i style="background:var(--h0)"></i>Not yet covered</span></div>
+          <h2 class="p-name">${esc(fallbackObj.name)}</h2>
+          <p class="p-summary">This observatory currently covers ${COUNTRIES_DATA.length} countries. ${esc(fallbackObj.name)} is not one of them yet, so no election dates or assessments are shown.</p>
+          <p class="p-summary">For current information, see <a href="https://www.electionguide.org/" target="_blank" rel="noopener">IFES ElectionGuide</a> or the national election commission.</p>`;
+        markSelectedOnMap();
+        return;
+      }
+      const c = countryById.get(idStr) || COUNTRIES_DATA[0];
+      state.selectedCountryId = c.id;
+      const tc = tierVar(c.tier);
+      const nextAll = getNextElectionForCountry(c, 'all');
+      const focus = state.electionType === 'all' ? nextAll : getNextElectionForCountry(c, state.electionType);
+
+      const cycle = (key) => {
+        const obj = c.elections[key];
+        if (!obj) {
+          return `<li class="cyc na"><span class="bar"></span><span class="lbl">${TYPE_LONG[key]}</span><span class="in">N/A</span>
+            <span class="note">Not directly elected or not applicable under the constitution (${esc(c.headOfState)}).</span></li>`;
+        }
+        const days = Math.max(0, daysUntil(obj.date));
+        const on = state.electionType === key || (state.electionType === 'all' && nextAll && nextAll.type === key);
+        const hk = horizonKey({ months: days / 30.4375 });
+        return `<li class="cyc ${on ? 'on' : ''}">
+            <span class="bar" style="background:var(--${hk})"></span>
+            <span class="lbl">${TYPE_LONG[key]} <em>${obj.direct ? 'Direct' : 'Indirect'}</em></span>
+            <span class="in">${formatHorizon(days)}</span>
+            <span class="date">${formatDate(obj.date, true)}</span>
+            <span class="cert">${obj.certainty === 'window' ? 'deadline / window' : 'fixed date'}</span>
+            <span class="note">${esc(obj.note)}</span>
+          </li>`;
+      };
+      const score = (title, v) => `
+        <div class="score"><div class="score-top"><span>${title}</span><b>${v}</b></div>
+          <div class="score-track"><div class="score-fill" style="width:${v}%;background:${tc}"></div></div></div>`;
+
+      el.innerHTML = `
+        <div class="p-meta"><span>${esc(c.region)}</span><span class="tag"><i style="background:${tc}"></i>${TIER_SHORT[c.tier] || esc(c.tier)}</span><span class="num">${esc(c.iso3)}</span></div>
+        <h2 class="p-name">${esc(c.name)}</h2>
+        <div class="p-sys">${esc(c.systemType)}</div>
+        ${focus ? `
+        <div class="p-next">
+          <div class="big">${focus.days < 60 ? focus.days : (focus.months < 24 ? Math.round(focus.months) : (focus.days / 365.25).toFixed(1))}<small>${focus.days < 60 ? 'days' : (focus.months < 24 ? 'months' : 'years')} to go</small></div>
+          <div class="what">${TYPE_LABEL[focus.type]} election</div>
+          <div class="when">${formatDate(focus.date, true)} · ${focus.certainty === 'window' ? 'deadline / window' : 'fixed date'}</div>
+        </div>` : `
+        <div class="p-next"><div class="what" style="grid-column:1/-1">No ${state.electionType === 'all' ? '' : TYPE_LABEL[state.electionType].toLowerCase() + ' '}election scheduled</div></div>`}
+        <p class="p-summary">${esc(c.summary)}</p>
+
+        <div class="p-h">Election cycle</div>
+        <ol class="cycles">${TYPES.map(cycle).join('')}</ol>
+
+        <div class="p-h">How it votes</div>
+        <dl class="facts">
+          <div><dt>Head of state</dt><dd>${esc(c.headOfState)}</dd></div>
+          <div><dt>Legislature</dt><dd>${esc(c.legislature)}</dd></div>
+          <div><dt>Voting formula</dt><dd>${esc(c.formula)}</dd></div>
+          <div><dt>Terms</dt><dd>${esc(c.terms)}</dd></div>
+        </dl>
+
+        <div class="p-h">Struve assessment <span>0–100</span></div>
+        ${score('Electoral process &amp; administration', c.scores.process)}
+        ${score('Pluralism &amp; opposition access', c.scores.pluralism)}
+        ${score('Institutional checks &amp; media freedom', c.scores.checks)}
+        <dl class="inds">
+          <div><dt>Suffrage</dt><dd>${esc(c.indicators.suffrage)}</dd></div>
+          <div><dt>Administration</dt><dd>${esc(c.indicators.voteIntegrity)}</dd></div>
+          <div><dt>Party competition</dt><dd>${esc(c.indicators.partyCompetition)}</dd></div>
+          <div><dt>Media pluralism</dt><dd>${esc(c.indicators.mediaPluralism)}</dd></div>
+        </dl>`;
+      markSelectedOnMap();
+    }
+
+    function markSelectedOnMap() {
+      if (!countryLayer) return;
+      countryLayer.selectAll('.country')
+        .classed('is-selected', d => {
+          const m = lookupCountry(d);
+          return m ? m.id === state.selectedCountryId : String(d.id).padStart(3, '0') === state.selectedCountryId;
+        })
+        .filter('.is-selected').raise();
+    }
+
+    // ------------------------------------------------------------------
+    // Timeline: every election as a dot, one lane per type
+    // ------------------------------------------------------------------
+    const TL_END = new Date('2033-01-01T00:00:00Z');
+    function renderTimeline() {
+      const host = document.getElementById('tl-scroll');
+      const W = Math.max(host.clientWidth, 820);
+      const m = { l: 128, r: 24, t: 34, b: 12 };
+      const x = d3.scaleUtc().domain([REF_DATE, TL_END]).range([m.l, W - m.r]);
+      const R = 5, D = 2 * R + 1.5;
+
+      const lanes = TYPES.map(type => {
+        const items = [];
+        COUNTRIES_DATA.forEach(c => {
+          const e = c.elections[type];
+          if (!e || !e.date) return;
+          const dt = new Date(e.date + 'T00:00:00Z');
+          if (dt < REF_DATE || dt >= TL_END) return;
+          items.push({ c, type, e, dt, x: x(dt), hit: matches(c) });
+        });
+        items.sort((a, b) => a.x - b.x);
+        const placed = [];
+        let maxOff = 0;
+        items.forEach(it => {
+          for (let k = 0; ; k++) {
+            const off = k === 0 ? 0 : (k % 2 ? 1 : -1) * Math.ceil(k / 2) * D;
+            if (!placed.some(p => Math.abs(p.x - it.x) < D && Math.abs(p.off - off) < D)) {
+              it.off = off; placed.push(it); maxOff = Math.max(maxOff, Math.abs(off)); break;
+            }
+          }
+        });
+        return { type, items, h: Math.max(44, maxOff * 2 + D + 16) };
+      });
+
+      let y = m.t;
+      lanes.forEach(l => { l.y0 = y; l.cy = y + l.h / 2; y += l.h + 6; });
+      const H = y + m.b;
+
+      const s = d3.select('#timeline').attr('width', W).attr('height', H).attr('viewBox', `0 0 ${W} ${H}`);
+      s.selectAll('*').remove();
+
+      s.append('rect').attr('class', 'band').attr('x', x(REF_DATE)).attr('y', m.t - 6)
+        .attr('width', x(new Date(REF_DATE.getTime() + 6 * 30.4375 * DAY)) - x(REF_DATE)).attr('height', H - m.t - m.b + 6);
+
+      lanes.forEach(l => {
+        s.append('rect').attr('class', 'lane-bg').attr('x', m.l - 8).attr('y', l.y0).attr('width', W - m.l - m.r + 16).attr('height', l.h).attr('rx', 8);
+        const dimLane = state.electionType !== 'all' && state.electionType !== l.type;
+        s.append('text').attr('class', 'lane-label').attr('x', 16).attr('y', l.cy - 2).attr('opacity', dimLane ? .4 : 1).text(TYPE_LABEL[l.type]);
+        s.append('text').attr('class', 'lane-count').attr('x', 16).attr('y', l.cy + 14).attr('opacity', dimLane ? .4 : 1)
+          .text(`${l.items.filter(i => i.hit).length} elections`);
+      });
+
+      const ticks = s.append('g');
+      x.ticks(d3.utcYear.every(1)).forEach(t => {
+        if (t <= REF_DATE || x(t) > W - m.r - 20) return;
+        const showText = x(t) - x(REF_DATE) > 56;
+        const gt = ticks.append('g').attr('class', 'tick year');
+        gt.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', m.t - 10).attr('y2', H - m.b);
+        if (showText) gt.append('text').attr('x', x(t) + 5).attr('y', m.t - 12).text(t.getUTCFullYear());
+      });
+      const today = s.append('g').attr('class', 'today');
+      today.append('line').attr('x1', x(REF_DATE)).attr('x2', x(REF_DATE)).attr('y1', m.t - 10).attr('y2', H - m.b);
+      today.append('text').attr('x', x(REF_DATE) + 5).attr('y', m.t - 12).text('Today');
+
+      const all = lanes.flatMap(l => l.items.map(it => Object.assign(it, { cy: l.cy + it.off })));
+      const dots = s.append('g');
+      const typeDim = it => state.electionType !== 'all' && state.electionType !== it.type;
+      dots.selectAll('circle').data(all).join('circle')
+        .attr('class', it => `dot ${it.e.certainty === 'window' ? 'window' : ''} ${(!it.hit || typeDim(it)) ? 'dim' : ''}`)
+        .attr('cx', it => it.x).attr('cy', it => it.cy).attr('r', R)
+        .style('fill', it => tierVar(it.c.tier)).style('stroke', it => it.e.certainty === 'window' ? tierVar(it.c.tier) : null)
+        .on('mouseenter', function (ev, it) {
+          dots.selectAll('circle').classed('dim', o => o.c.id !== it.c.id);
+          showTip(ev, tipHtml(it.c, { type: it.type, date: it.e.date, certainty: it.e.certainty, days: daysUntil(it.e.date) }));
+        })
+        .on('mousemove', ev => moveTip(ev))
+        .on('mouseleave', () => { hideTip(); dots.selectAll('circle').classed('dim', o => !o.hit || typeDim(o)); })
+        .on('click', (ev, it) => selectCountry(it.c.id, { scroll: true }));
+
+      const sel = all.filter(it => it.c.id === state.selectedCountryId);
+      sel.forEach(it => {
+        s.append('circle').attr('class', 'dot-ring').attr('cx', it.x).attr('cy', it.cy).attr('r', R + 3.5);
+        s.append('text').attr('class', 'dot-label').attr('x', it.x).attr('y', it.cy - R - 7).attr('text-anchor', 'middle').text(it.c.iso3);
+      });
+
+      document.getElementById('tl-legend').innerHTML =
+        TIERS.map(t => `<span><i style="background:${tierVar(t)}"></i>${TIER_SHORT[t]}</span>`).join('') +
+        `<span><i class="ring"></i>Hollow = deadline or window, not a fixed day</span>` +
+        `<span><i style="border-radius:2px;background:var(--accent);opacity:.25"></i>Shaded = next six months</span>`;
+    }
+
+    // ------------------------------------------------------------------
+    // Table
+    // ------------------------------------------------------------------
+    const COLS = [
+      { key: 'name', label: 'Country', cls: 'col-name' },
+      { key: 'days', label: 'Next vote', cls: 'col-date' },
+      { key: 'in', label: 'In', cls: 'col-in' },
+      { key: 'type', label: 'Type', cls: 'col-type' },
+      { key: 'system', label: 'System', cls: 'col-sys' },
+      { key: 'formula', label: 'Voting formula', cls: 'col-formula' },
+      { key: 'tier', label: 'Freedom rating', cls: 'col-tier' }
+    ];
+    function setSort(key) {
+      if (key === 'in') key = 'days';
+      state.sort = state.sort.key === key ? { key, dir: -state.sort.dir } : { key, dir: 1 };
+      renderScheduleTable();
+    }
+    function renderHead() {
+      document.getElementById('tbl-headrow').innerHTML = COLS.map(col => {
+        const k = col.key === 'in' ? 'days' : col.key;
+        const active = state.sort.key === k && col.key !== 'in';
+        return `<th class="${col.cls}" ${active ? `aria-sort="${state.sort.dir > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" onclick="setSort('${col.key}')">${col.label}<span class="arr">${state.sort.dir > 0 ? '▲' : '▼'}</span></button></th>`;
+      }).join('');
+    }
+    function renderScheduleTable() {
+      renderHead();
+      const tbody = document.getElementById('schedule-table-body');
+      const rows = COUNTRIES_DATA.filter(matches).map(c => ({ c, next: getNextElectionForCountry(c, state.electionType) }));
+      const { key, dir } = state.sort;
+      const val = r => ({
+        name: r.c.name, type: r.next ? r.next.type : '~', system: r.c.systemType, formula: r.c.formula, tier: TIERS.indexOf(r.c.tier)
+      })[key];
+      rows.sort((a, b) => {
+        if (key === 'days') {
+          if (!a.next && !b.next) return a.c.name.localeCompare(b.c.name);
+          if (!a.next) return 1;
+          if (!b.next) return -1;
+          return dir * (a.next.days - b.next.days) || a.c.name.localeCompare(b.c.name);
+        }
+        const va = val(a), vb = val(b);
+        const r = typeof va === 'number' ? va - vb : String(va).localeCompare(String(vb));
+        return dir * r || ((a.next ? a.next.days : 1e9) - (b.next ? b.next.days : 1e9));
+      });
+      document.getElementById('tbl-count').textContent = `${rows.length} of ${COUNTRIES_DATA.length} countries`;
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="empty">No countries match these filters. <button type="button" style="border:0;background:none;padding:0;color:var(--accent-ink);text-decoration:underline" onclick="clearFilters()">Clear filters</button></td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(({ c, next }) => `
+        <tr tabindex="0" data-id="${c.id}" class="${c.id === state.selectedCountryId ? 'sel' : ''}" onclick="selectCountry('${c.id}', { scroll: true })" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCountry('${c.id}', { scroll: true })}">
+          <td class="c-name">${esc(c.name)}<small>${esc(c.iso3)}</small></td>
+          <td class="c-date">${next ? formatDate(next.date) : '<span style="color:var(--ink-3)">—</span>'}${next && next.certainty === 'window' ? '<span class="win">Window</span>' : ''}</td>
+          <td class="c-in"><span class="chip"><i style="background:var(--${horizonKey(next)})"></i>${next ? formatHorizon(next.days) : 'None scheduled'}</span></td>
+          <td class="c-type col-type">${next ? typeLabel(next.type) : ''}</td>
+          <td class="c-sys col-sys">${esc(c.systemType)}</td>
+          <td class="c-formula col-formula" title="${esc(c.formula)}">${esc(c.formula)}</td>
+          <td class="c-tier"><span class="chip"><i style="background:${tierVar(c.tier)}"></i>${TIER_SHORT[c.tier] || esc(c.tier)}</span></td>
+        </tr>`).join('');
+    }
+
+    // ------------------------------------------------------------------
+    // Tooltip
+    // ------------------------------------------------------------------
+    const tip = document.getElementById('tip');
+    function tipHtml(c, next) {
+      if (!c) return '';
+      return `<div class="t-name">${esc(c.name)}<small>${esc(c.iso3)} · ${esc(c.region)}</small></div>
+        <div class="t-row"><span>${next ? typeLabel(next.type) : 'Next vote'}</span><b>${next ? formatDate(next.date) : 'None scheduled'}</b></div>
+        ${next ? `<div class="t-row"><span>In</span><b>${formatHorizon(Math.max(0, next.days))}${next.certainty === 'window' ? ' · window' : ''}</b></div>` : ''}
+        <hr><div class="t-row"><span>Rating</span><b>${TIER_SHORT[c.tier] || esc(c.tier)}</b></div>`;
+    }
+    function showTip(ev, html) { tip.innerHTML = html; tip.classList.add('on'); moveTip(ev); }
+    function moveTip(ev) {
+      const r = tip.getBoundingClientRect();
+      let x = ev.clientX + 16, y = ev.clientY + 16;
+      if (x + r.width > window.innerWidth - 8) x = ev.clientX - r.width - 16;
+      if (y + r.height > window.innerHeight - 8) y = ev.clientY - r.height - 16;
+      tip.style.left = `${Math.max(8, x)}px`; tip.style.top = `${Math.max(8, y)}px`;
+    }
+    function hideTip() { tip.classList.remove('on'); }
+
+    // ------------------------------------------------------------------
+    // Selection + refresh
+    // ------------------------------------------------------------------
+    function selectCountry(id, opts = {}) {
+      renderCountryProfile(id, opts.fallback || null);
+      renderScheduleTable();
+      renderTimeline();
+      const c = countryById.get(String(id).padStart(3, '0'));
+      try { history.replaceState(null, '', c && !opts.fallback ? `#${c.iso3}` : location.pathname); } catch (e) {}
+      if (opts.scroll) {
+        const panel = document.querySelector('.profile');
+        const r = panel.getBoundingClientRect();
+        if (r.top < 0 || r.top > window.innerHeight * 0.6) {
+          const offset = window.innerWidth > 760 ? document.querySelector('.controls').offsetHeight + 12 : 12;
+          window.scrollTo({ top: window.scrollY + r.top - offset, behavior: 'smooth' });
+        }
+        const sc = document.getElementById('profile-content');
+        if (sc.scrollTop) sc.scrollTop = 0;
+      }
+    }
+    const selectCountryAndScroll = id => selectCountry(id, { scroll: true });
+
+    function refreshMapColors() {
+      if (countryLayer) {
+        countryLayer.selectAll('.country')
+          .style('fill', d => getCountryFill(d))
+          .classed('is-window', d => {
+            if (!state.showCertainty || state.colourMode !== 'time') return false;
+            const c = lookupCountry(d);
+            if (!c || !matches(c)) return false;
+            const next = getNextElectionForCountry(c, state.electionType);
+            return !!(next && next.certainty === 'window');
+          });
+        markSelectedOnMap();
+      }
+      updateTelemetryAndLegend();
+      renderCountryProfile(state.selectedCountryId);
+      renderScheduleTable();
+      renderTimeline();
+    }
+
+    // ------------------------------------------------------------------
+    // Controls
+    // ------------------------------------------------------------------
+    function setColourMode(mode) {
+      state.colourMode = mode;
+      document.getElementById('btn-mode-time').setAttribute('aria-pressed', mode === 'time');
+      document.getElementById('btn-mode-integrity').setAttribute('aria-pressed', mode !== 'time');
+      refreshMapColors();
+    }
+    function setElectionType(type) {
+      state.electionType = type;
+      document.querySelectorAll('#type-filter-group button').forEach(b => b.setAttribute('aria-pressed', b.dataset.type === type));
+      if (state.colourMode !== 'time') setColourMode('time'); else refreshMapColors();
+    }
+    function setRegionFilter(region) { state.regionFilter = region; refreshMapColors(); }
+    function setTierFilter(tier) { state.tierFilter = tier; document.getElementById('tier-filter').value = tier; refreshMapColors(); }
+    function toggleCertaintyOverlay() {
+      state.showCertainty = !state.showCertainty;
+      document.getElementById('btn-certainty-toggle').setAttribute('aria-pressed', state.showCertainty);
+      if (state.showCertainty && state.colourMode !== 'time') setColourMode('time'); else refreshMapColors();
+    }
+    function handleSearch(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      if (state.searchQuery.length >= 2) {
+        const hit = COUNTRIES_DATA.find(c => c.name.toLowerCase().startsWith(state.searchQuery));
+        if (hit) state.selectedCountryId = hit.id;
+      }
+      refreshMapColors();
+    }
+    function clearFilters() {
+      state.searchQuery = ''; document.getElementById('country-search').value = '';
+      state.regionFilter = 'All'; document.getElementById('region-filter').value = 'All';
+      setTierFilter('All');
+    }
+
+    // ------------------------------------------------------------------
+    // Map
+    // ------------------------------------------------------------------
+    const MAP_W = 960;
+    let MAP_H = 500;
+    function zoomMap(f) { if (svg && zoomBehavior) svg.transition().duration(300).call(zoomBehavior.scaleBy, f); }
+    function resetZoom() { if (svg && zoomBehavior) svg.transition().duration(350).call(zoomBehavior.transform, d3.zoomIdentity); }
+
+    function drawCountries(features) {
+      if (!countryLayer) return;
+      mapFeatures = features;
+      countryLayer.selectAll('.country').remove();
+      countryLayer.selectAll('.country').data(features).join('path')
+        .attr('class', 'country')
+        .attr('d', pathGenerator)
+        .on('mousemove', function (event, d) {
+          const c = lookupCountry(d);
+          if (c) {
+            showTip(event, tipHtml(c, getNextElectionForCountry(c, state.electionType)));
+          } else {
+            const name = (d.properties && d.properties.name) ? d.properties.name : `Territory #${String(d.id || '000').padStart(3, '0')}`;
+            showTip(event, `<div class="t-name">${esc(name)}</div><div class="t-row"><span>Not yet covered</span><b>—</b></div>`);
+          }
+        })
+        .on('mouseleave', hideTip)
+        .on('click', (event, d) => {
+          const c = lookupCountry(d);
+          const fallback = buildFallbackCountry(d);
+          selectCountry(c ? c.id : fallback.id, { fallback: c ? null : fallback, scroll: window.innerWidth < 1100 });
+        });
+      refreshMapColors();
     }
 
     // Minimal record for countries outside the dataset (no invented data)
@@ -2421,565 +2779,34 @@
       return { id: idStr, name, isFallback: true };
     }
 
-    // Update Summary KPIs & Map Legend
-    function updateTelemetryAndLegend() {
-      const isDark = state.effectiveTheme === 'dark';
-      let imminent = 0, near = 0, mid = 0, far = 0;
-
-      COUNTRIES_DATA.forEach(c => {
-        if (state.regionFilter !== 'All' && c.region !== state.regionFilter) return;
-        const next = getNextElectionForCountry(c, state.electionType);
-        if (!next) return;
-        if (next.months <= 6) imminent++;
-        else if (next.months <= 18) near++;
-        else if (next.months <= 36) mid++;
-        else far++;
-      });
-
-      document.getElementById('stat-imminent').textContent = imminent;
-      document.getElementById('stat-near').textContent = near;
-      document.getElementById('stat-mid').textContent = mid;
-      document.getElementById('stat-far').textContent = far;
-
-      const legendTitle = document.getElementById('legend-title');
-      const legendItems = document.getElementById('legend-items');
-      const layerTitle = document.getElementById('map-layer-title');
-
-      if (state.colourMode === 'time') {
-        const typeText = state.electionType === 'all' ? 'All Upcoming Cycles' : `${typeLabel(state.electionType)} Cycles`;
-        layerTitle.textContent = `Time to Next Election — ${typeText}`;
-        legendTitle.textContent = `Horizon to Next ${typeText} (Ref: Dec 2026)`;
-        legendItems.innerHTML = `
-          <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 shrink-0 border border-ink/25" style="background:#F2692A"></span><span><strong>&le; 6 Months</strong> · Immediate Wave (Dec 2026 – Jun 2027)</span></div>
-          <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 shrink-0 border border-ink/25" style="background:${isDark ? '#A85530' : '#F5A57D'}"></span><span><strong>6 – 18 Months</strong> · Near Horizon (Jul 2027 – Jun 2028)</span></div>
-          <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 shrink-0 border border-ink/25" style="background:${isDark ? '#4F6F8C' : '#7D96AD'}"></span><span><strong>18 – 36 Months</strong> · Mid Cycle (Jul 2028 – Dec 2029)</span></div>
-          <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 shrink-0 border border-ink/25" style="background:${isDark ? '#2C3A48' : '#C2CFDB'}"></span><span><strong>&gt; 36 Months</strong> · Distant Cycle (2030 &amp; beyond)</span></div>
-          <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 shrink-0 border border-ink/25" style="background:${isDark ? '#22262B' : '#DCDDDA'}"></span><span>No scheduled ballot / N/A for category</span></div>
-          ${state.showCertainty ? `<div class="flex items-center gap-2 pt-1 mt-0.5 border-t border-rulelight text-vermilion"><span class="w-3.5 h-3.5 shrink-0 border border-dashed border-ink bg-paper"></span><span>Dashed outline = Constitutional window / flexible date</span></div>` : ''}
-        `;
-      } else {
-        layerTitle.textContent = 'Electoral Freedom & Multiparty Competitiveness';
-        legendTitle.textContent = 'Comparative Contestation & Integrity Scale';
-        legendItems.innerHTML = `
-          <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 shrink-0 border border-ink/25" style="background:${isDark ? '#5E83A6' : '#24303C'}"></span><span><strong>Free &amp; Highly Competitive</strong> · Liberal polyarchy</span></div>
-          <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 shrink-0 border border-ink/25" style="background:${isDark ? '#3E5468' : '#6F8AA3'}"></span><span><strong>Competitive with Flaws</strong> · Asymmetric / flawed</span></div>
-          <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 shrink-0 border border-ink/25" style="background:${isDark ? '#D4561C' : '#E0601F'}"></span><span><strong>Electoral Autocracy</strong> · Restricted opposition</span></div>
-          <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 shrink-0 border border-ink/25" style="background:${isDark ? '#8A4A2C' : '#7A3E22'}"></span><span><strong>Closed / Non-Competitive</strong> · No multiparty vote</span></div>
-        `;
-      }
-    }
-
-    // Generate Miniature Struve Institutional Triangulation SVG for Country Dossier
-    function renderInstitutionalTriangulationSVG(scores, tierColor) {
-      const cx = 52, cy = 34;
-      const r1 = 8 + (scores.process / 100) * 20;
-      const r2 = 8 + (scores.pluralism / 100) * 22;
-      const r3 = 8 + (scores.checks / 100) * 22;
-
-      const p1 = [cx, (cy - r1).toFixed(1)];
-      const p2 = [(cx + r2 * 0.88).toFixed(1), (cy + r2 * 0.55).toFixed(1)];
-      const p3 = [(cx - r3 * 0.88).toFixed(1), (cy + r3 * 0.55).toFixed(1)];
-
-      return `
-        <svg width="104" height="68" viewBox="0 0 104 68" fill="none" class="shrink-0 border border-rule bg-paper text-ink">
-          <polygon points="52,6 78,49 26,49" stroke="currentColor" stroke-opacity="0.2" stroke-width="0.8" stroke-dasharray="2 2" fill="none"/>
-          <line x1="52" y1="2" x2="52" y2="66" stroke="currentColor" stroke-opacity="0.1" stroke-width="0.6"/>
-          <line x1="12" y1="34" x2="92" y2="34" stroke="currentColor" stroke-opacity="0.1" stroke-width="0.6"/>
-          <polygon points="${p1[0]},${p1[1]} ${p2[0]},${p2[1]} ${p3[0]},${p3[1]}"
-            fill="${tierColor}" fill-opacity="0.22" stroke="${tierColor}" stroke-width="1.4"/>
-          <circle cx="${p1[0]}" cy="${p1[1]}" r="2.3" fill="${tierColor}"/>
-          <circle cx="${p2[0]}" cy="${p2[1]}" r="2.3" fill="${tierColor}"/>
-          <circle cx="${p3[0]}" cy="${p3[1]}" r="2.3" fill="${tierColor}"/>
-        </svg>
-      `;
-    }
-
-    // Render Right-Side Country Profile Dossier
-    function renderCountryProfile(countryId, fallbackObj = null) {
-      const idStr = String(countryId).padStart(3, '0');
-      if (fallbackObj && fallbackObj.isFallback && !countryById.get(idStr)) {
-        state.selectedCountryId = fallbackObj.id;
-        document.getElementById('dossier-iso-badge').textContent = `#${fallbackObj.id}`;
-        document.getElementById('profile-content').innerHTML = `
-          <div>
-            <div class="text-[10px] uppercase tracking-wider text-muted mb-1.5">Not yet covered</div>
-            <h2 class="font-sans text-2xl font-bold text-ink leading-tight tracking-tight">${fallbackObj.name}</h2>
-            <p class="text-xs text-ink/85 mt-3 leading-relaxed">This observatory currently covers ${COUNTRIES_DATA.length} countries. ${fallbackObj.name} is not one of them yet, so no election dates or assessments are shown.</p>
-            <p class="text-xs text-muted mt-3 leading-relaxed">For current information, see <a class="underline underline-offset-2 hover:text-vermilion" href="https://www.electionguide.org/" target="_blank" rel="noopener">IFES ElectionGuide</a> or the national election commission.</p>
-          </div>`;
-        if (countryLayer) {
-          countryLayer.selectAll('.country-path').classed('country-selected', d => !lookupCountry(d) && String(d.id).padStart(3, '0') === fallbackObj.id);
-        }
-        return;
-      }
-      const c = countryById.get(idStr) || COUNTRIES_DATA[0];
-      state.selectedCountryId = c.id;
-
-      document.getElementById('dossier-iso-badge').textContent = `${c.iso3} · #${c.id}`;
-
-      const tierColor = getIntegrityColor(c.tier);
-      const nextOverall = getNextElectionForCountry(c, 'all');
-      const isDark = state.effectiveTheme === 'dark';
-
-      const renderCycleCard = (label, key, obj) => {
-        if (!obj) {
-          return `
-            <div class="border border-rulelight bg-paper/55 p-3">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-[10px] uppercase tracking-wider text-muted">${label}</span>
-                <span class="font-mono text-[10px] text-muted">N/A</span>
-              </div>
-              <p class="text-[11px] text-muted mt-1">Not directly elected or non-applicable under constitutional design (${c.headOfState}).</p>
-            </div>
-          `;
-        }
-
-        const d = new Date(obj.date + 'T00:00:00Z');
-        const diffDays = Math.max(0, Math.round((d - REF_DATE) / (1000 * 60 * 60 * 24)));
-        const monthsAway = diffDays / 30.4375;
-        const isHighlighted = state.electionType === key || (state.electionType === 'all' && nextOverall && nextOverall.type === key);
-        const horizonColor = getTimeHorizonColor({ months: monthsAway });
-        const darkTextNeeded = !isDark && monthsAway > 6;
-
-        return `
-          <div class="border ${isHighlighted ? 'border-vermilion bg-vermilion/[0.06]' : 'border-rule bg-paper'} p-3 transition-colors">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5">
-                <span class="font-mono text-[10px] uppercase tracking-wider font-semibold text-ink">${label}</span>
-                <span class="font-mono text-[9px] uppercase px-1.5 py-0.2 border border-rule bg-surface text-muted">
-                  ${obj.direct ? 'Direct' : 'Indirect'}
-                </span>
-              </div>
-              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 tabular-nums ${darkTextNeeded ? 'text-ink' : 'text-white'}" style="background:${horizonColor}">
-                ${diffDays}d
-              </span>
-            </div>
-            <div class="mt-1.5 flex items-baseline justify-between gap-2">
-              <span class="font-mono text-sm font-semibold text-ink tabular-nums">${formatDateEditorial(obj.date)}</span>
-              <span class="font-mono text-[11px] text-muted tabular-nums">
-                ~${Math.round(monthsAway)} mos · <span class="uppercase text-[9px]">${obj.certainty || 'fixed'}</span>
-              </span>
-            </div>
-            <p class="text-[11px] text-muted mt-1 leading-snug">${obj.note}</p>
-          </div>
-        `;
-      };
-
-      const renderScoreBar = (title, val) => `
-        <div>
-          <div class="flex justify-between items-center text-[11px] mb-1">
-            <span class="text-ink/85">${title}</span>
-            <span class="font-mono text-[10px] font-medium text-ink tabular-nums">${val}/100</span>
-          </div>
-          <div class="w-full h-1.5 bg-rulelight overflow-hidden">
-            <div class="h-full transition-all duration-300" style="width:${val}%; background:${tierColor}"></div>
-          </div>
-        </div>
-      `;
-
-      const profileEl = document.getElementById('profile-content');
-      profileEl.innerHTML = `
-        <div class="border-b border-rule pb-4">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-                <span class="font-mono text-[10px] uppercase tracking-wider text-muted">${c.region}</span>
-                <span class="text-rule">·</span>
-                <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 text-white font-medium" style="background:${tierColor}">
-                  ${c.tier}
-                </span>
-              </div>
-              <h2 class="font-sans text-2xl font-bold text-ink leading-tight tracking-tight">${c.name}</h2>
-              <div class="font-mono text-[11px] text-muted mt-1">${c.systemType}</div>
-            </div>
-            ${renderInstitutionalTriangulationSVG(c.scores, tierColor)}
-          </div>
-          <p class="text-xs text-ink/85 mt-3 leading-relaxed">
-            ${c.summary}
-          </p>
-        </div>
-
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="font-mono text-[10px] uppercase tracking-[0.12em] text-muted font-semibold">
-              01 / Upcoming Electoral Cycles
-            </h3>
-            <span class="font-mono text-[10px] text-muted">Ref: Dec 2026</span>
-          </div>
-          <div class="space-y-2">
-            ${renderCycleCard('Presidential / Head of State', 'presidential', c.elections.presidential)}
-            ${renderCycleCard('Parliamentary / Legislature', 'parliamentary', c.elections.parliamentary)}
-            ${renderCycleCard('Local / Subnational', 'local', c.elections.local)}
-          </div>
-        </div>
-
-        <div class="border-t border-rule pt-4">
-          <h3 class="font-mono text-[10px] uppercase tracking-[0.12em] text-muted font-semibold mb-2.5">
-            02 / Electoral System Architecture
-          </h3>
-          <dl class="space-y-2 text-xs">
-            <div class="bg-paper border border-rule p-2.5">
-              <dt class="font-mono text-[10px] uppercase text-muted">Head of State &amp; Executive Selection</dt>
-              <dd class="font-medium text-ink mt-0.5">${c.headOfState}</dd>
-            </div>
-            <div class="bg-paper border border-rule p-2.5">
-              <dt class="font-mono text-[10px] uppercase text-muted">Legislative Structure</dt>
-              <dd class="font-medium text-ink mt-0.5">${c.legislature}</dd>
-            </div>
-            <div class="bg-paper border border-rule p-2.5">
-              <dt class="font-mono text-[10px] uppercase text-muted">Voting Formula &amp; Seat Allocation</dt>
-              <dd class="text-ink/90 mt-0.5 leading-relaxed">${c.formula}</dd>
-            </div>
-            <div class="bg-paper border border-rule p-2.5">
-              <dt class="font-mono text-[10px] uppercase text-muted">Constitutional Terms &amp; Suffrage</dt>
-              <dd class="font-mono text-[11px] text-ink mt-0.5 leading-snug">${c.terms}</dd>
-            </div>
-          </dl>
-        </div>
-
-        <div class="border-t border-rule pt-4">
-          <div class="flex items-center justify-between mb-2.5">
-            <h3 class="font-mono text-[10px] uppercase tracking-[0.12em] text-muted font-semibold">
-              03 / Contestation &amp; Integrity Profile
-            </h3>
-            <span class="font-mono text-[10px] text-muted">Struve assessment</span>
-          </div>
-
-          <div class="bg-paper border border-rule p-3 space-y-2.5 mb-2.5">
-            ${renderScoreBar('Electoral Process & Administration', c.scores.process)}
-            ${renderScoreBar('Multiparty Pluralism & Opposition Access', c.scores.pluralism)}
-            ${renderScoreBar('Institutional Checks & Media Freedom', c.scores.checks)}
-          </div>
-
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <div class="border border-rulelight bg-paper/70 p-2">
-              <div class="font-mono text-[9px] uppercase text-muted">Suffrage</div>
-              <div class="font-medium text-ink text-[11px] mt-0.5">${c.indicators.suffrage}</div>
-            </div>
-            <div class="border border-rulelight bg-paper/70 p-2">
-              <div class="font-mono text-[9px] uppercase text-muted">Administration</div>
-              <div class="font-medium text-ink text-[11px] mt-0.5">${c.indicators.voteIntegrity}</div>
-            </div>
-          </div>
-        </div>
-      `;
-
-      if (countryLayer) {
-        countryLayer.selectAll('.country-path')
-          .classed('country-selected', d => {
-            const matched = lookupCountry(d);
-            return matched ? matched.id === c.id : String(d.id).padStart(3, '0') === c.id;
-          });
-      }
-    }
-
-    // Render Bottom Chronological Election Arc Matrix
-    function renderScheduleTable() {
-      const tbody = document.getElementById('schedule-table-body');
-      const isDark = state.effectiveTheme === 'dark';
-      const rows = COUNTRIES_DATA
-        .filter(c => {
-          if (state.regionFilter !== 'All' && c.region !== state.regionFilter) return false;
-          if (state.tierFilter !== 'All' && c.tier !== state.tierFilter) return false;
-          if (state.searchQuery) {
-            const q = state.searchQuery;
-            const match = c.name.toLowerCase().includes(q) ||
-                          c.region.toLowerCase().includes(q) ||
-                          c.systemType.toLowerCase().includes(q) ||
-                          c.formula.toLowerCase().includes(q) ||
-                          c.tier.toLowerCase().includes(q);
-            if (!match) return false;
-          }
-          return true;
-        })
-        .map(c => {
-          const next = getNextElectionForCountry(c, state.electionType);
-          return { country: c, next };
-        })
-        .sort((a, b) => {
-          if (!a.next && !b.next) return a.country.name.localeCompare(b.country.name);
-          if (!a.next) return 1;
-          if (!b.next) return -1;
-          return a.next.days - b.next.days;
-        });
-
-      if (rows.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="7" class="py-8 px-4 text-center font-mono text-xs text-muted">
-              No polities match the active search, region, and contestation tier filters.
-            </td>
-          </tr>
-        `;
-        return;
-      }
-
-      tbody.innerHTML = rows.map(({ country: c, next }) => {
-        const isSelected = c.id === state.selectedCountryId;
-        const horizonColor = getTimeHorizonColor(next);
-        const tierColor = getIntegrityColor(c.tier);
-        const darkHorizonText = !isDark && (!next || next.months > 6);
-
-        return `
-          <tr onclick="selectCountryAndScroll('${c.id}')"
-            class="cursor-pointer transition-colors ${isSelected ? 'bg-vermilion/[0.11]' : 'hover:bg-paper'}">
-            <td class="py-2.5 px-4 font-semibold text-ink">
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${isSelected ? 'var(--accent-vermilion)' : 'var(--ink-primary)'}"></span>
-                <span>${c.name}</span>
-                <span class="font-mono text-[10px] font-normal text-muted">${c.iso3}</span>
-              </div>
-            </td>
-            <td class="py-2.5 px-4 text-muted text-[11px]">${c.systemType}</td>
-            <td class="py-2.5 px-4 font-mono text-[11px] text-ink tabular-nums">
-              ${next ? formatDateEditorial(next.date) : '—'}
-              ${next && next.certainty === 'window' ? '<span class="ml-1 text-[9px] uppercase px-1 border border-rule text-muted">Window</span>' : ''}
-            </td>
-            <td class="py-2.5 px-4 text-ink/85">
-              ${next ? typeLabel(next.type) : '<span class="text-muted">None scheduled</span>'}
-            </td>
-            <td class="py-2.5 px-4 font-mono text-[11px] tabular-nums">
-              <span class="inline-block px-2 py-0.5 font-medium ${darkHorizonText ? 'text-ink' : 'text-white'}" style="background:${horizonColor}">
-                ${formatHorizonLabel(next)}
-              </span>
-            </td>
-            <td class="py-2.5 px-4 text-ink/80 max-w-xs truncate" title="${c.formula}">
-              ${c.formula}
-            </td>
-            <td class="py-2.5 px-4">
-              <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-ink">
-                <span class="w-2.5 h-2.5 shrink-0" style="background:${tierColor}"></span>
-                ${c.tier}
-              </span>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function selectCountryAndScroll(id) {
-      renderCountryProfile(id);
-      renderScheduleTable();
-      if (window.innerWidth < 1280) {
-        document.getElementById('profile-content').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    }
-
-    function refreshMapColors() {
-      if (countryLayer) {
-        countryLayer.selectAll('.country-path')
-          .attr('fill', d => getCountryFill(d))
-          .attr('stroke-dasharray', d => {
-            if (!state.showCertainty || state.colourMode !== 'time') return null;
-            const c = lookupCountry(d);
-            if (!c) return null;
-            const next = getNextElectionForCountry(c, state.electionType);
-            return (next && next.certainty === 'window') ? '2.5 2' : null;
-          });
-      }
-      updateTelemetryAndLegend();
-      renderCountryProfile(state.selectedCountryId);
-      renderScheduleTable();
-    }
-
-    // UI Control Handlers
-    function setColourMode(mode) {
-      state.colourMode = mode;
-      const btnTime = document.getElementById('btn-mode-time');
-      const btnInt = document.getElementById('btn-mode-integrity');
-      const typeGroup = document.getElementById('type-filter-group');
-
-      if (mode === 'time') {
-        btnTime.className = 'px-3 py-1 text-xs font-semibold transition-colors flex items-center gap-2 bg-ink text-surface';
-        btnInt.className = 'px-3 py-1 text-xs font-medium transition-colors flex items-center gap-2 text-ink hover:bg-elevated';
-        typeGroup.classList.remove('opacity-60');
-      } else {
-        btnInt.className = 'px-3 py-1 text-xs font-semibold transition-colors flex items-center gap-2 bg-ink text-surface';
-        btnTime.className = 'px-3 py-1 text-xs font-medium transition-colors flex items-center gap-2 text-ink hover:bg-elevated';
-        typeGroup.classList.add('opacity-75');
-      }
-      refreshMapColors();
-    }
-
-    function setElectionType(type) {
-      state.electionType = type;
-      document.querySelectorAll('.type-btn').forEach(btn => {
-        if (btn.dataset.type === type) {
-          btn.className = 'type-btn px-2.5 py-1 text-xs font-semibold bg-vermilion text-white transition-colors';
-        } else {
-          btn.className = 'type-btn px-2.5 py-1 text-xs font-medium text-ink hover:bg-elevated transition-colors';
-        }
-      });
-      if (state.colourMode !== 'time') {
-        setColourMode('time');
-      } else {
-        refreshMapColors();
-      }
-    }
-
-    function setRegionFilter(region) {
-      state.regionFilter = region;
-      refreshMapColors();
-    }
-
-    function setTierFilter(tier) {
-      state.tierFilter = tier;
-      document.querySelectorAll('.tier-chip').forEach(chip => {
-        if (chip.dataset.tier === tier) {
-          chip.className = 'tier-chip px-2.5 py-1 text-[11px] font-mono border border-ink bg-ink text-surface transition-colors';
-        } else {
-          chip.className = 'tier-chip px-2.5 py-1 text-[11px] font-mono border border-rule bg-paper text-ink hover:border-ink transition-colors';
-        }
-      });
-      renderScheduleTable();
-    }
-
-    function toggleCertaintyOverlay() {
-      state.showCertainty = !state.showCertainty;
-      const dot = document.getElementById('certainty-dot');
-      const label = document.getElementById('certainty-state');
-      if (state.showCertainty) {
-        dot.className = 'w-2 h-2 border border-vermilion bg-vermilion inline-block';
-        label.textContent = 'On';
-        label.className = 'text-vermilion';
-      } else {
-        dot.className = 'w-2 h-2 border border-ink bg-transparent inline-block';
-        label.textContent = 'Off';
-        label.className = '';
-      }
-      refreshMapColors();
-    }
-
-    function handleSearch(val) {
-      state.searchQuery = val.trim().toLowerCase();
-      if (state.searchQuery.length >= 2) {
-        const hit = COUNTRIES_DATA.find(c => c.name.toLowerCase().startsWith(state.searchQuery));
-        if (hit) {
-          state.selectedCountryId = hit.id;
-        }
-      }
-      refreshMapColors();
-    }
-
-    function zoomMap(factor) {
-      if (svg && zoomBehavior) {
-        svg.transition().duration(300).call(zoomBehavior.scaleBy, factor);
-      }
-    }
-
-    function resetZoom() {
-      if (svg && zoomBehavior) {
-        svg.transition().duration(350).call(zoomBehavior.transform, d3.zoomIdentity);
-      }
-    }
-
-    // Render Country Features onto D3 Layer
-    function drawCountries(features) {
-      if (!countryLayer) return;
-      const tooltip = document.getElementById('map-tooltip');
-
-      countryLayer.selectAll('.country-path').remove();
-      countryLayer.selectAll('.country-path')
-        .data(features)
-        .enter()
-        .append('path')
-        .attr('class', 'country-path')
-        .attr('d', pathGenerator)
-        .attr('fill', d => getCountryFill(d))
-        .classed('country-selected', d => {
-          const matched = lookupCountry(d);
-          return matched ? matched.id === state.selectedCountryId : String(d.id).padStart(3, '0') === state.selectedCountryId;
-        })
-        .on('mousemove', function(event, d) {
-          const c = lookupCountry(d);
-          const idStr = String(d.id || '000').padStart(3, '0');
-          const fallbackName = (d.properties && d.properties.name) ? d.properties.name : `Polity #${idStr}`;
-
-          document.getElementById('tt-name').textContent = c ? c.name : fallbackName;
-          document.getElementById('tt-iso').textContent = c ? c.iso3 : `#${idStr}`;
-          document.getElementById('tt-region').textContent = c ? c.region : '';
-
-          if (c) {
-            const next = getNextElectionForCountry(c, state.electionType);
-            document.getElementById('tt-next').textContent = next
-              ? `${formatDateEditorial(next.date)} (${typeLabel(next.type)})`
-              : 'No scheduled ballot';
-            document.getElementById('tt-countdown').textContent = formatHorizonLabel(next);
-            document.getElementById('tt-tier').textContent = c.tier;
-          } else {
-            document.getElementById('tt-next').textContent = 'Not yet covered';
-            document.getElementById('tt-countdown').textContent = '—';
-            document.getElementById('tt-tier').textContent = '—';
-          }
-
-          tooltip.classList.remove('hidden');
-          const x = Math.min(window.innerWidth - 305, event.clientX + 14);
-          const y = Math.min(window.innerHeight - 140, event.clientY + 14);
-          tooltip.style.left = `${x}px`;
-          tooltip.style.top = `${y}px`;
-        })
-        .on('mouseleave', () => {
-          tooltip.classList.add('hidden');
-        })
-        .on('click', (event, d) => {
-          const c = lookupCountry(d);
-          const fallback = buildFallbackCountry(d);
-          renderCountryProfile(c ? c.id : fallback.id, fallback);
-          renderScheduleTable();
-        });
-
-      refreshMapColors();
-    }
-
-    // Initialize D3 World Map with Immediate Offline Geometry + Dual CDN Upgrade
     async function initMap() {
-      const container = document.getElementById('map-container');
-      const width = container.clientWidth || 940;
-      const height = container.clientHeight || 560;
+      // Crop the projection to the inhabited latitudes (Antarctica is not shown)
+      const outline = d3.geoGraticule().extentMajor([[-180, -57], [180, 84]]).outline();
+      projection = d3.geoNaturalEarth1().precision(0.2).fitWidth(MAP_W - 2, outline);
+      pathGenerator = d3.geoPath(projection);
+      const b = pathGenerator.bounds(outline);
+      projection.translate([projection.translate()[0] + 1 - b[0][0], projection.translate()[1] + 1 - b[0][1]]);
+      MAP_H = Math.ceil(b[1][1] - b[0][1]) + 2;
 
-      svg = d3.select('#world-map')
-        .attr('viewBox', `0 0 ${width} ${height}`)
-        .attr('preserveAspectRatio', 'xMidYMid meet');
-
-      projection = d3.geoNaturalEarth1()
-        .scale(width / 5.35)
-        .translate([width / 2, height / 1.92]);
-
-      pathGenerator = d3.geoPath().projection(projection);
-
+      svg = d3.select('#world-map').attr('viewBox', `0 0 ${MAP_W} ${MAP_H}`).attr('preserveAspectRatio', 'xMidYMid meet');
       g = svg.append('g');
-
-      g.append('path')
-        .datum({ type: 'Sphere' })
-        .attr('class', 'sphere-outline')
-        .attr('d', pathGenerator);
-
-      g.append('path')
-        .datum(d3.geoGraticule10())
-        .attr('class', 'graticule')
-        .attr('d', pathGenerator);
-
+      g.append('path').datum(outline).attr('class', 'sea').attr('d', pathGenerator);
+      g.append('path').datum(d3.geoGraticule().step([20, 20]).extent([[-180, -57], [180, 84]])()).attr('class', 'graticule').attr('d', pathGenerator);
       countryLayer = g.append('g');
 
-      zoomBehavior = d3.zoom()
-        .scaleExtent([1, 7.5])
-        .on('zoom', (event) => {
-          g.attr('transform', event.transform);
-        });
+      zoomBehavior = d3.zoom().scaleExtent([1, 8]).translateExtent([[0, 0], [MAP_W, MAP_H]])
+        .filter(ev => (!ev.ctrlKey || ev.type === 'wheel') && !ev.button)
+        .on('zoom', ev => g.attr('transform', ev.transform));
+      svg.call(zoomBehavior).on('dblclick.zoom', null);
 
-      svg.call(zoomBehavior);
-
-      // 1. Render built-in offline GeoJSON immediately so map is never blank
+      // 1. Built-in coarse outlines so the map is never blank
       drawCountries(OFFLINE_WORLD_GEOJSON.features);
-      const badge = document.getElementById('map-source-badge');
-      if (badge) badge.textContent = 'Geodetic Vector · Built-in';
 
-      // 2. Attempt progressive upgrade to high-resolution 1:110m TopoJSON from dual CDNs
+      // 2. Upgrade to Natural Earth 1:110m
       const cdnUrls = [
-        'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json',
-        'https://unpkg.com/world-atlas@2/countries-110m.json'
+        'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json',
+        'https://unpkg.com/world-atlas@2.0.2/countries-110m.json'
       ];
-
       for (const url of cdnUrls) {
         try {
           const controller = new AbortController();
@@ -2992,23 +2819,36 @@
             const countries = topojson.feature(worldData, worldData.objects.countries).features
               .filter(f => String(f.id) !== '010' && String(f.id) !== '10');
             drawCountries(countries);
-            if (badge) badge.textContent = 'Natural Earth · 1:110m';
             break;
           }
-        } catch (err) {
-          // Keep offline built-in vector map seamlessly active
-        }
+        } catch (err) { /* keep the built-in outlines */ }
       }
     }
 
-    // Boot Application Synchronously
+    // ------------------------------------------------------------------
+    // Boot
+    // ------------------------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
-      setThemePreference(state.themePreference, true);
+      setThemePreference(state.themePreference);
+      document.getElementById('foot-count').textContent = COUNTRIES_DATA.length;
+      const fromHash = decodeURIComponent((location.hash || '').slice(1)).toUpperCase();
+      const hashHit = COUNTRIES_DATA.find(c => c.iso3 === fromHash);
+      if (hashHit) state.selectedCountryId = hashHit.id;
+      renderKpis();
       updateTelemetryAndLegend();
       renderCountryProfile(state.selectedCountryId);
       renderScheduleTable();
+      renderTimeline();
       initMap();
+      let rt;
+      window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderTimeline, 150); });
+      window.addEventListener('hashchange', () => {
+        const h = decodeURIComponent(location.hash.slice(1)).toUpperCase();
+        const c = COUNTRIES_DATA.find(x => x.iso3 === h);
+        if (c && c.id !== state.selectedCountryId) selectCountry(c.id, { scroll: true });
+      });
+      window.addEventListener('scroll', hideTip, { passive: true });
     });
-  </script>
+</script>
 </body>
 </html>
