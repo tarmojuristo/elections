@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Global Elections Observatory · Struve Research</title>
-<meta name="description" content="Upcoming national and local elections in 96 countries, with electoral systems and a comparative assessment of how free and competitive each vote is. By Struve Research.">
+<meta name="description" content="Upcoming national and local elections in 169 countries, with electoral systems and a comparative assessment of how free and competitive each vote is. By Struve Research.">
 <meta property="og:title" content="Global Elections Observatory · Struve Research">
-<meta property="og:description" content="Upcoming elections in 96 countries, electoral systems and how competitive each vote is.">
+<meta property="og:description" content="Upcoming elections in 169 countries, electoral systems and how competitive each vote is.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://tarmojuristo.github.io/elections/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.56 -12.16 72.35 124.07'%3E%3Cpolygon points='24.82,32.91 64.39,39.37 10.26,57.42' fill='%23F2692A'/%3E%3Cg stroke='%238FA9C2' stroke-width='1.1' fill='none'%3E%3Cpath d='M23.45 31.19 66.58 39.12M23.45 31.19 8.41 58.61M66.58 39.12 8.41 58.61M66.58 39.12 51.33 72.94M8.41 58.61 51.33 72.94M8.41 58.61 16.15 104.36M51.33 72.94 16.15 104.36'/%3E%3C/g%3E%3Cg fill='%238FA9C2'%3E%3Ccircle cx='23.45' cy='31.19' r='3'/%3E%3Ccircle cx='66.58' cy='39.12' r='3'/%3E%3Ccircle cx='8.41' cy='58.61' r='3'/%3E%3Ccircle cx='51.33' cy='72.94' r='3'/%3E%3Ccircle cx='16.15' cy='104.36' r='3'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -315,7 +315,7 @@
     <div>
       <div class="eyebrow">Global Elections Observatory</div>
       <h1>Who votes <em>next</em>, and how free is the vote?</h1>
-      <p class="dek" id="dek">Upcoming presidential, parliamentary and local elections in 96 countries, with how each one is run and our assessment of how competitive it is.</p>
+      <p class="dek" id="dek">Upcoming presidential, parliamentary and local elections in 169 countries, with how each one is run and our assessment of how competitive it is.</p>
     </div>
     <div class="kpis" id="kpis"></div>
   </div>
@@ -345,7 +345,7 @@
     </div>
     <div class="ctl ctl-pair">
       <select id="region-filter" class="field" aria-label="Region" onchange="setRegionFilter(this.value)">
-        <option value="All">All regions (96 countries)</option>
+        <option value="All">All regions (169 countries)</option>
         <option value="Europe">Europe</option>
         <option value="Americas">Americas</option>
         <option value="Asia-Pacific">Asia-Pacific</option>
@@ -432,12 +432,12 @@
     </div>
     <div>
       <h3>Coverage</h3>
-      <p>The observatory covers <span id="foot-count">96</span> countries. Countries shown in grey on the map are not covered yet; for those, see <a href="https://www.electionguide.org/" target="_blank" rel="noopener">IFES ElectionGuide</a>. Borders: Natural Earth 1:110m.</p>
+      <p>The observatory covers <span id="foot-count">169</span> countries. Areas shown in grey are territories without their own national elections (such as Greenland or Western Sahara) or are not yet covered; for those, see <a href="https://www.electionguide.org/" target="_blank" rel="noopener">IFES ElectionGuide</a>. Borders: Natural Earth 1:110m.</p>
     </div>
   </div>
   <div class="wrap foot-line">
     <span><strong>Struve Research</strong> · Tallinn, Estonia</span>
-    <span>Dates verified for flagged countries in December 2026 · corrections: <span style="color:var(--ink);user-select:all">hello@struve.ee</span></span>
+    <span>Dates checked December 2026 · corrections: <span style="color:var(--ink);user-select:all">hello@struve.ee</span></span>
   </div>
 </footer>
 
@@ -2078,6 +2078,1247 @@
           presidential: null,
           parliamentary: { date: "2029-03-11", direct: true, certainty: "window", note: "Supreme People's Assembly single-candidate ratification" },
           local: { date: "2027-11-21", direct: true, certainty: "fixed", note: "Provincial, city and county People's Assemblies" }
+        }
+      },
+      {
+        id: "352", iso3: "ISL", name: "Iceland", region: "Europe",
+        systemType: "Parliamentary Republic",
+        tier: "Free & Highly Competitive",
+        scores: { process: 97, pluralism: 95, checks: 95 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Very High", partyCompetition: "High (Multi-party coalitions)", mediaPluralism: "High" },
+        headOfState: "Directly Elected President (Single-Round Plurality)",
+        legislature: "Unicameral — Althingi (63 seats)",
+        formula: "Open-list Proportional Representation (D'Hondt method) in 6 multi-member constituencies, with 9 national levelling seats for parties above 5%.",
+        terms: "Presidential: 4 yrs (no limit) · Parliamentary: 4 yrs · Local: 4 yrs · Compulsory: No",
+        summary: "Iceland's parliamentary democracy features high turnout and frequent coalition governments; a directly elected president holds a largely ceremonial role with a rarely used power to refer laws to referendum.",
+        elections: {
+          presidential: { date: "2028-06-24", direct: true, certainty: "fixed", note: "Presidential election, last Saturday of June" },
+          parliamentary: { date: "2028-11-25", direct: true, certainty: "window", note: "Due by late 2028, four years after the November 2024 snap election" },
+          local: { date: "2030-05-18", direct: true, certainty: "window", note: "Municipal elections in May (last held May 2026)" }
+        }
+      },
+      {
+        id: "442", iso3: "LUX", name: "Luxembourg", region: "Europe",
+        systemType: "Constitutional Monarchy (Grand Duchy)",
+        tier: "Free & Highly Competitive",
+        scores: { process: 97, pluralism: 94, checks: 95 },
+        indicators: { suffrage: "Universal (18+), compulsory", voteIntegrity: "Very High", partyCompetition: "High (Multi-party coalitions)", mediaPluralism: "High" },
+        headOfState: "Hereditary Grand Duke (Constitutional Monarch)",
+        legislature: "Unicameral — Chamber of Deputies (60 seats)",
+        formula: "Open-list Proportional Representation (Hagenbach-Bischoff method) in 4 multi-member constituencies, with panachage across lists.",
+        terms: "Parliamentary: 5 yrs · Local: 6 yrs · Compulsory: Yes",
+        summary: "Luxembourg is a stable consensual democracy with compulsory voting and coalition governments, typically led by or including the Christian Social People's Party.",
+        elections: {
+          presidential: null,
+          parliamentary: { date: "2028-10-08", direct: true, certainty: "window", note: "Chamber of Deputies election, five years after October 2023" },
+          local: { date: "2029-06-10", direct: true, certainty: "window", note: "Communal elections, six years after June 2023" }
+        }
+      },
+      {
+        id: "196", iso3: "CYP", name: "Cyprus", region: "Europe",
+        systemType: "Presidential Republic",
+        tier: "Free & Highly Competitive",
+        scores: { process: 91, pluralism: 88, checks: 85 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "High", partyCompetition: "High (Multi-party)", mediaPluralism: "Moderate-High" },
+        headOfState: "Directly Elected President (Two-Round Absolute Majority)",
+        legislature: "Unicameral — House of Representatives (56 active seats; 24 Turkish Cypriot seats vacant)",
+        formula: "Proportional Representation (Hare quota with largest remainder; 3.6% threshold) in 6 multi-member districts.",
+        terms: "Presidential: 5 yrs (no limit) · Parliamentary: 5 yrs · Local: 5 yrs · Compulsory: Formally yes, not enforced",
+        summary: "The Republic of Cyprus, an EU member, has a presidential system in which the head of state also leads the government; the island remains divided, and the Turkish Cypriot north holds separate elections.",
+        elections: {
+          presidential: { date: "2028-02-06", direct: true, certainty: "window", note: "Two-round presidential election, five years after February 2023" },
+          parliamentary: { date: "2031-05-25", direct: true, certainty: "window", note: "House of Representatives, five years after May 2026" },
+          local: { date: "2029-06-10", direct: true, certainty: "window", note: "Municipal and community elections, five years after June 2024" }
+        }
+      },
+      {
+        id: "008", iso3: "ALB", name: "Albania", region: "Europe",
+        systemType: "Parliamentary Republic",
+        tier: "Competitive with Flaws",
+        scores: { process: 70, pluralism: 68, checks: 56 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Moderate (OSCE: misuse of state resources)", partyCompetition: "Moderate (Dominant ruling party)", mediaPluralism: "Moderate-Low" },
+        headOfState: "Indirectly Elected President (Parliament, 3/5 majority)",
+        legislature: "Unicameral — Kuvendi (140 seats)",
+        formula: "Regional Proportional Representation (D'Hondt method) in 12 multi-member districts with partially open lists and a 1% threshold.",
+        terms: "Presidential: 5 yrs (1 re-election) · Parliamentary: 4 yrs · Local: 4 yrs · Compulsory: No",
+        summary: "An EU candidate, Albania holds competitive elections but the ruling Socialist Party has won four consecutive terms amid observer concerns over misuse of state resources and a polarised media environment.",
+        elections: {
+          presidential: { date: "2027-07-24", direct: false, certainty: "window", note: "Parliament elects the president; current term ends July 2027" },
+          parliamentary: { date: "2029-05-13", direct: true, certainty: "window", note: "Kuvendi election due spring 2029" },
+          local: { date: "2027-05-14", direct: true, certainty: "window", note: "Municipal elections, four years after May 2023" }
+        }
+      },
+      {
+        id: "070", iso3: "BIH", name: "Bosnia and Herzegovina", region: "Europe",
+        systemType: "Federal Parliamentary Republic (Dayton framework)",
+        tier: "Competitive with Flaws",
+        scores: { process: 66, pluralism: 70, checks: 54 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Moderate (Ethnic power-sharing rules)", partyCompetition: "High (Ethno-national parties)", mediaPluralism: "Moderate" },
+        headOfState: "Three-member Presidency (Bosniak, Croat and Serb members elected directly)",
+        legislature: "Bicameral — House of Representatives (42 seats) & House of Peoples (15 delegates)",
+        formula: "Open-list Proportional Representation (Sainte-Laguë method; 3% threshold) by entity; Presidency members by single-round plurality.",
+        terms: "Presidency: 4 yrs · Parliamentary: 4 yrs · Local: 4 yrs · Compulsory: No",
+        summary: "Bosnia and Herzegovina's Dayton constitution divides power among ethnic groups and two entities; elections are competitive but the system entrenches ethno-national parties, and an international High Representative retains executive powers.",
+        elections: {
+          presidential: { date: "2030-10-06", direct: true, certainty: "fixed", note: "General elections, first Sunday of October (last held October 2026)" },
+          parliamentary: { date: "2030-10-06", direct: true, certainty: "fixed", note: "State, entity and cantonal assemblies" },
+          local: { date: "2028-10-01", direct: true, certainty: "fixed", note: "Municipal elections (last held October 2024)" }
+        }
+      },
+      {
+        id: "807", iso3: "MKD", name: "North Macedonia", region: "Europe",
+        systemType: "Parliamentary Republic",
+        tier: "Competitive with Flaws",
+        scores: { process: 80, pluralism: 80, checks: 66 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Moderate-High", partyCompetition: "High (Two-bloc competition)", mediaPluralism: "Moderate" },
+        headOfState: "Directly Elected President (Two-Round, 40% turnout requirement in runoff)",
+        legislature: "Unicameral — Sobranie (120 seats)",
+        formula: "Closed-list Proportional Representation (D'Hondt method; no threshold) in 6 electoral districts.",
+        terms: "Presidential: 5 yrs (2-term limit) · Parliamentary: 4 yrs · Local: 4 yrs · Compulsory: No",
+        summary: "North Macedonia, a NATO member and EU candidate, has alternated power between VMRO-DPMNE and SDSM, with ethnic Albanian parties typically joining governing coalitions.",
+        elections: {
+          presidential: { date: "2029-04-22", direct: true, certainty: "window", note: "Two-round presidential election, five years after April–May 2024" },
+          parliamentary: { date: "2028-05-07", direct: true, certainty: "window", note: "Sobranie election, four years after May 2024" },
+          local: { date: "2029-10-21", direct: true, certainty: "window", note: "Municipal elections, four years after October 2025" }
+        }
+      },
+      {
+        id: "XKX", iso3: "XKX", name: "Kosovo", region: "Europe",
+        systemType: "Parliamentary Republic",
+        tier: "Competitive with Flaws",
+        scores: { process: 82, pluralism: 78, checks: 64 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Moderate-High", partyCompetition: "High (Fragmented)", mediaPluralism: "Moderate" },
+        headOfState: "Indirectly Elected President (Assembly, 2/3 quorum)",
+        legislature: "Unicameral — Assembly of Kosovo (120 seats, 20 reserved for minorities)",
+        formula: "Open-list Proportional Representation (Sainte-Laguë method; 5% threshold) in a single nationwide constituency with reserved minority seats.",
+        terms: "Presidential: 5 yrs · Parliamentary: 4 yrs · Local: 4 yrs · Compulsory: No",
+        summary: "Kosovo held three parliamentary elections between February 2025 and June 2026 as parties deadlocked over forming a government and electing a president; the Assembly finally elected Justina Shiroka-Pula as president in October 2026.",
+        elections: {
+          presidential: { date: "2031-10-07", direct: false, certainty: "window", note: "Assembly elects the president; current five-year term began October 2026" },
+          parliamentary: { date: "2030-06-02", direct: true, certainty: "window", note: "Due by mid-2030, four years after the June 2026 snap election" },
+          local: { date: "2029-10-28", direct: true, certainty: "window", note: "Municipal elections, four years after October 2025" }
+        }
+      },
+      {
+        id: "051", iso3: "ARM", name: "Armenia", region: "Europe",
+        systemType: "Parliamentary Republic",
+        tier: "Competitive with Flaws",
+        scores: { process: 78, pluralism: 72, checks: 60 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Moderate-High", partyCompetition: "Moderate (Dominant ruling party)", mediaPluralism: "Moderate" },
+        headOfState: "Indirectly Elected President (National Assembly; 7-year single term)",
+        legislature: "Unicameral — National Assembly (minimum 101 seats; 105 after June 2026)",
+        formula: "Closed-list Proportional Representation (4% party / 8–10% bloc thresholds) with a 'stable majority' bonus and reserved seats for national minorities.",
+        terms: "Presidential: 7 yrs (single term) · Parliamentary: 5 yrs · Local: 5 yrs · Compulsory: No",
+        summary: "Prime Minister Nikol Pashinyan's Civil Contract won a third term in June 2026 with about 50% of the vote; the opposition alleged pressure on public-sector voters, and politics remain polarised over the peace process with Azerbaijan.",
+        elections: {
+          presidential: { date: "2029-02-15", direct: false, certainty: "window", note: "National Assembly elects the president; current term began March 2022" },
+          parliamentary: { date: "2031-06-08", direct: true, certainty: "window", note: "Regular election, five years after June 2026" },
+          local: { date: "2028-09-17", direct: true, certainty: "window", note: "Yerevan City Council and community elections, five years after September 2023" }
+        }
+      },
+      {
+        id: "031", iso3: "AZE", name: "Azerbaijan", region: "Europe",
+        systemType: "Presidential Republic",
+        tier: "Electoral Autocracy",
+        scores: { process: 22, pluralism: 14, checks: 10 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Low (OSCE: no genuine competition)", partyCompetition: "Very Low (Ruling-party dominance)", mediaPluralism: "Very Low" },
+        headOfState: "Directly Elected President (Two-Round, no term limit)",
+        legislature: "Unicameral — Milli Majlis (125 seats)",
+        formula: "First-Past-the-Post in 125 single-member constituencies.",
+        terms: "Presidential: 7 yrs (no limit) · Parliamentary: 5 yrs · Local: 5 yrs · Compulsory: No",
+        summary: "President Ilham Aliyev, in power since 2003, won a snap election in February 2024 with over 90%; independent media and opposition parties face severe restrictions, and elections are not genuinely competitive.",
+        elections: {
+          presidential: { date: "2031-02-07", direct: true, certainty: "window", note: "Regular election due 2031 (snap elections have been common)" },
+          parliamentary: { date: "2029-09-02", direct: true, certainty: "window", note: "Milli Majlis election, five years after the September 2024 snap vote" },
+          local: { date: "2030-01-29", direct: true, certainty: "window", note: "Municipal elections, five years after January 2025" }
+        }
+      },
+      {
+        id: "417", iso3: "KGZ", name: "Kyrgyzstan", region: "Asia-Pacific",
+        systemType: "Presidential Republic",
+        tier: "Electoral Autocracy",
+        scores: { process: 44, pluralism: 34, checks: 22 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Moderate-Low", partyCompetition: "Low (Opposition constrained)", mediaPluralism: "Low" },
+        headOfState: "Directly Elected President (Two-Round Absolute Majority)",
+        legislature: "Unicameral — Jogorku Kenesh (90 seats)",
+        formula: "Multi-member constituencies (30 districts × 3 seats) introduced for the November 2025 snap election, with a gender quota per district.",
+        terms: "Presidential: 5 yrs (2-term limit; current term 6 yrs) · Parliamentary: 5 yrs · Local: 4 yrs · Compulsory: No",
+        summary: "Once Central Asia's most pluralistic state, Kyrgyzstan has centralised power under President Sadyr Japarov since 2021, with growing pressure on media and opposition; Japarov is seeking re-election in January 2027.",
+        elections: {
+          presidential: { date: "2027-01-27", direct: true, certainty: "fixed", note: "Moved by law to the fourth Wednesday of January; Japarov seeking a second term" },
+          parliamentary: { date: "2030-11-30", direct: true, certainty: "window", note: "Five years after the November 2025 snap election" },
+          local: { date: "2028-11-26", direct: true, certainty: "window", note: "Local kenesh elections, four years after November 2024" }
+        }
+      },
+      {
+        id: "762", iso3: "TJK", name: "Tajikistan", region: "Asia-Pacific",
+        systemType: "Presidential Republic",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 8, pluralism: 5, checks: 4 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Very Low", partyCompetition: "None (Ruling party hegemony)", mediaPluralism: "Very Low" },
+        headOfState: "Directly Elected President (no term limit for 'Leader of the Nation')",
+        legislature: "Bicameral — Assembly of Representatives (63 seats) & National Assembly (34 indirect)",
+        formula: "Mixed: 41 seats by Two-Round single-member districts, 22 by closed-list PR (5% threshold).",
+        terms: "Presidential: 7 yrs · Parliamentary: 5 yrs · Local: 5 yrs · Compulsory: No",
+        summary: "President Emomali Rahmon has ruled since 1992; the main opposition party was banned in 2015, and elections serve to confirm the ruling People's Democratic Party.",
+        elections: {
+          presidential: { date: "2027-10-24", direct: true, certainty: "window", note: "Due autumn 2027, seven years after October 2020" },
+          parliamentary: { date: "2030-03-03", direct: true, certainty: "window", note: "Assembly of Representatives, five years after March 2025" },
+          local: { date: "2030-03-03", direct: true, certainty: "window", note: "Local majlis elections held alongside parliament" }
+        }
+      },
+      {
+        id: "795", iso3: "TKM", name: "Turkmenistan", region: "Asia-Pacific",
+        systemType: "Presidential Republic",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 4, pluralism: 2, checks: 2 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Very Low", partyCompetition: "None", mediaPluralism: "None" },
+        headOfState: "Directly Elected President",
+        legislature: "Unicameral — Mejlis (125 seats), plus the People's Council (Halk Maslahaty)",
+        formula: "Two-Round single-member districts; all registered parties support the government.",
+        terms: "Presidential: 7 yrs · Parliamentary: 5 yrs · Local: 5 yrs · Compulsory: No",
+        summary: "Turkmenistan is one of the world's most closed states; Serdar Berdimuhamedov succeeded his father in a 2022 election, and the elder Berdimuhamedov retains power as chairman of the People's Council.",
+        elections: {
+          presidential: { date: "2029-03-11", direct: true, certainty: "window", note: "Due 2029, seven years after March 2022" },
+          parliamentary: { date: "2028-03-26", direct: true, certainty: "window", note: "Mejlis election, five years after March 2023" },
+          local: { date: "2028-03-26", direct: true, certainty: "window", note: "Local council (gengesh) elections alongside the Mejlis" }
+        }
+      },
+      {
+        id: "860", iso3: "UZB", name: "Uzbekistan", region: "Asia-Pacific",
+        systemType: "Presidential Republic",
+        tier: "Electoral Autocracy",
+        scores: { process: 22, pluralism: 10, checks: 10 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Low (OSCE: lacked genuine competition)", partyCompetition: "Very Low (No opposition)", mediaPluralism: "Low" },
+        headOfState: "Directly Elected President (Two-Round; 7-year term since 2023)",
+        legislature: "Bicameral — Legislative Chamber (150 seats) & Senate (100 seats)",
+        formula: "Mixed: 75 seats by Two-Round single-member districts and 75 by closed-list PR (7% threshold) since 2024.",
+        terms: "Presidential: 7 yrs (2-term limit, reset in 2023) · Parliamentary: 5 yrs · Local: 5 yrs · Compulsory: No",
+        summary: "President Shavkat Mirziyoyev has liberalised the economy since 2016, but a 2023 constitution reset his term limits; only pro-government parties are registered.",
+        elections: {
+          presidential: { date: "2030-07-07", direct: true, certainty: "window", note: "Due 2030, seven years after the July 2023 snap election" },
+          parliamentary: { date: "2029-10-28", direct: true, certainty: "window", note: "Oliy Majlis election, five years after October 2024" },
+          local: { date: "2029-10-28", direct: true, certainty: "window", note: "Regional and district councils elected alongside parliament" }
+        }
+      },
+      {
+        id: "004", iso3: "AFG", name: "Afghanistan", region: "Asia-Pacific",
+        systemType: "Islamic Emirate (Taliban rule)",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 1, pluralism: 1, checks: 1 },
+        indicators: { suffrage: "None", voteIntegrity: "No elections held", partyCompetition: "None (Parties banned)", mediaPluralism: "None" },
+        headOfState: "Supreme Leader of the Taliban (not elected)",
+        legislature: "None — parliament dissolved in 2021",
+        formula: "No electoral system in operation; the Independent Election Commission was abolished in 2021.",
+        terms: "No elected offices",
+        summary: "Since seizing power in August 2021 the Taliban have ruled by decree, abolished electoral bodies and political parties, and announced no plans for elections.",
+        elections: {
+          presidential: null,
+          parliamentary: null,
+          local: null
+        }
+      },
+      {
+        id: "064", iso3: "BTN", name: "Bhutan", region: "Asia-Pacific",
+        systemType: "Constitutional Monarchy",
+        tier: "Competitive with Flaws",
+        scores: { process: 82, pluralism: 66, checks: 70 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "High", partyCompetition: "Moderate (Two-round party filter)", mediaPluralism: "Moderate" },
+        headOfState: "Hereditary King (Druk Gyalpo)",
+        legislature: "Bicameral — National Assembly (47 seats) & National Council (20 elected + 5 appointed)",
+        formula: "Two-stage: a primary round selects two parties nationwide, then First-Past-the-Post in 47 constituencies; National Council members are non-partisan.",
+        terms: "Parliamentary: 5 yrs · National Council: 5 yrs · Local: 5 yrs · Compulsory: No",
+        summary: "Bhutan's monarchy introduced parliamentary democracy in 2008; elections are orderly and peaceful, though the two-round system limits the number of parties in parliament.",
+        elections: {
+          presidential: null,
+          parliamentary: { date: "2028-11-30", direct: true, certainty: "window", note: "Primary and general rounds, five years after the 2023–24 election" },
+          local: { date: "2027-12-15", direct: true, certainty: "window", note: "Local government elections, five years after December 2022" }
+        }
+      },
+      {
+        id: "414", iso3: "KWT", name: "Kuwait", region: "Middle East & North Africa",
+        systemType: "Constitutional Emirate (parliament suspended)",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 10, pluralism: 8, checks: 18 },
+        indicators: { suffrage: "Citizens 21+ (parliament suspended)", voteIntegrity: "Not applicable", partyCompetition: "None (Parties not legal; assembly suspended)", mediaPluralism: "Low" },
+        headOfState: "Hereditary Emir",
+        legislature: "National Assembly (50 elected seats) — suspended since May 2024",
+        formula: "Single non-transferable vote in 5 five-member districts (when in session).",
+        terms: "Parliamentary: 4 yrs (suspended) · Compulsory: No",
+        summary: "Kuwait had the Gulf's most powerful elected parliament until Emir Mishal al-Ahmad suspended it and several constitutional articles in May 2024 for up to four years; no election is scheduled.",
+        elections: {
+          presidential: null,
+          parliamentary: null,
+          local: null
+        }
+      },
+      {
+        id: "634", iso3: "QAT", name: "Qatar", region: "Middle East & North Africa",
+        systemType: "Absolute Monarchy",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 10, pluralism: 2, checks: 8 },
+        indicators: { suffrage: "Limited (municipal only)", voteIntegrity: "Not applicable nationally", partyCompetition: "None", mediaPluralism: "Low" },
+        headOfState: "Hereditary Emir",
+        legislature: "Shura Council (45 seats, fully appointed since the 2024 constitutional referendum)",
+        formula: "No national elections; the Central Municipal Council (29 seats) is elected by First-Past-the-Post.",
+        terms: "Municipal: 4 yrs · Compulsory: No",
+        summary: "Qatar held its only Shura Council election in 2021 but abolished it by referendum in November 2024; the advisory municipal council remains the only elected body.",
+        elections: {
+          presidential: null,
+          parliamentary: null,
+          local: { date: "2027-06-20", direct: true, certainty: "window", note: "Central Municipal Council election, four years after June 2023" }
+        }
+      },
+      {
+        id: "512", iso3: "OMN", name: "Oman", region: "Middle East & North Africa",
+        systemType: "Absolute Monarchy",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 22, pluralism: 6, checks: 10 },
+        indicators: { suffrage: "Universal (21+)", voteIntegrity: "Moderate (e-voting, no parties)", partyCompetition: "None (Parties banned)", mediaPluralism: "Low" },
+        headOfState: "Hereditary Sultan",
+        legislature: "Bicameral — Majlis al-Shura (90 elected) & Majlis al-Dawla (appointed)",
+        formula: "First-Past-the-Post with non-partisan candidates in wilayat constituencies; voting by smartphone app since 2023.",
+        terms: "Majlis al-Shura: 4 yrs · Municipal: 4 yrs · Compulsory: No",
+        summary: "Oman's elected Majlis al-Shura has advisory and limited legislative powers; political parties are banned and the Sultan holds full executive authority.",
+        elections: {
+          presidential: null,
+          parliamentary: { date: "2027-10-29", direct: true, certainty: "window", note: "Majlis al-Shura election, four years after October 2023" },
+          local: null
+        }
+      },
+      {
+        id: "887", iso3: "YEM", name: "Yemen", region: "Middle East & North Africa",
+        systemType: "Divided State (civil war)",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 2, pluralism: 3, checks: 2 },
+        indicators: { suffrage: "None in practice", voteIntegrity: "No elections since 2012", partyCompetition: "None (Armed factions)", mediaPluralism: "Very Low" },
+        headOfState: "Presidential Leadership Council (appointed 2022); Houthis control the north",
+        legislature: "House of Representatives (301 seats, elected 2003; not renewed)",
+        formula: "First-Past-the-Post in 301 single-member districts (last used 2003).",
+        terms: "No functioning electoral cycle",
+        summary: "Yemen has had no national election since 2012; the country is split between the internationally recognised government and the Houthi movement, which controls Sanaa.",
+        elections: {
+          presidential: null,
+          parliamentary: null,
+          local: null
+        }
+      },
+      {
+        id: "760", iso3: "SYR", name: "Syria", region: "Middle East & North Africa",
+        systemType: "Transitional Presidential Government",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 12, pluralism: 14, checks: 8 },
+        indicators: { suffrage: "Not universal (indirect selection)", voteIntegrity: "Low", partyCompetition: "Low (Parties dissolved)", mediaPluralism: "Low" },
+        headOfState: "Transitional President Ahmed al-Sharaa (not elected)",
+        legislature: "People's Assembly (210 seats: two-thirds chosen by regional electoral colleges, one-third appointed)",
+        formula: "Indirect selection by appointed regional electoral bodies under the March 2025 Constitutional Declaration.",
+        terms: "Transitional period: 5 yrs from March 2025 · People's Assembly: 30 months · Compulsory: No",
+        summary: "After the fall of Bashar al-Assad in December 2024, a five-year transition began; a People's Assembly was chosen indirectly in October 2025, and direct elections are promised only at the end of the transition.",
+        elections: {
+          presidential: { date: "2030-03-13", direct: true, certainty: "window", note: "End of the five-year transition set by the 2025 Constitutional Declaration" },
+          parliamentary: { date: "2028-04-05", direct: false, certainty: "window", note: "Indirect renewal of the People's Assembly after its 30-month term" },
+          local: null
+        }
+      },
+      {
+        id: "422", iso3: "LBN", name: "Lebanon", region: "Middle East & North Africa",
+        systemType: "Confessional Parliamentary Republic",
+        tier: "Competitive with Flaws",
+        scores: { process: 62, pluralism: 66, checks: 48 },
+        indicators: { suffrage: "Universal (21+)", voteIntegrity: "Moderate (Vote buying, sectarian quotas)", partyCompetition: "High (Sectarian blocs)", mediaPluralism: "Moderate" },
+        headOfState: "Indirectly Elected President (Parliament; reserved for a Maronite Christian)",
+        legislature: "Unicameral — Parliament (128 seats, split equally between Christians and Muslims)",
+        formula: "Open-list Proportional Representation with preferential votes in 15 districts, with seats pre-allocated by sect.",
+        terms: "Presidential: 6 yrs (no consecutive term) · Parliamentary: 4 yrs · Local: 6 yrs · Compulsory: No",
+        summary: "In March 2026 parliament postponed the May 2026 election by two years, citing the war between Israel and Hezbollah; President Joseph Aoun was elected by parliament in January 2025.",
+        elections: {
+          presidential: { date: "2031-01-09", direct: false, certainty: "fixed", note: "Parliament elects the president; six-year term began January 2025" },
+          parliamentary: { date: "2028-05-14", direct: true, certainty: "window", note: "Postponed from May 2026; mandate extended by two years" },
+          local: { date: "2031-05-11", direct: true, certainty: "window", note: "Municipal elections, six years after May 2025" }
+        }
+      },
+      {
+        id: "434", iso3: "LBY", name: "Libya", region: "Middle East & North Africa",
+        systemType: "Divided Transitional State",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 14, pluralism: 18, checks: 8 },
+        indicators: { suffrage: "Universal (18+) in principle", voteIntegrity: "Low (Rival governments)", partyCompetition: "Low (Armed factions)", mediaPluralism: "Low" },
+        headOfState: "Presidential Council (Tripoli); rival authorities in the east",
+        legislature: "House of Representatives (elected 2014, mandate long expired)",
+        formula: "Mixed system defined in disputed 2023 electoral laws; national elections not held since 2014.",
+        terms: "No functioning national electoral cycle · Municipal: 4 yrs",
+        summary: "National elections planned for December 2021 collapsed and Libya remains split between rival governments in Tripoli and the east; only municipal councils have been elected recently, in phases during 2024–25.",
+        elections: {
+          presidential: null,
+          parliamentary: null,
+          local: { date: "2028-11-16", direct: true, certainty: "window", note: "Municipal councils elected in phases from November 2024" }
+        }
+      },
+      {
+        id: "275", iso3: "PSE", name: "Palestine", region: "Middle East & North Africa",
+        systemType: "Semi-Presidential Authority (under occupation)",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 18, pluralism: 16, checks: 10 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Low (No national vote since 2006)", partyCompetition: "Low (Hamas excluded)", mediaPluralism: "Low" },
+        headOfState: "President of the Palestinian Authority (elected 2005; mandate expired)",
+        legislature: "Palestinian Legislative Council (132 seats, elected 2006; dissolved 2018)",
+        formula: "Closed-list Proportional Representation in a single national constituency (2007 decree law).",
+        terms: "Presidential: 4 yrs · Legislative: 4 yrs · Local: 4 yrs · Compulsory: No",
+        summary: "No national election has been held since 2006; in October 2026 President Mahmoud Abbas postponed the planned legislative vote and set combined presidential and legislative elections for September 2027.",
+        elections: {
+          presidential: { date: "2027-09-11", direct: true, certainty: "window", note: "Combined presidential and legislative elections set by October 2026 decree" },
+          parliamentary: { date: "2027-09-11", direct: true, certainty: "window", note: "Postponed from 28 November 2026" },
+          local: { date: "2030-04-27", direct: true, certainty: "window", note: "Municipal elections, four years after April 2026 (West Bank)" }
+        }
+      },
+      {
+        id: "204", iso3: "BEN", name: "Benin", region: "Sub-Saharan Africa",
+        systemType: "Presidential Republic",
+        tier: "Electoral Autocracy",
+        scores: { process: 40, pluralism: 28, checks: 30 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Moderate-Low (Opposition excluded)", partyCompetition: "Low", mediaPluralism: "Moderate-Low" },
+        headOfState: "Directly Elected President (Two-Round; 7-year term from 2026)",
+        legislature: "Bicameral since 2025 — National Assembly (109 seats) & new Senate",
+        formula: "Closed-list Proportional Representation with a 20%-per-district eligibility threshold that favours large parties.",
+        terms: "Presidential: 7 yrs (2-term limit) · Parliamentary: 7 yrs · Local: 7 yrs · Compulsory: No",
+        summary: "Once a model West African democracy, Benin has narrowed competition since 2019; the main opposition was excluded from the 2026 elections, and a 2025 reform extended all mandates to seven years.",
+        elections: {
+          presidential: { date: "2033-04-10", direct: true, certainty: "window", note: "Seven-year term began May 2026" },
+          parliamentary: { date: "2033-01-09", direct: true, certainty: "window", note: "Seven-year term from the January 2026 elections" },
+          local: { date: "2033-01-09", direct: true, certainty: "window", note: "Local elections held with legislative elections" }
+        }
+      },
+      {
+        id: "854", iso3: "BFA", name: "Burkina Faso", region: "Sub-Saharan Africa",
+        systemType: "Military Transitional Government",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 4, pluralism: 4, checks: 4 },
+        indicators: { suffrage: "Suspended", voteIntegrity: "Electoral commission dissolved (2025)", partyCompetition: "None (Parties dissolved)", mediaPluralism: "Very Low" },
+        headOfState: "Transitional President Capt. Ibrahim Traoré (military)",
+        legislature: "Transitional Legislative Assembly (appointed)",
+        formula: "No elections under the transitional charter; the independent electoral commission was dissolved in July 2025.",
+        terms: "Transition extended to July 2029",
+        summary: "Burkina Faso has been under military rule since 2022; the junta extended the transition to 2029, dissolved political parties and the electoral commission, and Traoré may stand in any future vote.",
+        elections: {
+          presidential: { date: "2029-07-02", direct: true, certainty: "window", note: "Junta-set end of transition; no electoral framework in place" },
+          parliamentary: null,
+          local: null
+        }
+      },
+      {
+        id: "108", iso3: "BDI", name: "Burundi", region: "Sub-Saharan Africa",
+        systemType: "Presidential Republic",
+        tier: "Electoral Autocracy",
+        scores: { process: 18, pluralism: 10, checks: 10 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Low", partyCompetition: "Very Low (CNDD-FDD dominance)", mediaPluralism: "Very Low" },
+        headOfState: "Directly Elected President (Two-Round; 7-year term)",
+        legislature: "Bicameral — National Assembly (100+ seats) & Senate (indirect)",
+        formula: "Closed-list Proportional Representation (D'Hondt; 2% threshold) with ethnic and gender co-option.",
+        terms: "Presidential: 7 yrs (2-term limit) · Parliamentary: 5 yrs · Local: 5 yrs · Compulsory: No",
+        summary: "The ruling CNDD-FDD won every National Assembly seat in June 2025 after the main opposition was sidelined; President Évariste Ndayishimiye's term ends in 2027.",
+        elections: {
+          presidential: { date: "2027-05-20", direct: true, certainty: "window", note: "Due mid-2027, seven years after May 2020" },
+          parliamentary: { date: "2030-06-05", direct: true, certainty: "window", note: "National Assembly, five years after June 2025" },
+          local: { date: "2030-06-05", direct: true, certainty: "window", note: "Communal elections held with legislative elections" }
+        }
+      },
+      {
+        id: "140", iso3: "CAF", name: "Central African Republic", region: "Sub-Saharan Africa",
+        systemType: "Presidential Republic",
+        tier: "Electoral Autocracy",
+        scores: { process: 22, pluralism: 18, checks: 12 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Low (Insecurity limits access)", partyCompetition: "Low", mediaPluralism: "Low" },
+        headOfState: "Directly Elected President (Two-Round; 7-year term, no limit since 2023)",
+        legislature: "Unicameral — National Assembly (140 seats)",
+        formula: "Two-Round single-member districts.",
+        terms: "Presidential: 7 yrs (no limit) · Parliamentary: 5 yrs · Local: 5 yrs · Compulsory: No",
+        summary: "President Faustin-Archange Touadéra won a third term in December 2025 after a 2023 referendum removed term limits; armed groups and Russian-linked security forces shape politics outside Bangui.",
+        elections: {
+          presidential: { date: "2032-12-26", direct: true, certainty: "window", note: "Seven-year term from the December 2025 election" },
+          parliamentary: { date: "2030-12-29", direct: true, certainty: "window", note: "Five years after December 2025" },
+          local: { date: "2030-12-29", direct: true, certainty: "window", note: "First local elections in decades were held in December 2025" }
+        }
+      },
+      {
+        id: "148", iso3: "TCD", name: "Chad", region: "Sub-Saharan Africa",
+        systemType: "Presidential Republic",
+        tier: "Electoral Autocracy",
+        scores: { process: 18, pluralism: 12, checks: 10 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Low", partyCompetition: "Low (MPS dominance)", mediaPluralism: "Low" },
+        headOfState: "Directly Elected President (Two-Round; 7-year term, renewable without limit since 2025)",
+        legislature: "Bicameral — National Assembly (188 seats) & Senate",
+        formula: "Mixed: plurality and list voting in single- and multi-member districts.",
+        terms: "Presidential: 7 yrs (no limit) · Parliamentary: 6 yrs · Local: 6 yrs · Compulsory: No",
+        summary: "Mahamat Déby took power after his father's death in 2021 and won a disputed 2024 election; a 2025 constitutional change lengthened the presidential term and removed limits.",
+        elections: {
+          presidential: { date: "2031-05-06", direct: true, certainty: "window", note: "Next presidential election expected 2031" },
+          parliamentary: { date: "2030-12-29", direct: true, certainty: "window", note: "Legislative elections, after the December 2024 vote" },
+          local: { date: "2030-12-29", direct: true, certainty: "window", note: "Local and provincial elections, after December 2024" }
+        }
+      },
+      {
+        id: "178", iso3: "COG", name: "Republic of the Congo", region: "Sub-Saharan Africa",
+        systemType: "Presidential Republic",
+        tier: "Electoral Autocracy",
+        scores: { process: 22, pluralism: 14, checks: 12 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Low", partyCompetition: "Low (PCT dominance)", mediaPluralism: "Low" },
+        headOfState: "Directly Elected President (Two-Round)",
+        legislature: "Bicameral — National Assembly (151 seats) & Senate",
+        formula: "Two-Round single-member districts.",
+        terms: "Presidential: 5 yrs (3-term limit) · Parliamentary: 5 yrs · Local: 5 yrs · Compulsory: No",
+        summary: "Denis Sassou Nguesso, who has ruled for most of the period since 1979, was re-elected in March 2026; the ruling PCT dominates parliament.",
+        elections: {
+          presidential: { date: "2031-03-23", direct: true, certainty: "window", note: "Five years after March 2026" },
+          parliamentary: { date: "2027-07-11", direct: true, certainty: "window", note: "Legislative elections, five years after July 2022" },
+          local: { date: "2027-07-11", direct: true, certainty: "window", note: "Local elections held with legislative elections" }
+        }
+      },
+      {
+        id: "266", iso3: "GAB", name: "Gabon", region: "Sub-Saharan Africa",
+        systemType: "Presidential Republic",
+        tier: "Electoral Autocracy",
+        scores: { process: 40, pluralism: 30, checks: 24 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Moderate-Low", partyCompetition: "Low (Ruling coalition dominance)", mediaPluralism: "Moderate-Low" },
+        headOfState: "Directly Elected President (Single-Round Plurality; 7-year term)",
+        legislature: "Bicameral — National Assembly (145 seats) & Senate",
+        formula: "Two-Round single-member districts.",
+        terms: "Presidential: 7 yrs (2-term limit) · Parliamentary: 5 yrs · Local: 5 yrs · Compulsory: No",
+        summary: "Gen. Brice Oligui Nguema, who ousted the Bongo dynasty in 2023, won the April 2025 presidential election with about 90%; his new party dominated the 2025 legislative and local elections.",
+        elections: {
+          presidential: { date: "2032-04-11", direct: true, certainty: "window", note: "Seven-year term from April 2025" },
+          parliamentary: { date: "2030-09-27", direct: true, certainty: "window", note: "Five years after September–October 2025" },
+          local: { date: "2030-09-27", direct: true, certainty: "window", note: "Local elections held with legislative elections" }
+        }
+      },
+      {
+        id: "226", iso3: "GNQ", name: "Equatorial Guinea", region: "Sub-Saharan Africa",
+        systemType: "Presidential Republic",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 6, pluralism: 4, checks: 4 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Very Low", partyCompetition: "None (PDGE hegemony)", mediaPluralism: "Very Low" },
+        headOfState: "Directly Elected President (Single-Round Plurality)",
+        legislature: "Bicameral — Chamber of Deputies (100 seats) & Senate",
+        formula: "Closed-list Proportional Representation with a 10% threshold.",
+        terms: "Presidential: 7 yrs · Parliamentary: 5 yrs · Local: 5 yrs · Compulsory: No",
+        summary: "Teodoro Obiang has ruled since 1979, the world's longest-serving head of state; his PDGE won every elected seat in 2022.",
+        elections: {
+          presidential: { date: "2029-11-18", direct: true, certainty: "window", note: "Seven years after November 2022" },
+          parliamentary: { date: "2027-11-21", direct: true, certainty: "window", note: "Five years after November 2022" },
+          local: { date: "2027-11-21", direct: true, certainty: "window", note: "Municipal elections held with legislative elections" }
+        }
+      },
+      {
+        id: "270", iso3: "GMB", name: "The Gambia", region: "Sub-Saharan Africa",
+        systemType: "Presidential Republic",
+        tier: "Competitive with Flaws",
+        scores: { process: 78, pluralism: 76, checks: 64 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Moderate-High (Marble-token ballots)", partyCompetition: "High (Competitive)", mediaPluralism: "Moderate" },
+        headOfState: "Directly Elected President (Single-Round Plurality)",
+        legislature: "Unicameral — National Assembly (53 elected + 5 appointed)",
+        formula: "First-Past-the-Post in single-member constituencies; voters drop marbles into party drums.",
+        terms: "Presidential: 5 yrs (no limit) · Parliamentary: 5 yrs · Local: 5 yrs · Compulsory: No",
+        summary: "President Adama Barrow won a third term on 5 December 2026 with about 39% against six challengers; efforts to introduce presidential term limits have repeatedly failed in parliament.",
+        elections: {
+          presidential: { date: "2031-12-06", direct: true, certainty: "window", note: "Five years after December 2026" },
+          parliamentary: { date: "2027-04-10", direct: true, certainty: "window", note: "National Assembly election, five years after April 2022" },
+          local: { date: "2028-05-20", direct: true, certainty: "window", note: "Council elections, five years after May 2023" }
+        }
+      },
+      {
+        id: "324", iso3: "GIN", name: "Guinea", region: "Sub-Saharan Africa",
+        systemType: "Presidential Republic (post-transition)",
+        tier: "Electoral Autocracy",
+        scores: { process: 20, pluralism: 14, checks: 10 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Low", partyCompetition: "Low (Main opposition sidelined)", mediaPluralism: "Low" },
+        headOfState: "Directly Elected President (Two-Round; 7-year term)",
+        legislature: "Bicameral under the 2025 constitution — National Assembly (147 seats) & Senate",
+        formula: "Mixed: single-member districts and national closed-list PR.",
+        terms: "Presidential: 7 yrs (1 renewal) · Parliamentary: 5 yrs · Local: 5 yrs · Compulsory: No",
+        summary: "Coup leader Mamadi Doumbouya won the December 2025 presidential election under a new constitution; legislative and communal elections on 31 May 2026 completed the formal transition, with the main opposition parties suspended.",
+        elections: {
+          presidential: { date: "2032-12-28", direct: true, certainty: "window", note: "Seven-year term from December 2025" },
+          parliamentary: { date: "2031-05-31", direct: true, certainty: "window", note: "Five years after May 2026" },
+          local: { date: "2031-05-31", direct: true, certainty: "window", note: "Communal elections, five years after May 2026" }
+        }
+      },
+      {
+        id: "624", iso3: "GNB", name: "Guinea-Bissau", region: "Sub-Saharan Africa",
+        systemType: "Military Transitional Government",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 8, pluralism: 8, checks: 6 },
+        indicators: { suffrage: "Suspended", voteIntegrity: "Elections postponed", partyCompetition: "Low", mediaPluralism: "Low" },
+        headOfState: "Transitional President Gen. Horta N'Tam (military)",
+        legislature: "National People's Assembly (dissolved); National Transitional Council",
+        formula: "Closed-list Proportional Representation (D'Hondt) in multi-member districts (pre-coup system).",
+        terms: "Transition extended to November 2028",
+        summary: "The military seized power in November 2025 during the vote count; after a constitutional referendum in August 2026, the junta postponed elections from December 2026 to November 2028.",
+        elections: {
+          presidential: { date: "2028-11-26", direct: true, certainty: "window", note: "Set by transitional decree of November 2026" },
+          parliamentary: { date: "2028-11-26", direct: true, certainty: "window", note: "Held with the presidential election" },
+          local: null
+        }
+      },
+      {
+        id: "430", iso3: "LBR", name: "Liberia", region: "Sub-Saharan Africa",
+        systemType: "Presidential Republic",
+        tier: "Competitive with Flaws",
+        scores: { process: 76, pluralism: 78, checks: 62 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Moderate-High", partyCompetition: "High (Alternation in 2017 and 2023)", mediaPluralism: "Moderate" },
+        headOfState: "Directly Elected President (Two-Round Absolute Majority)",
+        legislature: "Bicameral — House of Representatives (73 seats) & Senate (30 seats)",
+        formula: "First-Past-the-Post in single-member districts; Senate by county.",
+        terms: "Presidential: 6 yrs (2-term limit) · House: 6 yrs · Senate: 9 yrs · Compulsory: No",
+        summary: "Liberia has seen two peaceful transfers of power, most recently when Joseph Boakai defeated incumbent George Weah in 2023.",
+        elections: {
+          presidential: { date: "2029-10-09", direct: true, certainty: "fixed", note: "Second Tuesday of October, six years after 2023" },
+          parliamentary: { date: "2029-10-09", direct: true, certainty: "fixed", note: "House and half of the Senate" },
+          local: null
+        }
+      },
+      {
+        id: "694", iso3: "SLE", name: "Sierra Leone", region: "Sub-Saharan Africa",
+        systemType: "Presidential Republic",
+        tier: "Competitive with Flaws",
+        scores: { process: 62, pluralism: 66, checks: 56 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Moderate (2023 results disputed)", partyCompetition: "High (Two-party)", mediaPluralism: "Moderate" },
+        headOfState: "Directly Elected President (Two-Round; 55% to win)",
+        legislature: "Unicameral — Parliament (135 elected + 14 paramount chiefs)",
+        formula: "District-level closed-list Proportional Representation (adopted 2023; 11.9% district threshold).",
+        terms: "Presidential: 5 yrs (2-term limit) · Parliamentary: 5 yrs · Local: 5 yrs · Compulsory: No",
+        summary: "President Julius Maada Bio's 2023 re-election was disputed by the APC opposition, leading to an internationally brokered agreement; the next elections are due in 2028.",
+        elections: {
+          presidential: { date: "2028-06-24", direct: true, certainty: "window", note: "Five years after June 2023" },
+          parliamentary: { date: "2028-06-24", direct: true, certainty: "window", note: "Held with the presidential election" },
+          local: { date: "2028-06-24", direct: true, certainty: "window", note: "Local councils elected on the same day" }
+        }
+      },
+      {
+        id: "768", iso3: "TGO", name: "Togo", region: "Sub-Saharan Africa",
+        systemType: "Parliamentary Republic (since 2024)",
+        tier: "Electoral Autocracy",
+        scores: { process: 28, pluralism: 18, checks: 14 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Low", partyCompetition: "Low (UNIR dominance)", mediaPluralism: "Low" },
+        headOfState: "Ceremonial President elected by parliament; executive power with the President of the Council of Ministers",
+        legislature: "Bicameral — National Assembly (113 seats) & Senate",
+        formula: "Closed-list Proportional Representation in multi-member constituencies.",
+        terms: "President: 4 yrs · President of the Council: no term limit · Parliamentary: 6 yrs · Compulsory: No",
+        summary: "A 2024 constitution moved Togo to a parliamentary system in which Faure Gnassingbé, in power since 2005, holds executive power as President of the Council without term limits.",
+        elections: {
+          presidential: { date: "2029-05-03", direct: false, certainty: "window", note: "Parliament elects the ceremonial president; term from May 2025" },
+          parliamentary: { date: "2030-04-29", direct: true, certainty: "window", note: "Six years after April 2024" },
+          local: { date: "2031-07-17", direct: true, certainty: "window", note: "Municipal elections, six years after July 2025" }
+        }
+      },
+      {
+        id: "466", iso3: "MLI", name: "Mali", region: "Sub-Saharan Africa",
+        systemType: "Military Transitional Government",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 4, pluralism: 3, checks: 4 },
+        indicators: { suffrage: "Suspended", voteIntegrity: "No elections scheduled", partyCompetition: "None (Parties dissolved 2025)", mediaPluralism: "Very Low" },
+        headOfState: "Transitional President Gen. Assimi Goïta (military)",
+        legislature: "National Transitional Council (appointed)",
+        formula: "No elections under the transition; political parties were dissolved in May 2025.",
+        terms: "Goïta granted a renewable five-year mandate from July 2025",
+        summary: "Mali has been under military rule since 2020; in 2025 the junta dissolved all political parties and granted Goïta a renewable five-year presidential mandate without an election.",
+        elections: {
+          presidential: { date: "2030-07-08", direct: true, certainty: "window", note: "End of Goïta's five-year mandate (renewable without election)" },
+          parliamentary: null,
+          local: null
+        }
+      },
+      {
+        id: "478", iso3: "MRT", name: "Mauritania", region: "Sub-Saharan Africa",
+        systemType: "Presidential Republic",
+        tier: "Electoral Autocracy",
+        scores: { process: 52, pluralism: 40, checks: 32 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Moderate", partyCompetition: "Moderate-Low (Ruling-party dominance)", mediaPluralism: "Moderate-Low" },
+        headOfState: "Directly Elected President (Two-Round Absolute Majority)",
+        legislature: "Unicameral — National Assembly (176 seats)",
+        formula: "Mixed: plurality and list PR in districts, plus national and women's lists.",
+        terms: "Presidential: 5 yrs (2-term limit) · Parliamentary: 5 yrs · Local: 5 yrs · Compulsory: No",
+        summary: "President Mohamed Ould Ghazouani was re-elected in 2024; the ruling INSAF party dominates, though opposition parties compete and win seats.",
+        elections: {
+          presidential: { date: "2029-06-24", direct: true, certainty: "window", note: "Five years after June 2024" },
+          parliamentary: { date: "2028-05-13", direct: true, certainty: "window", note: "Legislative, regional and local elections, five years after May 2023" },
+          local: { date: "2028-05-13", direct: true, certainty: "window", note: "Held with legislative elections" }
+        }
+      },
+      {
+        id: "562", iso3: "NER", name: "Niger", region: "Sub-Saharan Africa",
+        systemType: "Military Transitional Government",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 4, pluralism: 3, checks: 4 },
+        indicators: { suffrage: "Suspended", voteIntegrity: "No elections scheduled", partyCompetition: "None (Parties dissolved 2025)", mediaPluralism: "Very Low" },
+        headOfState: "Transitional President Gen. Abdourahamane Tiani (military)",
+        legislature: "None (National Assembly dissolved 2023)",
+        formula: "No elections under the March 2025 transitional charter.",
+        terms: "Five-year transition from March 2025",
+        summary: "The July 2023 coup removed President Mohamed Bazoum; the junta's 2025 charter set a five-year transition and dissolved political parties.",
+        elections: {
+          presidential: { date: "2030-03-26", direct: true, certainty: "window", note: "End of the five-year transition (flexible under the charter)" },
+          parliamentary: null,
+          local: null
+        }
+      },
+      {
+        id: "729", iso3: "SDN", name: "Sudan", region: "Sub-Saharan Africa",
+        systemType: "Military Government (civil war)",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 2, pluralism: 2, checks: 2 },
+        indicators: { suffrage: "None", voteIntegrity: "No elections since 2015", partyCompetition: "None", mediaPluralism: "Very Low" },
+        headOfState: "Chair of the Sovereignty Council Gen. Abdel Fattah al-Burhan (military)",
+        legislature: "None",
+        formula: "No electoral system in operation.",
+        terms: "No functioning electoral cycle",
+        summary: "Sudan's transition to civilian rule collapsed with the 2021 coup, and the war since April 2023 between the army and the Rapid Support Forces has created one of the world's largest humanitarian crises.",
+        elections: {
+          presidential: null,
+          parliamentary: null,
+          local: null
+        }
+      },
+      {
+        id: "728", iso3: "SSD", name: "South Sudan", region: "Sub-Saharan Africa",
+        systemType: "Transitional Presidential Republic",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 8, pluralism: 8, checks: 6 },
+        indicators: { suffrage: "Universal (18+) — never exercised", voteIntegrity: "Very Low (No voter roll tested)", partyCompetition: "Low", mediaPluralism: "Very Low" },
+        headOfState: "President Salva Kiir (never elected since independence)",
+        legislature: "Transitional National Legislature (appointed under the 2018 peace deal)",
+        formula: "Mixed system planned under the 2012 Elections Act (amended); never used.",
+        terms: "Transitional period · Compulsory: No",
+        summary: "South Sudan has never held an election since independence in 2011; the first general election, set for 22 December 2026, was postponed in November 2026 to February 2027 — the sixth delay.",
+        elections: {
+          presidential: { date: "2027-02-11", direct: true, certainty: "window", note: "Postponed from 22 December 2026; further delay possible" },
+          parliamentary: { date: "2027-02-11", direct: true, certainty: "window", note: "General elections held together" },
+          local: null
+        }
+      },
+      {
+        id: "232", iso3: "ERI", name: "Eritrea", region: "Sub-Saharan Africa",
+        systemType: "One-Party State",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 1, pluralism: 1, checks: 1 },
+        indicators: { suffrage: "None", voteIntegrity: "No national election ever held", partyCompetition: "None", mediaPluralism: "None" },
+        headOfState: "President Isaias Afwerki (never elected)",
+        legislature: "National Assembly (has not met since 2002)",
+        formula: "No electoral system in operation; the 1997 constitution was never implemented.",
+        terms: "No elected offices",
+        summary: "Eritrea has held no national election since independence in 1993; President Isaias Afwerki rules without a constitution, legislature or independent press.",
+        elections: {
+          presidential: null,
+          parliamentary: null,
+          local: null
+        }
+      },
+      {
+        id: "262", iso3: "DJI", name: "Djibouti", region: "Sub-Saharan Africa",
+        systemType: "Presidential Republic",
+        tier: "Electoral Autocracy",
+        scores: { process: 18, pluralism: 10, checks: 10 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Low", partyCompetition: "Very Low (Opposition boycotts)", mediaPluralism: "Very Low" },
+        headOfState: "Directly Elected President (Two-Round)",
+        legislature: "Unicameral — National Assembly (65 seats)",
+        formula: "Party block vote: 80% of seats in each district to the leading list, the rest by PR.",
+        terms: "Presidential: 5 yrs (no limit; age limit removed 2025) · Parliamentary: 5 yrs · Compulsory: No",
+        summary: "Ismail Omar Guelleh, president since 1999, won a sixth term in April 2026 after parliament removed the age limit; elections are dominated by the ruling coalition.",
+        elections: {
+          presidential: { date: "2031-04-11", direct: true, certainty: "window", note: "Five years after April 2026" },
+          parliamentary: { date: "2028-02-24", direct: true, certainty: "window", note: "Five years after February 2023" },
+          local: { date: "2027-11-26", direct: true, certainty: "window", note: "Regional and communal councils" }
+        }
+      },
+      {
+        id: "706", iso3: "SOM", name: "Somalia", region: "Sub-Saharan Africa",
+        systemType: "Federal Parliamentary Republic",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 10, pluralism: 14, checks: 8 },
+        indicators: { suffrage: "Clan-based indirect (direct vote planned)", voteIntegrity: "Low", partyCompetition: "Moderate (Clan and regional rivalry)", mediaPluralism: "Low" },
+        headOfState: "President elected by parliament (direct election planned)",
+        legislature: "Bicameral — House of the People (275 seats) & Upper House (54 seats)",
+        formula: "Indirect clan-based selection (4.5 formula) since 2000; a 2026 constitutional amendment provides for one-person-one-vote elections.",
+        terms: "Presidential: 5 yrs (disputed) · Parliamentary: 5 yrs · Compulsory: No",
+        summary: "Somalia's government plans its first direct national vote in 2027; the opposition says the president's mandate expired in May 2026, and Puntland and Jubaland reject the process.",
+        elections: {
+          presidential: { date: "2027-05-15", direct: true, certainty: "window", note: "Electoral commission timetable (October 2026); disputed by the opposition" },
+          parliamentary: { date: "2027-04-15", direct: true, certainty: "window", note: "First planned direct parliamentary election" },
+          local: null
+        }
+      },
+      {
+        id: "450", iso3: "MDG", name: "Madagascar", region: "Sub-Saharan Africa",
+        systemType: "Military Transitional Government",
+        tier: "Electoral Autocracy",
+        scores: { process: 22, pluralism: 30, checks: 20 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Suspended pending referendum", partyCompetition: "Moderate", mediaPluralism: "Moderate-Low" },
+        headOfState: "Transitional President Col. Michael Randrianirina (military)",
+        legislature: "National Assembly (163 seats, elected 2024) & Senate (suspended)",
+        formula: "Mixed: First-Past-the-Post and closed-list PR in multi-member districts (pre-transition).",
+        terms: "Two-year transition agreed with SADC",
+        summary: "After Gen Z-led protests, the military took power in October 2025; the transitional authorities plan a constitutional referendum in mid-2027 followed by a presidential election, though dates remain unconfirmed.",
+        elections: {
+          presidential: { date: "2027-10-24", direct: true, certainty: "window", note: "Electoral commission plan of May 2026; may slip" },
+          parliamentary: null,
+          local: null
+        }
+      },
+      {
+        id: "454", iso3: "MWI", name: "Malawi", region: "Sub-Saharan Africa",
+        systemType: "Presidential Republic",
+        tier: "Competitive with Flaws",
+        scores: { process: 80, pluralism: 80, checks: 68 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Moderate-High", partyCompetition: "High (Alternation in 2020 and 2025)", mediaPluralism: "Moderate" },
+        headOfState: "Directly Elected President (Two-Round; 50%+1 since 2020)",
+        legislature: "Unicameral — National Assembly (229 seats)",
+        formula: "First-Past-the-Post in single-member constituencies.",
+        terms: "Presidential: 5 yrs (2-term limit) · Parliamentary: 5 yrs · Local: 5 yrs · Compulsory: No",
+        summary: "Malawi's courts annulled the 2019 election, and incumbents lost in both 2020 and 2025, when Peter Mutharika returned to power by defeating Lazarus Chakwera.",
+        elections: {
+          presidential: { date: "2030-09-17", direct: true, certainty: "fixed", note: "Tripartite elections, third Tuesday of September" },
+          parliamentary: { date: "2030-09-17", direct: true, certainty: "fixed", note: "Held with presidential and local elections" },
+          local: { date: "2030-09-17", direct: true, certainty: "fixed", note: "Local councillors" }
+        }
+      },
+      {
+        id: "894", iso3: "ZMB", name: "Zambia", region: "Sub-Saharan Africa",
+        systemType: "Presidential Republic",
+        tier: "Competitive with Flaws",
+        scores: { process: 70, pluralism: 70, checks: 58 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Moderate", partyCompetition: "High (Competitive)", mediaPluralism: "Moderate" },
+        headOfState: "Directly Elected President (Two-Round; 50%+1)",
+        legislature: "Unicameral — National Assembly (156 elected + 8 nominated; expanded under 2025 amendment)",
+        formula: "First-Past-the-Post in single-member constituencies.",
+        terms: "Presidential: 5 yrs (2-term limit) · Parliamentary: 5 yrs · Local: 5 yrs · Compulsory: No",
+        summary: "President Hakainde Hichilema won a second term on 13 August 2026 with about 60%, amid opposition allegations about results forms and reports of violence and intimidation.",
+        elections: {
+          presidential: { date: "2031-08-14", direct: true, certainty: "fixed", note: "Second Thursday of August, five years after 2026" },
+          parliamentary: { date: "2031-08-14", direct: true, certainty: "fixed", note: "General election" },
+          local: { date: "2031-08-14", direct: true, certainty: "fixed", note: "Mayors and councillors" }
+        }
+      },
+      {
+        id: "646", iso3: "RWA", name: "Rwanda", region: "Sub-Saharan Africa",
+        systemType: "Presidential Republic",
+        tier: "Electoral Autocracy",
+        scores: { process: 28, pluralism: 10, checks: 12 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Moderate (Tightly managed)", partyCompetition: "Very Low (RPF dominance)", mediaPluralism: "Low" },
+        headOfState: "Directly Elected President (Single-Round Plurality)",
+        legislature: "Bicameral — Chamber of Deputies (80 seats) & Senate",
+        formula: "Closed-list Proportional Representation (5% threshold) for 53 seats, plus indirect seats for women, youth and disability groups.",
+        terms: "Presidential: 5 yrs (2-term limit from 2024, reset) · Parliamentary: 5 yrs · Local: 5 yrs · Compulsory: No",
+        summary: "Paul Kagame won a fourth term in July 2024 with over 99%; the ruling RPF dominates and genuine opposition candidates are routinely barred.",
+        elections: {
+          presidential: { date: "2029-07-15", direct: true, certainty: "window", note: "Five years after July 2024" },
+          parliamentary: { date: "2029-07-15", direct: true, certainty: "window", note: "Held with the presidential election" },
+          local: null
+        }
+      },
+      {
+        id: "426", iso3: "LSO", name: "Lesotho", region: "Sub-Saharan Africa",
+        systemType: "Constitutional Monarchy",
+        tier: "Competitive with Flaws",
+        scores: { process: 80, pluralism: 82, checks: 64 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Moderate-High", partyCompetition: "High (Fragmented coalitions)", mediaPluralism: "Moderate" },
+        headOfState: "Hereditary King",
+        legislature: "Bicameral — National Assembly (120 seats) & Senate",
+        formula: "Mixed-Member Proportional: 80 constituency seats by First-Past-the-Post and 40 compensatory list seats.",
+        terms: "Parliamentary: 5 yrs · Local: 5 yrs · Compulsory: No",
+        summary: "Lesotho's elections are competitive but produce fragile coalitions; Sam Matekane's Revolution for Prosperity, founded months before, won the 2022 election.",
+        elections: {
+          presidential: null,
+          parliamentary: { date: "2027-10-07", direct: true, certainty: "window", note: "Five years after October 2022" },
+          local: { date: "2028-09-27", direct: true, certainty: "window", note: "Local government elections, five years after September 2023" }
+        }
+      },
+      {
+        id: "748", iso3: "SWZ", name: "Eswatini", region: "Sub-Saharan Africa",
+        systemType: "Absolute Monarchy",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 14, pluralism: 4, checks: 6 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Low", partyCompetition: "None (Parties barred from contesting)", mediaPluralism: "Very Low" },
+        headOfState: "Hereditary King (Ngwenyama), absolute monarch",
+        legislature: "Bicameral — House of Assembly (59 elected + appointed) & Senate",
+        formula: "Tinkhundla system: non-partisan First-Past-the-Post in 59 constituencies after primary rounds.",
+        terms: "Parliamentary: 5 yrs · Compulsory: No",
+        summary: "Africa's last absolute monarchy, Eswatini bars political parties from contesting elections; the King appoints the prime minister and part of parliament.",
+        elections: {
+          presidential: null,
+          parliamentary: { date: "2028-09-29", direct: true, certainty: "window", note: "Tinkhundla elections, five years after September 2023" },
+          local: null
+        }
+      },
+      {
+        id: "320", iso3: "GTM", name: "Guatemala", region: "Americas",
+        systemType: "Presidential Republic",
+        tier: "Competitive with Flaws",
+        scores: { process: 70, pluralism: 72, checks: 50 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Moderate (2023 judicial interference)", partyCompetition: "High (Fragmented)", mediaPluralism: "Moderate" },
+        headOfState: "Directly Elected President (Two-Round; single term)",
+        legislature: "Unicameral — Congress (160 seats)",
+        formula: "Closed-list Proportional Representation (D'Hondt) in district and national lists.",
+        terms: "Presidential: 4 yrs (no re-election) · Congress: 4 yrs · Local: 4 yrs · Compulsory: No",
+        summary: "Bernardo Arévalo took office in 2024 after prosecutors tried to overturn his election; the 2027 general elections will test judicial and electoral independence.",
+        elections: {
+          presidential: { date: "2027-06-27", direct: true, certainty: "fixed", note: "First round; runoff 22 August 2027" },
+          parliamentary: { date: "2027-06-27", direct: true, certainty: "fixed", note: "Congress elected with the first round" },
+          local: { date: "2027-06-27", direct: true, certainty: "fixed", note: "Mayors and municipal councils" }
+        }
+      },
+      {
+        id: "340", iso3: "HND", name: "Honduras", region: "Americas",
+        systemType: "Presidential Republic",
+        tier: "Competitive with Flaws",
+        scores: { process: 58, pluralism: 66, checks: 46 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Moderate-Low (Slow, disputed counts)", partyCompetition: "High (Three-party)", mediaPluralism: "Moderate" },
+        headOfState: "Directly Elected President (Single-Round Plurality)",
+        legislature: "Unicameral — National Congress (128 seats)",
+        formula: "Open-list Proportional Representation by department; president by plurality.",
+        terms: "Presidential: 4 yrs · Congress: 4 yrs · Local: 4 yrs · Compulsory: Formally yes, not enforced",
+        summary: "Honduras's November 2025 general election produced a razor-thin, disputed presidential count; elections are competitive but institutions are weak.",
+        elections: {
+          presidential: { date: "2029-11-25", direct: true, certainty: "fixed", note: "General election, last Sunday of November" },
+          parliamentary: { date: "2029-11-25", direct: true, certainty: "fixed", note: "National Congress" },
+          local: { date: "2029-11-25", direct: true, certainty: "fixed", note: "Mayors and municipal councils" }
+        }
+      },
+      {
+        id: "222", iso3: "SLV", name: "El Salvador", region: "Americas",
+        systemType: "Presidential Republic",
+        tier: "Electoral Autocracy",
+        scores: { process: 42, pluralism: 32, checks: 16 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Moderate-Low (Rules changed repeatedly)", partyCompetition: "Low (Nuevas Ideas dominance)", mediaPluralism: "Low" },
+        headOfState: "Directly Elected President (6-year term; indefinite re-election since 2025)",
+        legislature: "Unicameral — Legislative Assembly (60 seats)",
+        formula: "Open-list Proportional Representation (D'Hondt since 2024) in 14 departments.",
+        terms: "Presidential: 6 yrs (no limit) · Parliamentary: 3 yrs · Local: 3 yrs · Compulsory: No",
+        summary: "President Nayib Bukele, hugely popular for his crackdown on gangs, has concentrated power; a 2025 reform allows indefinite re-election and moved the presidential vote to February 2027.",
+        elections: {
+          presidential: { date: "2027-02-28", direct: true, certainty: "fixed", note: "Moved from 2029 by the 2025 reform; Bukele seeking a third term" },
+          parliamentary: { date: "2027-02-28", direct: true, certainty: "fixed", note: "Legislative Assembly (60 seats)" },
+          local: { date: "2027-02-28", direct: true, certainty: "fixed", note: "44 municipal councils" }
+        }
+      },
+      {
+        id: "558", iso3: "NIC", name: "Nicaragua", region: "Americas",
+        systemType: "Presidential Republic (co-presidency)",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 6, pluralism: 4, checks: 2 },
+        indicators: { suffrage: "Universal (16+)", voteIntegrity: "Very Low", partyCompetition: "None (Opposition jailed or exiled)", mediaPluralism: "Very Low" },
+        headOfState: "Co-Presidents Daniel Ortega and Rosario Murillo (since 2025)",
+        legislature: "Unicameral — National Assembly (92 seats)",
+        formula: "Closed-list Proportional Representation; presidency by plurality.",
+        terms: "Presidential: 6 yrs (since 2025) · Parliamentary: 6 yrs · Local: 4 yrs · Compulsory: No",
+        summary: "Daniel Ortega and Rosario Murillo have dismantled the opposition, jailing or exiling rivals before the 2021 vote; a 2025 reform created a co-presidency and lengthened the term, and Ortega has said there will be no more elections.",
+        elections: {
+          presidential: { date: "2027-11-07", direct: true, certainty: "window", note: "Term extended to six years by the 2025 reform" },
+          parliamentary: { date: "2027-11-07", direct: true, certainty: "window", note: "Held with the presidential election" },
+          local: { date: "2028-11-05", direct: true, certainty: "window", note: "Municipal elections (last held November 2024)" }
+        }
+      },
+      {
+        id: "591", iso3: "PAN", name: "Panama", region: "Americas",
+        systemType: "Presidential Republic",
+        tier: "Free & Highly Competitive",
+        scores: { process: 86, pluralism: 84, checks: 72 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "High", partyCompetition: "High (Multi-party)", mediaPluralism: "Moderate-High" },
+        headOfState: "Directly Elected President (Single-Round Plurality; one term)",
+        legislature: "Unicameral — National Assembly (71 seats)",
+        formula: "Mixed: single-member plurality and multi-member PR circuits.",
+        terms: "Presidential: 5 yrs (no consecutive term) · Parliamentary: 5 yrs · Local: 5 yrs · Compulsory: Formally yes, not enforced",
+        summary: "Panama's general elections are well administered; José Raúl Mulino won the 2024 presidency after former president Ricardo Martinelli was disqualified.",
+        elections: {
+          presidential: { date: "2029-05-06", direct: true, certainty: "fixed", note: "General election, first Sunday of May" },
+          parliamentary: { date: "2029-05-06", direct: true, certainty: "fixed", note: "National Assembly" },
+          local: { date: "2029-05-06", direct: true, certainty: "fixed", note: "Mayors and representatives" }
+        }
+      },
+      {
+        id: "214", iso3: "DOM", name: "Dominican Republic", region: "Americas",
+        systemType: "Presidential Republic",
+        tier: "Free & Highly Competitive",
+        scores: { process: 86, pluralism: 84, checks: 74 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "High", partyCompetition: "High (Multi-party)", mediaPluralism: "Moderate-High" },
+        headOfState: "Directly Elected President (Two-Round; 2 terms maximum, constitutionally entrenched in 2024)",
+        legislature: "Bicameral — Chamber of Deputies (190 seats) & Senate (32 seats)",
+        formula: "Open-list Proportional Representation (D'Hondt) for the Chamber; plurality per province for the Senate.",
+        terms: "Presidential: 4 yrs (2-term limit) · Congress: 4 yrs · Municipal: 4 yrs · Compulsory: No",
+        summary: "Luis Abinader won re-election in 2024 and entrenched a two-term limit in the constitution; municipal elections are held three months before the general election.",
+        elections: {
+          presidential: { date: "2028-05-21", direct: true, certainty: "fixed", note: "General election, third Sunday of May" },
+          parliamentary: { date: "2028-05-21", direct: true, certainty: "fixed", note: "Senate and Chamber of Deputies" },
+          local: { date: "2028-02-20", direct: true, certainty: "fixed", note: "Municipal elections, third Sunday of February" }
+        }
+      },
+      {
+        id: "332", iso3: "HTI", name: "Haiti", region: "Americas",
+        systemType: "Transitional Government (semi-presidential constitution)",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 6, pluralism: 10, checks: 6 },
+        indicators: { suffrage: "Universal (18+) — not exercised since 2016", voteIntegrity: "Very Low (Gang violence)", partyCompetition: "Low", mediaPluralism: "Low" },
+        headOfState: "No elected president since 2021 (transitional executive)",
+        legislature: "None — all elected mandates expired by January 2023",
+        formula: "Two-Round single-member districts (1987 constitution).",
+        terms: "Presidential: 5 yrs · Deputies: 4 yrs · Senate: 6 yrs · Compulsory: No",
+        summary: "Haiti has had no elected officials at national level since January 2023; gang control of much of Port-au-Prince has forced repeated postponements of the first election since 2016.",
+        elections: {
+          presidential: { date: "2027-07-18", direct: true, certainty: "window", note: "Rescheduled from 13 December 2026; runoff tentatively 4 October 2027" },
+          parliamentary: { date: "2027-07-18", direct: true, certainty: "window", note: "Held with the presidential first round" },
+          local: null
+        }
+      },
+      {
+        id: "388", iso3: "JAM", name: "Jamaica", region: "Americas",
+        systemType: "Parliamentary Constitutional Monarchy",
+        tier: "Free & Highly Competitive",
+        scores: { process: 90, pluralism: 88, checks: 82 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "High", partyCompetition: "High (Two-party)", mediaPluralism: "High" },
+        headOfState: "British Monarch (represented by a Governor-General)",
+        legislature: "Bicameral — House of Representatives (63 seats) & appointed Senate",
+        formula: "First-Past-the-Post in 63 single-member constituencies.",
+        terms: "Parliamentary: 5 yrs (flexible) · Local: 4 yrs · Compulsory: No",
+        summary: "Jamaica's two-party Westminster democracy is well established; Andrew Holness's JLP won a third consecutive term in September 2025.",
+        elections: {
+          presidential: null,
+          parliamentary: { date: "2030-09-03", direct: true, certainty: "window", note: "Due by late 2030, five years after September 2025" },
+          local: { date: "2028-02-26", direct: true, certainty: "window", note: "Local government elections (last held February 2024)" }
+        }
+      },
+      {
+        id: "780", iso3: "TTO", name: "Trinidad and Tobago", region: "Americas",
+        systemType: "Parliamentary Republic",
+        tier: "Free & Highly Competitive",
+        scores: { process: 90, pluralism: 88, checks: 82 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "High", partyCompetition: "High (Two-party)", mediaPluralism: "High" },
+        headOfState: "Indirectly Elected President (Electoral College of both houses)",
+        legislature: "Bicameral — House of Representatives (41 seats) & appointed Senate",
+        formula: "First-Past-the-Post in 41 single-member constituencies.",
+        terms: "Presidential: 5 yrs · Parliamentary: 5 yrs (flexible) · Local: 4 yrs · Compulsory: No",
+        summary: "Kamla Persad-Bissessar's UNC won the April 2025 snap election; power regularly alternates between the UNC and PNM.",
+        elections: {
+          presidential: { date: "2028-03-20", direct: false, certainty: "window", note: "Electoral College elects the president; term from March 2023" },
+          parliamentary: { date: "2030-04-28", direct: true, certainty: "window", note: "Due by mid-2030, five years after April 2025" },
+          local: { date: "2027-08-14", direct: true, certainty: "window", note: "Local government elections (last held August 2023)" }
+        }
+      },
+      {
+        id: "044", iso3: "BHS", name: "Bahamas", region: "Americas",
+        systemType: "Parliamentary Constitutional Monarchy",
+        tier: "Free & Highly Competitive",
+        scores: { process: 92, pluralism: 88, checks: 84 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "High", partyCompetition: "High (Two-party)", mediaPluralism: "High" },
+        headOfState: "British Monarch (represented by a Governor-General)",
+        legislature: "Bicameral — House of Assembly (41 seats) & appointed Senate",
+        formula: "First-Past-the-Post in single-member constituencies.",
+        terms: "Parliamentary: 5 yrs (flexible) · Compulsory: No",
+        summary: "The Bahamas held an early general election on 12 May 2026; power has alternated between the PLP and FNM at most elections since 1992.",
+        elections: {
+          presidential: null,
+          parliamentary: { date: "2031-05-13", direct: true, certainty: "window", note: "Due by mid-2031, five years after May 2026" },
+          local: null
+        }
+      },
+      {
+        id: "084", iso3: "BLZ", name: "Belize", region: "Americas",
+        systemType: "Parliamentary Constitutional Monarchy",
+        tier: "Free & Highly Competitive",
+        scores: { process: 86, pluralism: 84, checks: 78 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "High", partyCompetition: "High (Two-party)", mediaPluralism: "Moderate-High" },
+        headOfState: "British Monarch (represented by a Governor-General)",
+        legislature: "Bicameral — House of Representatives (31 seats) & appointed Senate",
+        formula: "First-Past-the-Post in 31 single-member constituencies.",
+        terms: "Parliamentary: 5 yrs · Municipal: 3 yrs · Compulsory: No",
+        summary: "Belize's Westminster-style democracy alternates between the PUP and UDP; the PUP under Johnny Briceño won a second landslide in March 2025.",
+        elections: {
+          presidential: null,
+          parliamentary: { date: "2030-03-12", direct: true, certainty: "window", note: "Due by 2030, five years after March 2025" },
+          local: { date: "2027-03-03", direct: true, certainty: "window", note: "Municipal elections, three years after March 2024" }
+        }
+      },
+      {
+        id: "328", iso3: "GUY", name: "Guyana", region: "Americas",
+        systemType: "Presidential Republic (fused)",
+        tier: "Competitive with Flaws",
+        scores: { process: 72, pluralism: 72, checks: 58 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Moderate (2020 count disputed)", partyCompetition: "High (Ethnically aligned two-party)", mediaPluralism: "Moderate" },
+        headOfState: "President chosen as the top candidate of the list winning most votes",
+        legislature: "Unicameral — National Assembly (65 seats)",
+        formula: "Closed-list Proportional Representation (Hare quota) with national and regional lists.",
+        terms: "Presidential: 5 yrs (2-term limit) · Parliamentary: 5 yrs · Local: 5 yrs · Compulsory: No",
+        summary: "Oil wealth has transformed Guyana's economy; President Irfaan Ali's PPP/C won re-election in September 2025, with politics still largely split along ethnic lines.",
+        elections: {
+          presidential: { date: "2030-09-01", direct: true, certainty: "window", note: "Held with the National Assembly election" },
+          parliamentary: { date: "2030-09-01", direct: true, certainty: "window", note: "Five years after September 2025" },
+          local: { date: "2028-06-26", direct: true, certainty: "window", note: "Local government elections (last held June 2023)" }
+        }
+      },
+      {
+        id: "740", iso3: "SUR", name: "Suriname", region: "Americas",
+        systemType: "Parliamentary Republic (indirectly elected president)",
+        tier: "Free & Highly Competitive",
+        scores: { process: 84, pluralism: 84, checks: 74 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "High", partyCompetition: "High (Multi-party)", mediaPluralism: "Moderate-High" },
+        headOfState: "Indirectly Elected President (National Assembly, 2/3 majority)",
+        legislature: "Unicameral — National Assembly (51 seats)",
+        formula: "Open-list Proportional Representation (D'Hondt) in a single national constituency since 2025.",
+        terms: "Presidential: 5 yrs (2-term limit) · Parliamentary: 5 yrs · Local: 5 yrs · Compulsory: No",
+        summary: "Jennifer Geerlings-Simons of the NDP became Suriname's first female president in July 2025 after her party narrowly won the May election.",
+        elections: {
+          presidential: { date: "2030-06-30", direct: false, certainty: "window", note: "National Assembly elects the president after the 2030 election" },
+          parliamentary: { date: "2030-05-26", direct: true, certainty: "window", note: "Five years after May 2025" },
+          local: { date: "2030-05-26", direct: true, certainty: "window", note: "District and local councils elected on the same day" }
+        }
+      },
+      {
+        id: "116", iso3: "KHM", name: "Cambodia", region: "Asia-Pacific",
+        systemType: "Constitutional Monarchy (dominant-party)",
+        tier: "Electoral Autocracy",
+        scores: { process: 22, pluralism: 10, checks: 8 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Low", partyCompetition: "Very Low (Main opposition barred)", mediaPluralism: "Very Low" },
+        headOfState: "Hereditary King (elected by the Throne Council)",
+        legislature: "Bicameral — National Assembly (125 seats) & Senate",
+        formula: "Closed-list Proportional Representation (D'Hondt) in 25 provincial constituencies.",
+        terms: "Parliamentary: 5 yrs · Commune: 5 yrs · Compulsory: No",
+        summary: "Hun Manet succeeded his father Hun Sen as prime minister in 2023 after an election in which the main opposition Candlelight Party was barred; the CPP dominates every level of government.",
+        elections: {
+          presidential: null,
+          parliamentary: { date: "2028-07-23", direct: true, certainty: "window", note: "National Assembly, five years after July 2023" },
+          local: { date: "2027-06-06", direct: true, certainty: "fixed", note: "Commune/sangkat council elections (6th mandate)" }
+        }
+      },
+      {
+        id: "418", iso3: "LAO", name: "Laos", region: "Asia-Pacific",
+        systemType: "One-Party Socialist Republic",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 6, pluralism: 2, checks: 4 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Low", partyCompetition: "None (Single party)", mediaPluralism: "Very Low" },
+        headOfState: "President elected by the National Assembly",
+        legislature: "Unicameral — National Assembly (175+ seats)",
+        formula: "Multi-member constituencies with candidates vetted by the Lao Front for National Development.",
+        terms: "Presidential: 5 yrs · Parliamentary: 5 yrs · Local: 5 yrs · Compulsory: No",
+        summary: "The Lao People's Revolutionary Party has ruled since 1975; almost all candidates in the February 2026 National Assembly election were party members.",
+        elections: {
+          presidential: { date: "2031-03-23", direct: false, certainty: "window", note: "National Assembly elects the president after the 2031 election" },
+          parliamentary: { date: "2031-02-23", direct: true, certainty: "window", note: "Five years after February 2026" },
+          local: { date: "2031-02-23", direct: true, certainty: "window", note: "Provincial People's Assemblies elected with the National Assembly" }
+        }
+      },
+      {
+        id: "104", iso3: "MMR", name: "Myanmar", region: "Asia-Pacific",
+        systemType: "Military-dominated Presidential Republic",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 8, pluralism: 6, checks: 4 },
+        indicators: { suffrage: "Universal (18+) — partial (conflict areas excluded)", voteIntegrity: "Very Low", partyCompetition: "Very Low (NLD dissolved)", mediaPluralism: "Very Low" },
+        headOfState: "President elected by parliament (Min Aung Hlaing since April 2026)",
+        legislature: "Bicameral — Pyithu Hluttaw & Amyotha Hluttaw (25% of seats reserved for the military)",
+        formula: "Mixed: First-Past-the-Post and PR seats in the 2025–26 junta-run election; 25% military appointees.",
+        terms: "Presidential: 5 yrs · Parliamentary: 5 yrs · Compulsory: No",
+        summary: "After the 2021 coup, the junta held phased elections in December 2025–January 2026 that excluded the NLD and much of the country; parliament then elected coup leader Min Aung Hlaing as president.",
+        elections: {
+          presidential: { date: "2031-03-30", direct: false, certainty: "window", note: "Parliament elects the president after the next general election" },
+          parliamentary: { date: "2030-12-28", direct: true, certainty: "window", note: "Five years after the 2025–26 election" },
+          local: null
+        }
+      },
+      {
+        id: "626", iso3: "TLS", name: "Timor-Leste", region: "Asia-Pacific",
+        systemType: "Semi-Presidential Republic",
+        tier: "Free & Highly Competitive",
+        scores: { process: 86, pluralism: 84, checks: 74 },
+        indicators: { suffrage: "Universal (17+)", voteIntegrity: "High", partyCompetition: "High (Multi-party)", mediaPluralism: "Moderate-High" },
+        headOfState: "Directly Elected President (Two-Round Absolute Majority)",
+        legislature: "Unicameral — National Parliament (65 seats)",
+        formula: "Closed-list Proportional Representation (D'Hondt; 4% threshold) in a single national constituency.",
+        terms: "Presidential: 5 yrs (2-term limit) · Parliamentary: 5 yrs · Local: 5 yrs · Compulsory: No",
+        summary: "Southeast Asia's most open democracy and ASEAN's newest member, Timor-Leste holds well-run elections; the next president takes office on 20 May 2027.",
+        elections: {
+          presidential: { date: "2027-03-20", direct: true, certainty: "window", note: "Expected March 2027; inauguration 20 May 2027" },
+          parliamentary: { date: "2028-05-21", direct: true, certainty: "window", note: "Five years after May 2023" },
+          local: { date: "2029-10-28", direct: true, certainty: "window", note: "Suco (village) elections" }
+        }
+      },
+      {
+        id: "598", iso3: "PNG", name: "Papua New Guinea", region: "Asia-Pacific",
+        systemType: "Parliamentary Constitutional Monarchy",
+        tier: "Competitive with Flaws",
+        scores: { process: 52, pluralism: 72, checks: 56 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Low-Moderate (Roll and violence problems)", partyCompetition: "High (Highly fragmented)", mediaPluralism: "Moderate" },
+        headOfState: "British Monarch (represented by a Governor-General)",
+        legislature: "Unicameral — National Parliament (118 seats)",
+        formula: "Limited Preferential Voting (three preferences) in 118 single-member electorates.",
+        terms: "Parliamentary: 5 yrs · Local-level: 5 yrs · Compulsory: No",
+        summary: "PNG's elections are highly competitive but marred by roll problems and violence; writs for the 2027 election are due by May 2027.",
+        elections: {
+          presidential: null,
+          parliamentary: { date: "2027-06-26", direct: true, certainty: "window", note: "Writs due by May 2027; polling expected June–July" },
+          local: { date: "2027-06-26", direct: true, certainty: "window", note: "Local-level government elections held alongside" }
+        }
+      },
+      {
+        id: "242", iso3: "FJI", name: "Fiji", region: "Asia-Pacific",
+        systemType: "Parliamentary Republic",
+        tier: "Competitive with Flaws",
+        scores: { process: 82, pluralism: 82, checks: 70 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Moderate-High", partyCompetition: "High (Coalition politics)", mediaPluralism: "Moderate" },
+        headOfState: "Indirectly Elected President (Parliament)",
+        legislature: "Unicameral — Parliament (55 seats)",
+        formula: "Open-list Proportional Representation (D'Hondt; 5% threshold) in a single national constituency.",
+        terms: "Presidential: 3 yrs · Parliamentary: 4 yrs · Local: 4 yrs · Compulsory: No",
+        summary: "Fiji returned to coalition government under Sitiveni Rabuka in 2022, ending FijiFirst's rule; the next general election must be held by 6 February 2027.",
+        elections: {
+          presidential: { date: "2027-11-12", direct: false, certainty: "window", note: "Parliament elects the president for a three-year term" },
+          parliamentary: { date: "2027-02-06", direct: true, certainty: "window", note: "Constitutional deadline; polling date not yet confirmed" },
+          local: { date: "2030-11-30", direct: true, certainty: "window", note: "Municipal councils (restored 2026)" }
+        }
+      },
+      {
+        id: "090", iso3: "SLB", name: "Solomon Islands", region: "Asia-Pacific",
+        systemType: "Parliamentary Constitutional Monarchy",
+        tier: "Competitive with Flaws",
+        scores: { process: 76, pluralism: 76, checks: 60 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "Moderate-High", partyCompetition: "High (Fluid coalitions)", mediaPluralism: "Moderate" },
+        headOfState: "British Monarch (represented by a Governor-General)",
+        legislature: "Unicameral — National Parliament (50 seats)",
+        formula: "First-Past-the-Post in 50 single-member constituencies.",
+        terms: "Parliamentary: 4 yrs · Provincial: 4 yrs · Compulsory: No",
+        summary: "The Solomon Islands' April 2024 election produced Jeremiah Manele's coalition; governments form through shifting post-election alliances.",
+        elections: {
+          presidential: null,
+          parliamentary: { date: "2028-04-17", direct: true, certainty: "window", note: "Four years after April 2024" },
+          local: { date: "2028-04-17", direct: true, certainty: "window", note: "Provincial assemblies (held with national elections in 2024)" }
+        }
+      },
+      {
+        id: "548", iso3: "VUT", name: "Vanuatu", region: "Asia-Pacific",
+        systemType: "Parliamentary Republic",
+        tier: "Free & Highly Competitive",
+        scores: { process: 86, pluralism: 86, checks: 76 },
+        indicators: { suffrage: "Universal (18+)", voteIntegrity: "High", partyCompetition: "High (Highly fragmented)", mediaPluralism: "Moderate-High" },
+        headOfState: "Indirectly Elected President (Electoral College)",
+        legislature: "Unicameral — Parliament (52 seats)",
+        formula: "Single Non-Transferable Vote in multi-member constituencies.",
+        terms: "Presidential: 5 yrs · Parliamentary: 4 yrs · Provincial: 4 yrs · Compulsory: No",
+        summary: "Vanuatu's competitive but unstable politics led to a snap election in January 2025 and constitutional changes to limit party-switching.",
+        elections: {
+          presidential: { date: "2027-07-23", direct: false, certainty: "window", note: "Electoral College elects the president; term from July 2022" },
+          parliamentary: { date: "2029-01-16", direct: true, certainty: "window", note: "Four years after January 2025" },
+          local: null
+        }
+      },
+      {
+        id: "096", iso3: "BRN", name: "Brunei", region: "Asia-Pacific",
+        systemType: "Absolute Monarchy (Sultanate)",
+        tier: "Closed / Non-Competitive",
+        scores: { process: 2, pluralism: 1, checks: 4 },
+        indicators: { suffrage: "None", voteIntegrity: "No elections since 1962", partyCompetition: "None", mediaPluralism: "Low" },
+        headOfState: "Hereditary Sultan (also Prime Minister)",
+        legislature: "Legislative Council (appointed)",
+        formula: "No electoral system in operation.",
+        terms: "No elected offices",
+        summary: "Brunei has held no general election since 1962; Sultan Hassanal Bolkiah rules by decree under a state of emergency that has been renewed ever since.",
+        elections: {
+          presidential: null,
+          parliamentary: null,
+          local: null
         }
       }
     ];
