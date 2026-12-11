@@ -304,7 +304,7 @@
       <span class="brand-word">Struve<span>Research</span></span>
     </a>
     <div class="top-right">
-      <span class="num" id="asof">As of 8 Dec 2026</span>
+      <span class="num" id="asof" title="Election dates last checked 8 December 2026">Dates checked 8 Dec 2026</span>
       <button type="button" id="theme-toggle" class="icon-btn" onclick="cycleTheme()"></button>
     </div>
   </div>
@@ -369,7 +369,7 @@
       <div class="card-head">
         <div>
           <h2 id="map-layer-title">Time to the next election</h2>
-          <p id="map-layer-sub">Any election type · counted from 8 December 2026</p>
+          <p id="map-layer-sub">Any election type · counted from today</p>
         </div>
         <div class="zoom">
           <button type="button" class="switch" id="btn-certainty-toggle" aria-pressed="false" onclick="toggleCertaintyOverlay()" title="Outline countries whose next date is a constitutional deadline rather than a fixed day" style="border:0;min-width:0;padding:0 10px 0 0">
@@ -424,7 +424,7 @@
   <div class="wrap foot-grid">
     <div>
       <h3>Dates</h3>
-      <p>Countdowns are counted from <strong>8 December 2026</strong>. Where a parliament can be dissolved early, or the constitution sets a deadline rather than a day (marked <span class="win" style="margin:0">Window</span>), we show the latest legal date or the election commission&rsquo;s target date.</p>
+      <p>Countdowns are counted from today&rsquo;s date; the dates themselves were last checked on <strong>8 December 2026</strong>. If a listed date has passed before the data is updated, it is marked <em>Date passed</em>. Where a parliament can be dissolved early, or the constitution sets a deadline rather than a day (marked <span class="win" style="margin:0">Window</span>), we show the latest legal date or the election commission&rsquo;s target date.</p>
     </div>
     <div>
       <h3>Ratings</h3>
@@ -444,8 +444,9 @@
 <div id="tip" role="tooltip"></div>
 
 <script>
-    // Reference date: 8 December 2026 (all countdowns are measured from here)
-    const REF_DATE = new Date('2026-12-08T00:00:00Z');
+    // Countdowns run from the viewer's local calendar date; DATA_CHECKED is when the dates were last verified
+    const DATA_CHECKED = '2026-12-08';
+    const REF_DATE = (() => { const n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())); })();
 
     const COUNTRIES_DATA = [
       {
@@ -3434,13 +3435,14 @@
     const TIER_VAR = { 'Free & Highly Competitive': '--t1', 'Competitive with Flaws': '--t2', 'Electoral Autocracy': '--t3', 'Closed / Non-Competitive': '--t4' };
     const TIER_SHORT = { 'Free & Highly Competitive': 'Free & competitive', 'Competitive with Flaws': 'Competitive with flaws', 'Electoral Autocracy': 'Electoral autocracy', 'Closed / Non-Competitive': 'Closed / non-competitive' };
     const TIER_NOTE = { 'Free & Highly Competitive': 'Open multi-party contest', 'Competitive with Flaws': 'Real contest, uneven field', 'Electoral Autocracy': 'Opposition restricted', 'Closed / Non-Competitive': 'No meaningful multi-party vote' };
-    const HORIZONS = [
-      { k: 'h1', label: 'Within 6 months', sub: 'to early Jun 2027' },
-      { k: 'h2', label: '6–18 months', sub: 'Jun 2027 – Jun 2028' },
-      { k: 'h3', label: '18–36 months', sub: 'Jun 2028 – Dec 2029' },
-      { k: 'h4', label: 'Over 3 years', sub: '2030 and later' }
-    ];
     const DAY = 86400000;
+    const monthsOn = m => new Date(REF_DATE.getTime() + m * 30.4375 * DAY).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+    const HORIZONS = [
+      { k: 'h1', label: 'Within 6 months', sub: `to ${monthsOn(6)}` },
+      { k: 'h2', label: '6–18 months', sub: `${monthsOn(6)} – ${monthsOn(18)}` },
+      { k: 'h3', label: '18–36 months', sub: `${monthsOn(18)} – ${monthsOn(36)}` },
+      { k: 'h4', label: 'Over 3 years', sub: `${monthsOn(36)} and later` }
+    ];
 
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
     const tierVar = tier => TIER_VAR[tier] ? `var(${TIER_VAR[tier]})` : 'var(--h0)';
@@ -3536,16 +3538,16 @@
 
     function getNextElectionForCountry(country, typeFilter = 'all') {
       const types = typeFilter === 'all' ? TYPES : [typeFilter];
-      let best = null;
+      let best = null, passed = null;
       for (const t of types) {
         const entry = country.elections[t];
         if (!entry || !entry.date) continue;
-        const diffDays = daysUntil(entry.date);
-        if (diffDays >= -15 && (!best || diffDays < best.days)) {
-          best = { type: t, date: entry.date, direct: entry.direct, certainty: entry.certainty || 'fixed', note: entry.note, days: Math.max(0, diffDays), months: Math.max(0, diffDays / 30.4375) };
-        }
+        const d = daysUntil(entry.date);
+        const item = { type: t, date: entry.date, direct: entry.direct, certainty: entry.certainty || 'fixed', note: entry.note, days: d, months: d / 30.4375 };
+        if (d >= 0) { if (!best || d < best.days) best = item; }
+        else if (!passed || d > passed.days) passed = Object.assign(item, { passed: true });
       }
-      return best;
+      return best || passed;
     }
 
     function formatDate(iso, weekday = false) {
@@ -3556,6 +3558,7 @@
     }
     function formatHorizon(days) {
       if (days == null) return '—';
+      if (days < 0) return 'Date passed';
       if (days === 0) return 'Today';
       if (days < 60) return `${days} day${days === 1 ? '' : 's'}`;
       const m = days / 30.4375;
@@ -3563,7 +3566,7 @@
       return `${(days / 365.25).toFixed(1)} years`;
     }
     function horizonKey(next) {
-      if (!next) return 'h0';
+      if (!next || next.passed) return 'h0';
       if (next.months <= 6) return 'h1';
       if (next.months <= 18) return 'h2';
       if (next.months <= 36) return 'h3';
@@ -3606,11 +3609,11 @@
       all.sort((a, b) => a.days - b.days);
       const first = all[0];
       const soonCountries = new Set(all.filter(x => x.days / 30.4375 <= 6).map(x => x.c.id)).size;
-      const in2027 = all.filter(x => x.e.date.startsWith('2027')).length;
+      const inYear = all.filter(x => x.days <= 365).length;
       document.getElementById('kpis').innerHTML = `
         <div class="kpi"><b class="num">${first.days}<small>days</small></b><span>to the next vote: <strong>${esc(first.c.name)}</strong>, ${typeLabel(first.t).toLowerCase()}, ${formatDate(first.e.date)}</span></div>
         <div class="kpi"><b class="num">${soonCountries}</b><span>countries vote in the next six months</span></div>
-        <div class="kpi"><b class="num">${in2027}</b><span>elections scheduled for 2027 across ${COUNTRIES_DATA.length} countries</span></div>`;
+        <div class="kpi"><b class="num">${inYear}</b><span>elections in the next 12 months across ${COUNTRIES_DATA.length} countries</span></div>`;
     }
 
     // ------------------------------------------------------------------
@@ -3624,10 +3627,10 @@
         const counts = { h0: 0, h1: 0, h2: 0, h3: 0, h4: 0 };
         pool.forEach(c => counts[horizonKey(getNextElectionForCountry(c, state.electionType))]++);
         document.getElementById('map-layer-title').textContent = 'Time to the next election';
-        document.getElementById('map-layer-sub').textContent = `${typeText} · counted from 8 December 2026`;
+        document.getElementById('map-layer-sub').textContent = `${typeText} · counted from today, ${formatDate(REF_DATE.toISOString().slice(0, 10))}`;
         legend.innerHTML = HORIZONS.map(h => `
           <div class="lg" data-k="${h.k}"><span class="sw" style="background:var(--${h.k})"></span><span><b id="stat-${h.k}">${counts[h.k]}</b> · ${h.label}<small>${h.sub}</small></span></div>`).join('') +
-          `<div class="lg"><span class="sw" style="background:var(--h0)"></span><span>${counts.h0 ? `<b>${counts.h0}</b> · ` : ''}None scheduled<small>or not covered</small></span></div>` +
+          `<div class="lg"><span class="sw" style="background:var(--h0)"></span><span>${counts.h0 ? `<b>${counts.h0}</b> · ` : ''}None scheduled<small>not covered, or date passed</small></span></div>` +
           (state.showCertainty ? `<div class="lg dash"><span class="sw"></span><span>Flexible date<small>deadline or window</small></span></div>` : '');
       } else {
         const counts = {};
@@ -3669,9 +3672,9 @@
           return `<li class="cyc na"><span class="bar"></span><span class="lbl">${TYPE_LONG[key]}</span><span class="in">N/A</span>
             <span class="note">Not directly elected or not applicable under the constitution (${esc(c.headOfState)}).</span></li>`;
         }
-        const days = Math.max(0, daysUntil(obj.date));
+        const days = daysUntil(obj.date);
         const on = state.electionType === key || (state.electionType === 'all' && nextAll && nextAll.type === key);
-        const hk = horizonKey({ months: days / 30.4375 });
+        const hk = horizonKey({ months: days / 30.4375, passed: days < 0 });
         return `<li class="cyc ${on ? 'on' : ''}">
             <span class="bar" style="background:var(--${hk})"></span>
             <span class="lbl">${TYPE_LONG[key]} <em>${obj.direct ? 'Direct' : 'Indirect'}</em></span>
@@ -3735,8 +3738,11 @@
     // ------------------------------------------------------------------
     // Timeline: every election as a dot, one lane per type
     // ------------------------------------------------------------------
-    const TL_END = new Date('2033-01-01T00:00:00Z');
+    const TL_END = new Date(Date.UTC(REF_DATE.getUTCFullYear() + 7, 0, 1));
     function renderTimeline() {
+      const y0 = REF_DATE.getUTCFullYear();
+      const ys = REF_DATE.getUTCMonth() >= 9 ? y0 + 1 : y0;
+      document.getElementById('tl-title').textContent = `Every scheduled vote, ${ys}–${y0 + 6}`;
       const host = document.getElementById('tl-scroll');
       const W = Math.max(host.clientWidth, 820);
       const m = { l: 128, r: 24, t: 34, b: 12 };
@@ -3860,11 +3866,13 @@
           if (!a.next && !b.next) return a.c.name.localeCompare(b.c.name);
           if (!a.next) return 1;
           if (!b.next) return -1;
-          return dir * (a.next.days - b.next.days) || a.c.name.localeCompare(b.c.name);
+          const sd = n => n.passed ? 1e8 - n.days : n.days;
+          return dir * (sd(a.next) - sd(b.next)) || a.c.name.localeCompare(b.c.name);
         }
         const va = val(a), vb = val(b);
         const r = typeof va === 'number' ? va - vb : String(va).localeCompare(String(vb));
-        return dir * r || ((a.next ? a.next.days : 1e9) - (b.next ? b.next.days : 1e9));
+        const sd = n => !n ? 1e9 : n.passed ? 1e8 - n.days : n.days;
+        return dir * r || (sd(a.next) - sd(b.next));
       });
       document.getElementById('tbl-count').textContent = `${rows.length} of ${COUNTRIES_DATA.length} countries`;
       if (!rows.length) {
@@ -3891,7 +3899,7 @@
       if (!c) return '';
       return `<div class="t-name">${esc(c.name)}<small>${esc(c.iso3)} · ${esc(c.region)}</small></div>
         <div class="t-row"><span>${next ? typeLabel(next.type) : 'Next vote'}</span><b>${next ? formatDate(next.date) : 'None scheduled'}</b></div>
-        ${next ? `<div class="t-row"><span>In</span><b>${formatHorizon(Math.max(0, next.days))}${next.certainty === 'window' ? ' · window' : ''}</b></div>` : ''}
+        ${next ? `<div class="t-row"><span>In</span><b>${formatHorizon(next.days)}${next.certainty === 'window' ? ' · window' : ''}</b></div>` : ''}
         <hr><div class="t-row"><span>Rating</span><b>${TIER_SHORT[c.tier] || esc(c.tier)}</b></div>`;
     }
     function showTip(ev, html) { tip.innerHTML = html; tip.classList.add('on'); moveTip(ev); }
