@@ -459,7 +459,7 @@
     </div>
     <div>
       <h3>Coverage</h3>
-      <p>The observatory covers <span id="foot-count">169</span> countries. Areas shown in grey are territories without their own national elections (such as Greenland or Western Sahara) or are not yet covered; for those, see <a href="https://www.electionguide.org/" target="_blank" rel="noopener">IFES ElectionGuide</a>. Past turnout: <a href="https://www.idea.int/data-tools/data/voter-turnout-database" target="_blank" rel="noopener">International IDEA Voter Turnout Database</a> (% of registered voters). Effective number of parties: Laakso–Taagepera index on seat shares in the latest lower-house election, computed from Wikipedia results. Borders: Natural Earth 1:110m.</p>
+      <p>The observatory covers <span id="foot-count">169</span> countries. Areas shown in grey are territories without their own national elections (such as Greenland or Western Sahara) or are not yet covered; for those, see <a href="https://www.electionguide.org/" target="_blank" rel="noopener">IFES ElectionGuide</a>. Where local or state elections take place in only some regions at a time (US off-year races, German Landtag votes), they are listed in the country profile and the Local view but do not set the country&rsquo;s next election or the headline counts. Past turnout: <a href="https://www.idea.int/data-tools/data/voter-turnout-database" target="_blank" rel="noopener">International IDEA Voter Turnout Database</a> (% of registered voters). Effective number of parties: Laakso–Taagepera index on seat shares in the latest lower-house election, computed from Wikipedia results. Borders: Natural Earth 1:110m.</p>
     </div>
   </div>
   <div class="wrap foot-line">
@@ -585,7 +585,7 @@
         elections: {
           presidential: { date: "2028-11-07", direct: false, certainty: "fixed", note: "Quadrennial Presidential & Electoral College vote" },
           parliamentary: { date: "2028-11-07", direct: true, certainty: "fixed", note: "All 435 House seats and one-third of Senate seats" },
-          local: { date: "2027-11-02", direct: true, certainty: "fixed", note: "Off-year gubernatorial, state legislative & municipal races" }
+          local: { date: "2027-11-02", direct: true, certainty: "fixed", scope: "partial", note: "Off-year vote in some states only: governors of Kentucky, Mississippi & Louisiana, New Jersey & Virginia legislatures, plus municipal races" }
         }
       },
       {
@@ -602,7 +602,7 @@
         elections: {
           presidential: { date: "2027-01-30", direct: false, certainty: "fixed", note: "18th Federal Convention (Bundesversammlung); Steinmeier is term-limited" },
           parliamentary: { date: "2029-09-23", direct: true, certainty: "window", note: "Regular quadrennial Bundestag federal election" },
-          local: { date: "2027-05-09", direct: true, certainty: "fixed", note: "Bremen & regional Landtag / municipal cycles" }
+          local: { date: "2027-04-18", direct: true, certainty: "fixed", scope: "partial", note: "Saarland & Schleswig-Holstein state elections; North Rhine-Westphalia 25 Apr, Bremen 30 May, Lower Saxony 26 Sep 2027" }
         }
       },
       {
@@ -619,7 +619,7 @@
         elections: {
           presidential: null,
           parliamentary: { date: "2029-08-15", direct: true, certainty: "window", note: "Latest statutory date for next UK General Election" },
-          local: { date: "2027-05-06", direct: true, certainty: "fixed", note: "English local councils, Scottish Parliament & Senedd cycle" }
+          local: { date: "2027-05-06", direct: true, certainty: "fixed", note: "Councils across Scotland, Wales, Northern Ireland and much of England (Holyrood & Senedd next in 2031)" }
         }
       },
       {
@@ -755,7 +755,7 @@
         elections: {
           presidential: { date: "2029-01-24", direct: false, certainty: "fixed", note: "Joint parliamentary presidential ballot" },
           parliamentary: { date: "2027-09-26", direct: true, certainty: "window", note: "Regular five-year parliamentary election deadline" },
-          local: { date: "2027-05-16", direct: true, certainty: "fixed", note: "Municipal and regional administrative round" }
+          local: { date: "2027-05-16", direct: true, certainty: "window", scope: "partial", note: "Annual spring round of municipal elections in a share of comuni; regions vote on their own cycles" }
         }
       },
       {
@@ -806,7 +806,7 @@
         elections: {
           presidential: { date: "2027-12-08", direct: false, certainty: "fixed", note: "Annual Federal Assembly rotation of Federal President" },
           parliamentary: { date: "2027-10-24", direct: true, certainty: "fixed", note: "Quadrennial Federal Assembly election" },
-          local: { date: "2027-03-07", direct: true, certainty: "fixed", note: "Quarterly federal & cantonal referendum / cantonal votes" }
+          local: { date: "2027-03-07", direct: true, certainty: "window", scope: "partial", note: "Cantonal parliaments & governments, staggered by canton (Zurich, Basel-Landschaft, Lucerne, Ticino in spring 2027)" }
         }
       },
       {
@@ -925,7 +925,7 @@
         elections: {
           presidential: { date: "2030-03-17", direct: true, certainty: "fixed", note: "Scheduled sexennial presidential ballot" },
           parliamentary: { date: "2031-09-21", direct: true, certainty: "fixed", note: "Next State Duma cycle (following Sept 2026 vote)" },
-          local: { date: "2027-09-12", direct: true, certainty: "fixed", note: "Single Voting Day regional gubernatorial & legislature ballots" }
+          local: { date: "2027-09-12", direct: true, certainty: "fixed", scope: "partial", note: "Single Voting Day regional gubernatorial & legislature ballots" }
         }
       },
       {
@@ -976,7 +976,7 @@
         elections: {
           presidential: null,
           parliamentary: { date: "2029-10-15", direct: true, certainty: "window", note: "Regular four-year federal House of Commons cycle" },
-          local: { date: "2027-10-25", direct: true, certainty: "fixed", note: "Provincial & municipal elections (Ontario/Alberta cycles)" }
+          local: { date: "2027-10-04", direct: true, certainty: "window", scope: "partial", note: "Provincial elections: Prince Edward Island (by 4 Oct), Manitoba (by 5 Oct), Alberta (by 18 Oct 2027)" }
         }
       },
       {
@@ -993,7 +993,7 @@
         elections: {
           presidential: { date: "2030-06-02", direct: true, certainty: "fixed", note: "Sexenio presidential & Senate general election" },
           parliamentary: { date: "2027-06-06", direct: true, certainty: "fixed", note: "Mid-term Chamber of Deputies & judicial/gubernatorial votes" },
-          local: { date: "2027-06-06", direct: true, certainty: "fixed", note: "17 governorships and state congresses" }
+          local: { date: "2027-06-06", direct: true, certainty: "fixed", scope: "partial", note: "17 governorships and state congresses, alongside the federal midterm" }
         }
       },
       {
@@ -1112,7 +1112,7 @@
         elections: {
           presidential: { date: "2027-07-18", direct: false, certainty: "fixed", note: "Electoral College vote for President of India" },
           parliamentary: { date: "2029-04-15", direct: true, certainty: "window", note: "19th Lok Sabha general election" },
-          local: { date: "2027-02-14", direct: true, certainty: "fixed", note: "Major State Legislative Assembly elections (UP, Punjab, Gujarat)" }
+          local: { date: "2027-02-14", direct: true, certainty: "window", scope: "partial", note: "State assemblies: Uttar Pradesh, Punjab, Uttarakhand, Goa & Manipur (Feb–Mar 2027); Gujarat & Himachal Pradesh late 2027" }
         }
       },
       {
@@ -1197,7 +1197,7 @@
         elections: {
           presidential: null,
           parliamentary: { date: "2028-05-20", direct: true, certainty: "window", note: "Triennial Federal House & Half-Senate election" },
-          local: { date: "2027-03-27", direct: true, certainty: "fixed", note: "New South Wales state & municipal cycle" }
+          local: { date: "2027-03-27", direct: true, certainty: "fixed", scope: "partial", note: "New South Wales state election" }
         }
       },
       {
@@ -1265,7 +1265,7 @@
         elections: {
           presidential: null,
           parliamentary: { date: "2027-12-18", direct: true, certainty: "window", note: "Latest statutory window for 16th General Election (GE16)" },
-          local: { date: "2027-08-14", direct: true, certainty: "window", note: "Sarawak & Melaka State Legislative Assembly cycles" }
+          local: { date: "2028-08-12", direct: true, certainty: "window", scope: "partial", note: "Six state assemblies elected in Aug 2023 (Selangor, Penang, Negeri Sembilan, Kedah, Kelantan, Terengganu); Sarawak, Melaka & Johor voted in 2026" }
         }
       },
       {
@@ -1316,7 +1316,7 @@
         elections: {
           presidential: { date: "2029-03-09", direct: false, certainty: "fixed", note: "Electoral College presidential ballot" },
           parliamentary: { date: "2029-02-08", direct: true, certainty: "fixed", note: "National & Provincial Assemblies general election" },
-          local: { date: "2027-06-20", direct: true, certainty: "window", note: "Local government / municipal council cycles" }
+          local: { date: "2027-06-20", direct: true, certainty: "window", scope: "partial", note: "Local government elections, held province by province" }
         }
       },
       {
@@ -1571,7 +1571,7 @@
         elections: {
           presidential: { date: "2028-10-08", direct: true, certainty: "fixed", note: "Sexennial presidential election" },
           parliamentary: { date: "2029-09-30", direct: true, certainty: "fixed", note: "National Council (Nationalrat) general election" },
-          local: { date: "2027-09-26", direct: true, certainty: "fixed", note: "Upper Austria & regional Landtag elections" }
+          local: { date: "2027-09-26", direct: true, certainty: "window", scope: "partial", note: "Upper Austria & Tyrol state elections, autumn 2027" }
         }
       },
       {
@@ -3609,12 +3609,15 @@
 
     function getNextElectionForCountry(country, typeFilter = 'all') {
       const types = typeFilter === 'all' ? TYPES : [typeFilter];
+      // In the 'all' view, votes held only in some regions (scope: 'partial') never lead
+      const wide = types.filter(t => country.elections[t] && country.elections[t].scope !== 'partial');
+      const pool = typeFilter === 'all' && wide.length ? wide : types;
       let best = null, passed = null;
-      for (const t of types) {
+      for (const t of pool) {
         const entry = country.elections[t];
         if (!entry || !entry.date) continue;
         const d = daysUntil(entry.date);
-        const item = { type: t, date: entry.date, direct: entry.direct, certainty: entry.certainty || 'fixed', note: entry.note, days: d, months: d / 30.4375 };
+        const item = { type: t, date: entry.date, direct: entry.direct, certainty: entry.certainty || 'fixed', partial: entry.scope === 'partial', note: entry.note, days: d, months: d / 30.4375 };
         if (d >= 0) { if (!best || d < best.days) best = item; }
         else if (!passed || d > passed.days) passed = Object.assign(item, { passed: true });
       }
@@ -3675,7 +3678,7 @@
       const all = [];
       COUNTRIES_DATA.forEach(c => TYPES.forEach(t => {
         const e = c.elections[t];
-        if (e && e.date && daysUntil(e.date) >= 0) all.push({ c, t, e, days: daysUntil(e.date) });
+        if (e && e.date && e.scope !== 'partial' && daysUntil(e.date) >= 0) all.push({ c, t, e, days: daysUntil(e.date) });
       }));
       all.sort((a, b) => a.days - b.days);
       const first = all[0];
@@ -3751,7 +3754,7 @@
             <span class="lbl">${TYPE_LONG[key]} <em>${obj.direct ? 'Direct' : 'Indirect'}</em></span>
             <span class="in">${formatHorizon(days)}</span>
             <span class="date">${formatDate(obj.date, true)}</span>
-            <span class="cert">${obj.certainty === 'window' ? 'deadline / window' : 'fixed date'}</span>
+            <span class="cert">${obj.certainty === 'window' ? 'deadline / window' : 'fixed date'}${obj.scope === 'partial' ? ' · some regions only' : ''}</span>
             <span class="note">${esc(obj.note)}</span>
           </li>`;
       };
@@ -3767,7 +3770,7 @@
         <div class="p-next">
           <div class="big">${focus.days < 60 ? focus.days : (focus.months < 24 ? Math.round(focus.months) : (focus.days / 365.25).toFixed(1))}<small>${focus.days < 60 ? 'days' : (focus.months < 24 ? 'months' : 'years')} to go</small></div>
           <div class="what">${TYPE_LABEL[focus.type]} election</div>
-          <div class="when">${formatDate(focus.date, true)} · ${focus.certainty === 'window' ? 'deadline / window' : 'fixed date'}</div>
+          <div class="when">${formatDate(focus.date, true)} · ${focus.certainty === 'window' ? 'deadline / window' : 'fixed date'}${focus.partial ? ' · some regions only' : ''}</div>
         </div>` : `
         <div class="p-next"><div class="what" style="grid-column:1/-1">No ${state.electionType === 'all' ? '' : TYPE_LABEL[state.electionType].toLowerCase() + ' '}election scheduled</div></div>`}
         <p class="p-summary">${esc(c.summary)}</p>
@@ -4028,7 +4031,7 @@
       tbody.innerHTML = rows.map(({ c, next }) => `
         <tr tabindex="0" data-id="${c.id}" class="${c.id === state.selectedCountryId ? 'sel' : ''}" onclick="selectCountry('${c.id}', { scroll: true })" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCountry('${c.id}', { scroll: true })}">
           <td class="c-name">${esc(c.name)}<small>${esc(c.iso3)}</small></td>
-          <td class="c-date">${next ? formatDate(next.date) : '<span style="color:var(--ink-3)">—</span>'}${next && next.certainty === 'window' ? '<span class="win">Window</span>' : ''}</td>
+          <td class="c-date">${next ? formatDate(next.date) : '<span style="color:var(--ink-3)">—</span>'}${next && next.certainty === 'window' ? '<span class="win">Window</span>' : ''}${next && next.partial ? '<span class="win">Some regions</span>' : ''}</td>
           <td class="c-in"><span class="chip"><i style="background:var(--${horizonKey(next)})"></i>${next ? formatHorizon(next.days) : 'None scheduled'}</span></td>
           <td class="c-type col-type">${next ? typeLabel(next.type) : ''}</td>
           <td class="c-sys col-sys">${esc(c.systemType)}</td>
@@ -4045,7 +4048,7 @@
       if (!c) return '';
       return `<div class="t-name">${esc(c.name)}<small>${esc(c.iso3)} · ${esc(c.region)}</small></div>
         <div class="t-row"><span>${next ? typeLabel(next.type) : 'Next vote'}</span><b>${next ? formatDate(next.date) : 'None scheduled'}</b></div>
-        ${next ? `<div class="t-row"><span>In</span><b>${formatHorizon(next.days)}${next.certainty === 'window' ? ' · window' : ''}</b></div>` : ''}
+        ${next ? `<div class="t-row"><span>In</span><b>${formatHorizon(next.days)}${next.certainty === 'window' ? ' · window' : ''}${next.partial ? ' · some regions only' : ''}</b></div>` : ''}
         <hr><div class="t-row"><span>Rating</span><b>${TIER_SHORT[c.tier] || esc(c.tier)}</b></div>`;
     }
     function showTip(ev, html) { tip.innerHTML = html; tip.classList.add('on'); moveTip(ev); }
